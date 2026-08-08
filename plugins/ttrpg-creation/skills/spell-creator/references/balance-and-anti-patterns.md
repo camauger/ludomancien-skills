@@ -12,7 +12,7 @@ comparable. Deviating by more than ~20% requires a justifying
 tradeoff (longer casting time, costly material, smaller area,
 no scaling, etc.).
 
-### Single-target damage (Attack roll)
+### Single-target damage
 
 | Level | Damage | Reference |
 |---|---|---|

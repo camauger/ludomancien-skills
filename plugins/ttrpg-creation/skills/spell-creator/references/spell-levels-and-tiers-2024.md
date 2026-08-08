@@ -50,9 +50,9 @@ spell's level.
 | 1st | 3d6–4d6 | 3d6 |
 | 2nd | 3d8–4d8 | 4d6 |
 | 3rd | 6d6–8d6 | 8d6 (Fireball) |
-| 4th | 6d10 (single target) | 6d8 (AoE) |
+| 4th | 4d10 psychic/turn while frightened, recurring — not a flat roll (Phantasmal Killer) | 2d8 bludgeoning + 4d6 cold (Ice Storm) |
 | 5th | 8d8 | 8d8 (Cone of Cold) |
-| 6th | 10d6+40 (Disintegrate) | 8d6 (multi-fire chain) |
+| 6th | 10d6+40 (Disintegrate) | 10d8 per target, up to 4 targets (Chain Lightning) |
 | 7th | 7d8+30 (Finger of Death) | 12d6+ (Delayed Blast Fireball, base 12d6 growing the longer detonation is delayed) |
 | 8th | 12d6 (Sunburst-tier) | 12d6 (AoE) |
 | 9th | Variable — capstone-tier (e.g. Power Word Kill) | 20d6 fire + 20d6 bludgeoning per creature (Meteor Swarm; a creature caught in overlapping spheres is affected only once) |
