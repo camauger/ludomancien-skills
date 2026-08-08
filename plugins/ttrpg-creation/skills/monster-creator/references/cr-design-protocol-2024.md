@@ -26,8 +26,9 @@ from the CR-building formula, not what published monsters actually
 carry. Column B is the **published-monster median**, sampled from
 actual Monster Manual stat blocks at each CR: this is what a creature
 at that CR *actually* has in play, and it runs dramatically lower at
-low CR (a CR 1 Ogre-tier brute has ~60 HP, not 71–85; most true CR 1
-monsters sit well under 40). **Use column B for new designs.** Column A
+low CR (an Ogre — correctly CR 2, ~59 HP — illustrates why the old
+CR 1 band of 71–85 was inflated: real CR 1 monsters run 15–35 HP).
+**Use column B for new designs.** Column A
 is kept for reference and for GMs cross-checking against the 2014
 construction method; the two columns converge from CR 8 upward, where
 the DMG formula and published medians agree closely.
