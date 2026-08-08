@@ -28,7 +28,16 @@ Rarity by bonus:
 You have a +[1 / 2 / 3] bonus to AC while wearing this [armor/shield].
 ```
 
-Rarity by bonus:
+Body armor and shields follow **different** rarity ladders in the
+DMG 2024 — don't reuse the weapon progression for armor, and don't
+reuse the armor progression for shields.
+
+Rarity by bonus — **Armor** (body armor: light/medium/heavy):
+- +1: Rare
+- +2: Very Rare
+- +3: Legendary
+
+Rarity by bonus — **Shield**:
 - +1: Uncommon
 - +2: Rare
 - +3: Very Rare

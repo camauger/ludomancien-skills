@@ -357,15 +357,20 @@ spell once, then the scroll is destroyed (consumed). No attunement.
 Scroll of [Spell Name], [Rarity]
 ```
 
-Rarity tracks the spell level:
+Rarity tracks the spell level (DMG 2024):
 
 | Spell level | Scroll rarity |
 |---|---|
-| Cantrip / 1st | Common / Uncommon |
-| 2nd / 3rd | Uncommon / Rare |
-| 4th / 5th | Rare |
-| 6th / 7th | Very Rare |
-| 8th / 9th | Very Rare / Legendary |
+| Cantrip | Common |
+| 1st | Common |
+| 2nd | Uncommon |
+| 3rd | Uncommon |
+| 4th | Rare |
+| 5th | Rare |
+| 6th | Very Rare |
+| 7th | Very Rare |
+| 8th | Very Rare |
+| 9th | Legendary |
 
 ### Property patterns
 
