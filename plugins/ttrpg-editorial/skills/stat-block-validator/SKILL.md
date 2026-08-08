@@ -99,17 +99,18 @@ Load `references/stat-block-format-2024.md` for the canonical MM
 | Name | "Goblin Captain" |
 | Size + Type + Tag + Alignment | "Small Humanoid (Goblinoid), Neutral Evil" |
 | Armor Class | "AC 14 (chain shirt)" |
+| Initiative | "Initiative +2 (12)" |
 | Hit Points | "HP 38 (7d6 + 14)" |
 | Speed | "Speed 30 ft." |
-| Ability score block | STR / DEX / CON / INT / WIS / CHA with scores and modifiers |
-| Saving Throws (if any) | "Saves Wis +5, Dex +4" |
+| Ability score block (with integrated Save column) | STR / DEX / CON / INT / WIS / CHA with score, modifier, and Save bonus per ability — no separate Saving Throws line |
 | Skills (if any) | "Skills Perception +3, Stealth +6" |
-| Damage Resistances / Immunities / Vulnerabilities (if any) | "Resistances Necrotic" |
-| Condition Immunities (if any) | "Condition Immunities Charmed" |
+| Vulnerabilities (if any) | "Vulnerabilities Radiant" |
+| Resistances (if any) | "Resistances Necrotic" |
+| Immunities (if any, damage + conditions merged) | "Immunities Poison, Charmed, Poisoned" |
+| Gear (if any) | "Gear Rusty shortsword, Lantern" |
 | Senses | "Senses Darkvision 60 ft., Passive Perception 13" |
 | Languages | "Languages Common, Goblin" |
-| Challenge Rating | "CR 3 (XP 700; PB +2)" |
-| Proficiency Bonus | "PB +2" |
+| Challenge Rating (PB integrated, no standalone PB line) | "CR 3 (XP 700; PB +2)" |
 | Habitat | "Habitat Forest, Mountain" |
 | Treasure | "Treasure Individual" |
 | Traits (if any) | Italicized name then descriptor |
@@ -121,9 +122,17 @@ Load `references/stat-block-format-2024.md` for the canonical MM
 
 **Format errors to flag:**
 
-- Missing required field (Name, AC, HP, Speed, Ability scores, CR,
-  PB, Senses, Languages — Habitat / Treasure are new in 2024 and
-  occasionally absent in early conversions).
+- Missing required field (Name, AC, Initiative, HP, Speed, Ability
+  scores with Save column, CR with integrated PB, Senses, Languages
+  — Habitat / Treasure are new in 2024 and occasionally absent in
+  early conversions).
+- **2014 layout regressions (flag every occurrence):** a separate
+  `Saving Throws` / `Saves` line instead of the ability table's
+  Save column; a separate `Condition Immunities` line instead of a
+  merged `Immunities` line; a missing `Initiative` line; a
+  redundant standalone `PB +[value]` line duplicating the PB
+  already embedded in the `CR` line. A `Gear` line, when present,
+  is correct 2024 usage — never flag it as an error.
 - Field in wrong order.
 - Vocabulary drift (e.g., "race" instead of "species" in NPC
   descriptions, "Lawful Good" without "Typically" qualifier when
@@ -224,13 +233,20 @@ AC with shield = AC + 2
 ```
 HP = (HD count × average HD) + (HD count × Con mod)
 Average HD: d6→3.5, d8→4.5, d10→5.5, d12→6.5
-Hit point total in stat block = ceiling of (HD count × avg) + (HD × Con mod)
+Hit point total in stat block = floor of (HD count × avg) + (HD × Con mod)
 ```
 
+**Rounding convention: floor, not ceiling.** A raw average of
+38.5 is displayed as 38, not 39. This matches the official MM
+convention (fractional dice averages always round down).
+
 Verify the HP formula against the stat block's stated HD and Con
-modifier. Most stat blocks round average HD; calculate both
-`(HD × avg HD) + (HD × Con mod)` and `(HD × avg HD) + (HD × Con mod)`
-and compare.
+modifier: compute `floor[(HD count × avg HD) + (HD count × Con mod)]`
+from the declared `(HD formula)`, then compare that computed value
+against the **HP number actually displayed** in the stat block's
+`HP [value] ([HD formula])` line — not against itself. A mismatch
+between the computed value and the displayed value is the error
+to flag.
 
 **Arithmetic errors to flag:**
 
@@ -419,7 +435,7 @@ Produce a structured defect report.
 ## Summary
 
 **Overall Status:** [Pass / Pass with warnings / Needs revision /
-Major errors]
+Critical errors]
 
 **Defect Count:** [Format: X | Arithmetic: Y | CR: Z | Action Economy: W | Vocabulary: V]
 
@@ -571,11 +587,14 @@ correction.]
 
 [Prioritized list of corrections in suggested order.]
 
-1. **Highest priority:** [Major error — CR mismatch, missing
-   required field, fundamental arithmetic error.]
-2. **Medium priority:** [Format polish, minor arithmetic, minor
-   vocabulary.]
-3. **Low priority:** [Style suggestions.]
+1. **Critical:** [CR mismatch by 2+, missing required field,
+   fundamental arithmetic error.]
+2. **High:** [Wrong attack/AC/HP value, multiattack inflation,
+   legendary actions on the wrong tier.]
+3. **Medium:** [small arithmetic, action economy slightly off,
+   vocabulary drift.]
+4. **Low:** [Format consistency, style polish.]
+5. **Info:** [Notes for the reader; not strictly an error.]
 
 [Each correction includes: the issue, the proposed fix, and one
 sentence on why.]
@@ -606,13 +625,14 @@ When reporting, classify each finding by severity.
 
 | Severity | Definition | Examples |
 |---|---|---|
-| **Major** | Breaks the stat block's usability or is mechanically wrong | CR mismatch by 2+, missing required field, broken arithmetic |
-| **Medium** | Functional but incorrect or inconsistent | CR off by 1, minor arithmetic errors, action economy slightly off |
-| **Minor** | Style or format polish | Capitalization, vocabulary drift, sentence-level phrasing |
-| **Informational** | Note for the reader; not strictly an error | "Convention varies on this point; both forms acceptable" |
+| **Critical** | Breaks the stat block's usability or is mechanically wrong | CR mismatch by 2+, PB/CR mismatch, missing required field, broken arithmetic |
+| **High** | Functional but significantly incorrect | Wrong attack/AC/HP value, multiattack inflation, legendary actions on the wrong tier, damage type errors |
+| **Medium** | Functional but inconsistent | small arithmetic errors (mod/save/skill), action economy slightly off, vocabulary drift |
+| **Low** | Style or format polish | Capitalization, field order, sentence-level phrasing |
+| **Info** | Note for the reader; not strictly an error | "Convention varies on this point; both forms acceptable" |
 
-A pass-with-warnings = no Major, may have Medium/Minor.
-A needs-revision = at least one Major.
+A pass-with-warnings = no Critical, may have High/Medium/Low.
+A needs-revision = at least one Critical.
 
 ---
 

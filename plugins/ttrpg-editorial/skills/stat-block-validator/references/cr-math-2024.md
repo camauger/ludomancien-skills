@@ -1,8 +1,19 @@
-# CR Math (D&D 5e 2024)
+# CR construction table (DMG 2014 method — still the best public approximation; published 2024 monsters deliberately deviate, especially at low CR where HP run far below these bands)
 
 Offensive CR table (DPR → CR), defensive CR table (HP + AC → CR),
 expected save DC by CR, expected attack bonus by CR, expected AC,
 PB by CR, multiplier rules, worked examples.
+
+**Provenance.** No official DMG 2024 CR-construction formula has
+been published. The tables below are the DMG 2014 "Creating a
+Monster Stat Block" method (offensive CR from DPR, defensive CR
+from effective HP + AC, averaged). It remains the best public
+approximation available, but treat its output as an *estimate*,
+not a verdict — published 2024 Monster Manual creatures
+deliberately deviate from it, especially at low CR, where actual
+HP runs far below what these bands predict. Use a CR mismatch
+finding to prompt a design conversation, not to declare a monster
+broken by table lookup alone.
 
 CR is the **average** of offensive CR and defensive CR. Each is
 derived independently from the stat block.
@@ -169,14 +180,18 @@ A stat block's PB must match its stated CR.
 ## Final CR Calculation
 
 ```
-Final CR = ceiling( (Offensive CR + Defensive CR) / 2 )
+Final CR = (Offensive CR + Defensive CR) / 2, rounded to the
+           nearest standard CR
 ```
 
 Standard CR values: 0, 1/8, 1/4, 1/2, 1, 2, 3, 4, ..., 30.
 
-**Round to the nearest standard CR.** If offensive CR = 5 and
-defensive CR = 4, average = 4.5 → round to 5 (closer to upper
-end usually).
+**Round to the nearest standard CR — not a ceiling.** Average
+4.5 rounds to the nearer of 4 and 5 by standard rounding (up on
+an exact half); it is never rounded up simply because it isn't a
+whole number. If offensive CR = 5 and defensive CR = 4, average =
+4.5 → round to 5 (the standard half-up tie-break, not because
+"round up whenever fractional").
 
 ---
 
@@ -185,10 +200,12 @@ end usually).
 Compare stated CR with computed CR.
 
 **Mismatch severity:**
-- **Within 1 CR:** Minor; may be intentional (designed weak/strong
-  for niche).
+- **Within 1 CR:** Low; may be intentional (designed weak/strong
+  for niche), and remember the provenance caveat above — this
+  table under-predicts many published low-CR monsters even when
+  the design is sound.
 - **2 CR off:** Medium; flag for review.
-- **3+ CR off:** Major; almost certainly an error.
+- **3+ CR off:** Critical; almost certainly an error.
 
 **Common causes:**
 - HP not scaled to CR (most common — HP too low for stated CR or

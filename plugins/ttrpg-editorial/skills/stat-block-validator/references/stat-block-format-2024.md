@@ -13,20 +13,17 @@ A 2024 stat block reads top-to-bottom in this order:
 [Name]
 [Size + Type + (Tag) + Alignment]
 
-AC [value] ([armor type if applicable])
+AC [value] ([armor type if applicable])  Initiative +[value] ([10+value])
 HP [value] ([HD formula])
 Speed [value], [other speeds if any]
 
-[Ability score block — 6-column with score + modifier]
+[Ability score block — 6-column with score + modifier + Save]
 
-[Saves — if proficient saves exist]
-[Skills — if proficient skills exist]
-[Damage Resistances / Immunities / Vulnerabilities — if any]
-[Condition Immunities — if any]
-[Senses — always includes Passive Perception]
-[Languages — always; "—" if none]
-CR [value] (XP [value]; PB +[value])
-PB +[value]
+[Skills — if proficient skills exist] / [Vulnerabilities — if any] /
+[Resistances — if any] / [Immunities — damage types then conditions,
+one merged line, if any] / [Gear — equipment carried, if any] /
+[Senses — always includes Passive Perception] /
+[Languages — always; "—" if none] / CR [value] (XP [value]; PB +[value])
 
 [Habitat — biome list, comma-separated]
 [Treasure — tier label]
@@ -134,6 +131,24 @@ Format: `AC [value] ([armor source if applicable])`
 | AC 18 (natural armor) | Natural armor monster |
 | AC 16 (Shield) | Magical/dexterous shield |
 
+### Initiative (2024 NEW)
+
+Format: `Initiative +[value] ([10+value])`
+
+The stat block shows the creature's Initiative modifier (same
+value as its Dex modifier unless the creature has an Initiative
+proficiency or bonus) followed by the flat score it produces
+(10 + modifier), in parentheses. Printed immediately after AC on
+the same line.
+
+Examples:
+- `Initiative +2 (12)`
+- `Initiative +7 (17)`
+- `Initiative +0 (10)`
+
+A stat block missing the Initiative line is 2014-format and must
+be flagged.
+
 ### HP
 
 Format: `HP [average] ([HD formula])`
@@ -159,31 +174,33 @@ Examples:
 
 ### Ability Score Block
 
-Six columns:
+The 2024 layout is a four-column table per ability: Score,
+Modifier, and **Save** (the ability's saving throw bonus,
+proficient or not).
 
 ```
-| STR    | DEX    | CON    | INT    | WIS    | CHA    |
-| 16 +3  | 14 +2  | 12 +1  | 10 +0  | 12 +1  | 8 -1   |
+| Ability | Score | Mod | Save |
+|---|---|---|---|
+| STR | 16 | +3 | +3 |
+| DEX | 14 | +2 | +2 |
+| CON | 12 | +1 | +1 |
+| INT | 10 | +0 | +0 |
+| WIS | 12 | +1 | +3 |
+| CHA | 8  | -1 | -1 |
 ```
 
-Or inline:
-```
-STR 16 (+3) DEX 14 (+2) CON 12 (+1) INT 10 (+0) WIS 12 (+1) CHA 8 (-1)
-```
+The Save column is the ability's saving throw bonus for *every*
+ability, not just proficient ones — a non-proficient save equals
+the ability modifier alone (WIS +1 in the example above would
+read Save +1 if not proficient, +3 if proficient with PB +2, as
+shown). This is the load-bearing 2024 structural change: **saving
+throws live inside the ability table, not as a separate line.**
 
-Modifier is in parentheses next to score, OR shown as a tighter
-grid. The 2024 MM uses both formats.
-
-### Saving Throws
-
-Format: `Saves [Ability] [bonus], [Ability] [bonus]`
-
-Examples:
-- `Saves Wis +5, Dex +4`
-- `Saves Con +6, Int +6, Wis +6`
-
-Only proficient saves are listed. Non-proficient ability mods are
-calculated as ability mod alone if needed elsewhere.
+**2014 pattern — flag as legacy.** A stat block that instead
+presents a standalone `Saving Throws` or `Saves` line below the
+ability scores (e.g., `Saves Wis +5, Dex +4`) is using the 2014
+format. Flag it and recommend folding the values into a Save
+column on the ability table.
 
 ### Skills
 
@@ -195,27 +212,46 @@ Examples:
 
 ### Resistances / Immunities / Vulnerabilities
 
-Three separate lines if any apply:
+`Resistances` and `Vulnerabilities` remain their own lines when
+applicable. **`Immunities` is a single merged line** carrying both
+damage-type immunities and condition immunities together — the
+2024 format drops the 2014 split between "Damage Immunities" and
+"Condition Immunities".
 
 - `Resistances [damage types]`
-- `Immunities [damage types]`
 - `Vulnerabilities [damage types]`
+- `Immunities [damage types], [conditions]`
 
 Damage types: Acid, Bludgeoning, Cold, Fire, Force, Lightning,
 Necrotic, Piercing, Poison, Psychic, Radiant, Slashing, Thunder.
 
 Examples:
 - `Resistances Bludgeoning, Piercing, Slashing from Nonmagical Attacks`
-- `Immunities Fire, Poison`
 - `Vulnerabilities Cold`
+- `Immunities Fire, Poison, Charmed, Frightened` (damage types
+  first, then conditions, one line)
+- `Immunities Poison, Exhaustion`
 
-### Condition Immunities
+**2014 pattern — flag as legacy.** A stat block presenting a
+separate `Condition Immunities` line (distinct from a damage
+`Immunities`/`Damage Immunities` line) is using the 2014 split
+format. Flag it and recommend merging both onto one `Immunities`
+line.
 
-Format: `Condition Immunities [list]`
+### Gear (2024 NEW)
+
+Format: `Gear [equipment list]`
+
+Lists notable equipment the creature carries or wields that isn't
+already implied by its attacks (a key, a scroll, a specific
+weapon it can be disarmed of). Optional — only present when the
+creature actually carries something worth naming. Never emit an
+empty `Gear` line, and never flag its *absence* as an error; only
+flag it if present but malformed.
 
 Examples:
-- `Condition Immunities Charmed, Frightened, Poisoned`
-- `Condition Immunities Exhaustion`
+- `Gear Rusty shortsword, Lantern`
+- `Gear Spellbook, Component pouch`
 
 ### Senses
 
@@ -249,6 +285,13 @@ Examples:
 - `CR 20 (XP 25,000; PB +6)`
 
 CR values: 0, 1/8, 1/4, 1/2, 1, 2, 3, ... 30.
+
+The Proficiency Bonus is **always integrated into the CR line**
+(`PB +[value]` inside the parentheses). A stat block that repeats
+a standalone `PB +[value]` line elsewhere (below the CR line, or
+as its own field) is carrying a redundant 2014-era leftover — flag
+it and recommend removing the standalone line, keeping only the
+PB embedded in `CR [value] (XP [value]; PB +[value])`.
 
 ### Habitat (2024 NEW)
 
@@ -557,3 +600,81 @@ Conditions in FR:
 | Stunned | Étourdi |
 | Unconscious | Inconscient |
 | Exhaustion | Épuisement |
+
+---
+
+## Self-test
+
+The following is a hand-transcribed, official-style D&D 5e 2024
+stat block for a low-CR humanoid skirmisher (generic content,
+written for this validator — not copied from any published book).
+Every field, every derived number, and every 2024 structural
+choice (Initiative line, saves folded into the ability table,
+merged Immunities line, optional Gear line, PB integrated in the
+CR line, no standalone PB line) is deliberately correct. **A
+conforming validator must declare this block format-compliant.**
+
+```markdown
+**Bramblefang Skirmisher**
+*Small Humanoid (Goblinoid), Neutral Evil*
+
+**AC** 13 (leather armor)  **Initiative** +2 (12)
+**HP** 7 (2d6)
+**Speed** 30 ft.
+
+| Ability | Score | Mod | Save |
+|---|---|---|---|
+| STR | 8  | -1 | -1 |
+| DEX | 14 | +2 | +4 |
+| CON | 10 | +0 | +0 |
+| INT | 10 | +0 | +0 |
+| WIS | 8  | -1 | -1 |
+| CHA | 8  | -1 | -1 |
+
+**Skills** Stealth +4 / **Gear** Shortbow, 10 arrows /
+**Senses** Darkvision 60 ft., Passive Perception 9 /
+**Languages** Common, Goblin / **CR** 1/4 (XP 50; PB +2)
+
+**Habitat** Forest, Hill
+**Treasure** None
+
+**Traits**
+**Skulking Ambush.** The skirmisher has Advantage on attack rolls
+against any creature it Surprises.
+
+**Actions**
+**Dagger.** *Melee Attack Roll:* +4, reach 5 ft. *Hit:* 4 (1d4 + 2)
+Piercing damage.
+```
+
+**Arithmetic provenance (verify before trusting the fixture):**
+
+- **Modifiers** — `(score − 10) / 2` floored: STR 8 → -1, DEX 14 →
+  +2, CON 10 → +0, INT 10 → +0, WIS 8 → -1, CHA 8 → -1.
+- **Saves** — only Dex is proficient: Dex +2 mod + PB +2 = +4.
+  Every other Save equals its ability mod alone (non-proficient),
+  per the merged Save-column rule above.
+- **Initiative** — Dex mod +2 → `Initiative +2 (12)` (10 + 2 = 12).
+- **Skill** — Stealth (proficient): Dex +2 + PB +2 = +4.
+- **Passive Perception** — 10 + Wis mod (-1), not proficient in
+  Perception = 9.
+- **HP** — 2d6, Con mod +0: (2 × 3.5) + (2 × 0) = 7.0, floored = 7.
+  Matches the displayed `HP 7 (2d6)`.
+- **AC** — leather armor base 11 + Dex mod +2 (no cap on leather)
+  = 13. Matches the displayed `AC 13 (leather armor)`.
+- **Attack bonus** — Dex +2 + PB +2 = +4. Matches `+4 to hit`.
+- **Damage** — 1d4 average 2.5 + Dex mod +2 = 4.5, floored = 4.
+  Matches the displayed `4 (1d4 + 2) Piercing damage`.
+- **PB for CR 1/4** — CR 0–4 bracket → PB +2. Matches `PB +2`.
+- **XP for CR 1/4** — standard CR→XP table value = 50. Matches
+  `XP 50`.
+
+**A note on Check 3 for this fixture.** Running the CR-math audit
+(`references/cr-math-2024.md`) on this block will show the
+expected low-CR deviation the provenance note above warns about:
+HP 7 sits in the DMG-2014 table's "CR 1/8" defensive band even
+though the block is correctly built as CR 1/4. That is the
+documented table limitation, not a defect in this fixture — the
+format, arithmetic, action-economy, and vocabulary checks (1, 2,
+4, 5) all pass cleanly; only the CR-math approximation in check 3
+under-predicts, exactly as flagged.
