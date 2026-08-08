@@ -82,7 +82,7 @@ This skill provides comprehensive guidance for designing professional print-read
 - CMYK for print (not RGB)
 - Rich black: C:60, M:40, Y:40, K:100 (not pure K:100)
 - Avoid pure black backgrounds (causes show-through)
-- Total ink coverage: Keep under 300% for coated stock, 280% for uncoated
+- Total ink coverage: POD (DriveThruRPG/Lightning Source): keep total ink coverage ≤ ~240%; the 300%/280% figures are traditional offset values
 
 **PDF Export Settings**
 - PDF/X-1a:2001 or PDF/X-4 standard
@@ -427,7 +427,7 @@ This skill provides comprehensive guidance for designing professional print-read
 - 300 DPI minimum for images
 - Embed all fonts
 - Single-page PDFs (not spreads)
-- Total page count must be divisible by 2 for saddle-stitch
+- Page count must be divisible by 4 for saddle-stitch (each folded sheet = 4 pages); divisible-by-2 applies to perfect binding only
 - Cover as separate file (template available from DTRPG)
 
 **Cover Design**

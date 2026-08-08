@@ -177,7 +177,7 @@ against long-term balance.
 with a melee attack, hit instead. No save, no resource, no recharge —
 a standing rewrite of the d20. This is the offensive ceiling.
 
-**Dissection — Boon of Fate.** Reaction-flavored d10 swing on someone
+**Dissection — Boon of Fate.** Reaction-flavored 2d4 roll to add or subtract from someone
 else's d20 Test, recharging when you roll Initiative. The lesson: even
 at epic tier, *reactive narrative control* uses a recharge clock, not
 an unlimited toggle.
