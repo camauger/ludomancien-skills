@@ -73,22 +73,27 @@ Generate D&D 5e mechanics (see `references/stat-block-templates.md` for framewor
 - CR 0-1/4
 
 **Tier 2:**
-- Full stat block (AC, HP, Speed, abilities)
-- Saving throws and skills
+- Full stat block (AC, Initiative, HP, Speed, abilities)
+- Ability table with saves folded in (no separate Saving Throws line)
+  and skills
 - 2-3 traits supporting their role
 - 1-2 actions (including social abilities)
-- CR 1/2-5
-- Proficiency bonus
+- **CR 1/2-5**
+- CR line with integrated proficiency bonus (`CR X (XP Y; PB +Z)`)
 
 **Tier 3:**
 - Complete stat block with all defenses
-- Condition immunities/resistances where appropriate
+- Resistances and a single merged Immunities line where appropriate
 - 3-5 defining traits
 - Multiple action options
 - Bonus actions and reactions
-- Legendary actions if CR 5+
-- Equipment list
-- CR varies widely
+- Legendary actions only for NPCs planned as a **solo boss fight** —
+  this is a narrative-role call, not a CR threshold
+- Gear line (merged into the stat block header)
+- **CR 6+, or any CR when the NPC is planned as a key encounter** —
+  tier is driven by narrative role as much as by raw CR math; a CR 4
+  NPC who is the climactic set-piece of a session still belongs in
+  Tier 3
 
 ### 5. Add Portrayal Guidance
 
