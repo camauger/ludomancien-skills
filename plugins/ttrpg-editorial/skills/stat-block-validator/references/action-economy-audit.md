@@ -174,7 +174,7 @@ Or:
 ### Format
 
 ```
-REACTIONS
+**Reactions**
 
 ***[Reaction Name].*** [When the trigger occurs, the creature takes
 this action.]
@@ -208,7 +208,7 @@ Trigger formula: `"When [event]:"` then the reaction.
 ### Format
 
 ```
-BONUS ACTIONS
+**Bonus Actions**
 
 ***[Bonus Action Name].*** [Description.]
 ```
@@ -248,7 +248,7 @@ cost 2-3 actions.
 ### Format
 
 ```
-LEGENDARY ACTIONS
+**Legendary Actions**
 
 The [creature] can take 3 legendary actions, choosing from the
 options below. Only one legendary action option can be used at a
@@ -282,7 +282,7 @@ effect.]
 ### Standard Lair Action Format
 
 ```
-LAIR ACTIONS
+**Lair Actions**
 
 On initiative count 20 (losing initiative ties), the [creature]
 takes a lair action to cause one of the following effects; the
@@ -311,7 +311,7 @@ takes a lair action to cause one of the following effects; the
 ### Standard Format
 
 ```
-REGIONAL EFFECTS
+**Regional Effects**
 
 The region containing a [creature]'s lair is warped by [the
 creature's] magic, which creates one or more of the following
@@ -341,7 +341,7 @@ If the [creature] dies, these effects fade over the course of
 ### Standard Format
 
 ```
-MYTHIC ACTIONS
+**Mythic Actions**
 
 If the [creature]'s [feature name] is available, it can use the
 options below as legendary actions for 1 hour after [trigger]. It

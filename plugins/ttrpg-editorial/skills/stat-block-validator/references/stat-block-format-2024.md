@@ -17,7 +17,7 @@ AC [value] ([armor type if applicable])  Initiative +[value] ([10+value])
 HP [value] ([HD formula])
 Speed [value], [other speeds if any]
 
-[Ability score block — 6-column with score + modifier + Save]
+[Ability score block — 4-column table (Ability/Score/Mod/Save), 6 rows]
 
 [Skills — if proficient skills exist] / [Vulnerabilities — if any] /
 [Resistances — if any] / [Immunities — damage types then conditions,
@@ -28,35 +28,45 @@ one merged line, if any] / [Gear — equipment carried, if any] /
 [Habitat — biome list, comma-separated]
 [Treasure — tier label]
 
+**Traits** — [header, if any traits exist]
 [Traits — italicized name. period. body text.]
 
-ACTIONS
+**Actions**
 [Actions — italicized name. period. body text.]
 
-[BONUS ACTIONS — header if any bonus actions exist]
+**Bonus Actions** — [header if any bonus actions exist]
 [Bonus action entries]
 
-[REACTIONS — header if any reactions exist]
+**Reactions** — [header if any reactions exist]
 [Reaction entries]
 
-LEGENDARY ACTIONS — [if creature has legendary actions]
+**Legendary Actions** — [if creature has legendary actions]
 [Legendary actions header text]
 [Sub-action 1]
 [Sub-action 2]
 [Sub-action 3]
 
-LAIR ACTIONS — [if creature has lair actions]
+**Lair Actions** — [if creature has lair actions]
 [Lair actions header text]
 [Sub-actions]
 
-REGIONAL EFFECTS — [if creature has regional effects]
+**Regional Effects** — [if creature has regional effects]
 [Regional effects header text]
 [Effect entries]
 
-MYTHIC ACTIONS — [Tier 4 only, if applicable]
+**Mythic Actions** — [Tier 4 only, if applicable]
 [Header text + trigger condition]
 [Sub-actions]
 ```
+
+**Section headers are bold, title case — never ALL CAPS.** This
+matches monster-creator's canonical convention (`**Traits**`,
+`**Actions**`, `**Bonus Actions**`, `**Reactions**`,
+`**Legendary Actions**`, and by extension `**Lair Actions**`,
+`**Regional Effects**`, `**Mythic Actions**`). A stat block using
+ALL-CAPS section headers (`ACTIONS`, `LEGENDARY ACTIONS`, etc.)
+instead of the bold title-case form is not 2024 MM format — flag
+it and recommend the bold form.
 
 ---
 
@@ -347,28 +357,38 @@ condition or is otherwise not Surprised.
 
 ## Actions
 
-Header: `ACTIONS` (all caps, no bold).
+Header: `**Actions**` (bold, title case — monster-creator's
+canonical convention; never ALL CAPS).
 
 Action entries:
 ```
 ***[Action Name].*** [Action description.]
 ```
 
-**Attack format example:**
+**Attack format example (2024):**
 ```
-***Scimitar.*** Melee Weapon Attack: +4 to hit, reach 5 ft., one
-target. Hit: 5 (1d6+2) Slashing damage.
+***Scimitar.*** *Melee Attack Roll:* +4, reach 5 ft. *Hit:* 5
+(1d6 + 2) Slashing damage.
 ```
 
 Components of an attack action:
 - Action name (italicized).
-- Attack type: "Melee Weapon Attack" / "Ranged Weapon Attack" /
-  "Spell Attack" / etc.
-- To-hit bonus.
-- Reach or range (and target description).
-- "Hit:" prefix to damage.
+- Attack type: `Melee Attack Roll:` / `Ranged Attack Roll:` /
+  `Melee or Ranged Attack Roll:` (for weapons with both a reach
+  and a thrown/ranged profile). Spell attacks use the same forms
+  — there is no separate "Spell Attack" label in 2024.
+- Attack bonus (no "to hit" suffix).
+- Reach or range.
+- "Hit:" prefix to damage (italicized: `*Hit:*`).
 - Average damage with formula in parentheses.
 - Damage type.
+
+**2014 pattern — flag as legacy.** `Melee Weapon Attack:`,
+`Ranged Weapon Attack:`, and `Spell Attack:` are 2014 labels.
+`Melee Weapon Attack:` is the single most identifiable 2014 tell
+in an attack block — flag it on sight. See
+`references/trait-vocabulary-2024.md` (Attack Syntax) for the
+full 2014→2024 mapping.
 
 **Multiattack format:**
 ```
@@ -408,10 +428,10 @@ At will: prestidigitation, fire bolt, mage hand
 
 ### Bonus Actions
 
-Header: `BONUS ACTIONS` (if any exist).
+Header: `**Bonus Actions**` (bold, title case; if any exist).
 
 ```
-BONUS ACTIONS
+**Bonus Actions**
 
 ***Cunning Action.*** The rogue takes the Dash, Disengage, or Hide
 action as a Bonus Action on each of its turns.
@@ -419,10 +439,10 @@ action as a Bonus Action on each of its turns.
 
 ### Reactions
 
-Header: `REACTIONS` (if any exist).
+Header: `**Reactions**` (bold, title case; if any exist).
 
 ```
-REACTIONS
+**Reactions**
 
 ***Parry.*** When a creature the spy can see hits the spy with a
 melee attack, the spy adds 2 to its AC for that attack only,
@@ -434,7 +454,7 @@ potentially causing the attack to miss.
 ## Legendary Actions
 
 ```
-LEGENDARY ACTIONS
+**Legendary Actions**
 
 The dragon can take 3 legendary actions, choosing from the options
 below. Only one legendary action option can be used at a time and
@@ -464,7 +484,7 @@ Legendary actions:
 ## Lair Actions
 
 ```
-LAIR ACTIONS
+**Lair Actions**
 
 On initiative count 20 (losing initiative ties), the dragon takes
 a lair action to cause one of the following effects; the dragon
@@ -497,7 +517,7 @@ Lair actions:
 ## Regional Effects
 
 ```
-REGIONAL EFFECTS
+**Regional Effects**
 
 The region containing a legendary red dragon's lair is warped by
 the dragon's magic, which creates one or more of the following
@@ -528,7 +548,7 @@ Regional effects:
 ## Mythic Actions (Tier 4 only)
 
 ```
-MYTHIC ACTIONS
+**Mythic Actions**
 
 If the dragon's [Mythic Action] feature is available, it can use
 the options below as legendary actions for 1 hour after using
@@ -577,9 +597,8 @@ Mythic actions trigger when the boss reaches a specific condition
 | Regional Effects | Effets régionaux |
 | Mythic Actions | Actions mythiques |
 | Damage | Dégâts |
-| Melee Weapon Attack | Attaque d'arme au corps à corps |
-| Ranged Weapon Attack | Attaque d'arme à distance |
-| Spell Attack | Attaque magique |
+| Melee Attack Roll | Jet d'attaque au corps à corps |
+| Ranged Attack Roll | Jet d'attaque à distance |
 
 Conditions in FR:
 
