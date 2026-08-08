@@ -173,11 +173,14 @@ If designing a Rare item, ask: *which tier will encounter this?*
 ## 4. The "Three Magic Items at a Time" Constraint
 
 Most characters can attune to **3 items maximum**. This is the hidden
-constraint that shapes item design:
+constraint that shapes item design — 5e has no body-slot rules, so
+attunement (not slots) is the real bottleneck.
 
-- Players will retire one attuned item to slot a new one in.
-- Items that don't require attunement compete for slot rules (rings,
-  cloaks) but don't compete for attunement.
+- Players will retire one attuned item to attune a new one in its place.
+- Items that don't require attunement never compete for this budget at
+  all — a character could in principle wear five non-attunement
+  cloaks and rings simultaneously; common sense at the table, not a
+  rule, is what keeps that from looking absurd.
 - Powerful non-attunement items (Bag of Holding, Decanter of Endless
   Water, etc.) are *valuable* because they don't compete for
   attunement.
@@ -238,30 +241,39 @@ sanity check.
 
 ### For weapons
 
+Weapon bonuses follow the standard DMG 2024 progression: **+1 =
+Uncommon, +2 = Rare, +3 = Very Rare.** A named item with a matching
+bonus can still sit at a higher rarity if it stacks extra properties
+on top of the bonus.
+
 | Rarity | Reference Item | Why it matters |
 |---|---|---|
 | Uncommon | +1 Longsword | Establishes the baseline +1 cost |
 | Rare | Sun Blade | +2 weapon + daylight emission + radiant damage rider |
-| Very Rare | Hammer of Thunderbolts | +3 hammer + 3d10 thunder damage + giant-bane |
-| Legendary | Vorpal Sword | +3 weapon + decapitates on natural 20 |
+| Very Rare | Dwarven Thrower | +3 warhammer + returns when thrown + bonus damage vs. giants |
+| Legendary | Vorpal Sword; Hammer of Thunderbolts | Vorpal Sword: +3 weapon + decapitates on natural 20. Hammer of Thunderbolts: giant-bane warhammer whose full +3 power only unlocks when paired with a matching Belt of Storm Giant Strength and Gauntlets of Ogre Power — the compound requirement is why it's Legendary, not just a "+3 hammer." |
 
 ### For armor
 
+Armor bonuses sit **one tier above the equivalent weapon bonus** in
+the 2024 DMG: **+1 = Rare, +2 = Very Rare, +3 = Legendary.** Don't
+reuse the weapon progression for armor — that's the single most
+common rarity mistake in homebrew magic armor.
+
 | Rarity | Reference Item |
 |---|---|
-| Uncommon | +1 Studded Leather |
-| Rare | +2 Half Plate |
-| Very Rare | +3 Plate (or +2 Plate of Resistance) |
-| Legendary | Plate Armor of Etherealness |
+| Rare | +1 Studded Leather |
+| Very Rare | +2 Half Plate |
+| Legendary | +3 Plate; Plate Armor of Etherealness |
 
 ### For wondrous items
 
 | Rarity | Reference Item |
 |---|---|
-| Common | Wand of Pranks (utility, no combat impact) |
+| Common | Cloak of Billowing (cosmetic flair, no mechanical impact) |
 | Uncommon | Cloak of Elvenkind (Stealth advantage) |
-| Rare | Cloak of Displacement (attacks have disadvantage) |
-| Very Rare | Cloak of the Bat (flight + animal form 1/day) |
+| Rare | Cloak of Displacement (attacks have disadvantage); Cloak of the Bat (flight + bat form 1/day) |
+| Very Rare | Robe of Stars (throw stars as magic missiles; near-incorporeal under a starry sky) |
 | Legendary | Robe of the Archmagi (multiple identity-defining bonuses) |
 
 If your custom design is comparable to or stronger than an item at
@@ -272,17 +284,20 @@ stronger, bump the rarity.
 
 ## 7. Pricing Adjustments
 
-Gold price tracks rarity but also internal power.
+The 2024 DMG gives a single base gold value per rarity (see
+`rarity-and-attunement-guide.md` Section 2), not a range. Adjust
+*above or below* that base value with a multiplier — don't invent a
+new number out of thin air.
 
-### When to price at the upper end
+### When to price above the base value
 
 - Item has all of: attunement requirement, multiple notable
   properties, a signature ability.
 - Item is in high demand for the campaign (matches the most-popular
-  class, fills a slot players want).
+  class, does something the party has been missing).
 - Setting has low magic availability (multiplier ×2 to ×5).
 
-### When to price at the lower end
+### When to price at or below the base value
 
 - Item has only one effect.
 - Item has restrictions (only works in certain conditions, only at

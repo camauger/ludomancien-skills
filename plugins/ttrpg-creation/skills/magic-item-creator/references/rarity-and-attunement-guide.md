@@ -3,13 +3,14 @@
 The five rarity tiers with their power-level expectations, gold price
 ranges, reward cadence by campaign tier, and attunement rules.
 
-**Honest note on sources:** the 2024 Dungeon Master's Guide includes a
-revised magic item chapter with adjusted pricing and a refined approach
-to reward distribution. The benchmarks below derive from the 2014 DMG
-table (Magic Item Pricing, Magic Item Rewards) which the 2024 version
-preserves with light adjustments. Use as **design targets** — verify
-against the 2024 DMG before publishing if the product targets official
-tournament or commercial play.
+**Honest note on sources:** the gold values in Section 2 are the 2024
+Dungeon Master's Guide's published base values per rarity (a single
+figure per tier, not a 2014-style range). The reward-cadence and
+distribution guidance elsewhere in this file (Sections 3, 6, 7) is
+*informal* design scaffolding — useful heuristics, not a verbatim DMG
+table — so treat those as **design targets** and verify against the
+2024 DMG before publishing if the product targets official tournament
+or commercial play.
 
 ---
 
@@ -25,29 +26,34 @@ tournament or commercial play.
 
 ---
 
-## 2. Gold Price Ranges
+## 2. Gold Base Values (DMG 2024)
 
-The DMG provides recommended gold value ranges by rarity. Prices vary
-considerably by region, demand, and whether the item is being bought
-from a vendor (markup) or sold to one (50% of value).
+The 2024 DMG assigns a single base gold value per rarity (not a
+2014-style range). Use this table as the anchor; adjust with a
+multiplier for setting and demand rather than picking a number from
+a range.
 
-| Rarity | Price range (gp, mundane economy) | Price range (in scarce-magic settings) |
-|---|---|---|
-| Common | 50–100 | 100–250 |
-| Uncommon | 101–500 | 400–1,000 |
-| Rare | 501–5,000 | 2,500–8,000 |
-| Very Rare | 5,001–50,000 | 20,000–60,000 |
-| Legendary | 50,001+ | Often "not for sale" |
+| Rarity | Base value (gp) |
+|---|---|
+| Common | 100 |
+| Uncommon | 400 |
+| Rare | 4,000 |
+| Very Rare | 40,000 |
+| Legendary | 200,000 |
 
 **Use cases:**
-- *Sell to player at vendor:* upper end of range × markup
-- *Player sells to vendor:* lower end of range × 0.5
-- *Black market / underground:* sometimes 2× upper end for restricted items
-- *Found as treasure:* range applies to "if appraised"
+- *Sell to player at vendor:* base value × markup (setting-dependent,
+  often ×1 to ×3)
+- *Player sells to vendor:* base value × 0.5 (standard 5e sell-back
+  rate)
+- *Black market / underground:* sometimes 2× base value for restricted
+  items
+- *Found as treasure:* base value applies to "if appraised"
 
-**Important caveat:** these prices are *suggestions*. Many tables run
-"low magic" settings where prices are inflated 3–10× to reflect
-scarcity. Other tables run "high magic" with these prices as floors.
+**Important caveat:** these values are *suggestions* the GM can scale.
+Many tables run "low magic" settings where prices are inflated 3–10×
+to reflect scarcity. Other tables run "high magic" with these values
+as ceilings rather than typical prices.
 
 ### Setting-specific considerations
 
@@ -169,58 +175,43 @@ it").
 
 ---
 
-## 5. Slot Rules for Wondrous Items
+## 5. No Body-Slot Rules — Attunement Is the Real Constraint
 
 Wondrous Items are the catch-all category — anything that isn't an
 Armor, Weapon, Potion, Ring, Rod, Scroll, Staff, or Wand. They
 include cloaks, boots, helms, gloves, amulets, rings of holding,
 etc.
 
-The 5e system does not enforce strict slot rules (you can wear two
-Cloaks of Elvenkind, mechanically). But narratively and as a design
-discipline, most tables observe rough body-slot conventions:
+**5e 2024 has no body-slot rules.** There is no official mechanic
+that stops a character from wearing two helms, three cloaks, or five
+rings simultaneously — nothing in the rules checks "head slot" or
+"finger slot" the way some other systems do. Don't design around, or
+write text implying, a slot economy that doesn't exist in the rules.
 
-| Slot | Common items in this slot |
-|---|---|
-| Head | Helm of Brilliance, Circlet of Blasting, Hat of Disguise |
-| Eyes | Eyes of Charming, Eyes of the Eagle, Goggles of Night |
-| Neck | Amulet of Health, Amulet of Proof against Detection, Periapt |
-| Shoulders | Cloak of Elvenkind, Cloak of Protection, Cloak of Displacement |
-| Body / chest | Robe of the Archmagi, Vestments, Mantle of X |
-| Arms | Bracers of Defense, Bracers of Archery |
-| Hands | Gauntlets of Ogre Power, Gloves of Missile Snaring, Gloves of Thievery |
-| Waist | Belt of Giant Strength (any), Belt of Dwarvenkind |
-| Feet | Boots of Speed, Boots of Striding and Springing, Winged Boots |
-| Finger (max 2) | Ring of Protection, Ring of Spell Storing, Ring of Resistance |
-| Held | Wands, Staves, Rods (these use Item-Slot Rod/Wand/Staff) |
-| Slotless / pocket | Bag of Holding, Decanter of Endless Water, Marvelous Pigments |
+The actual constraints on how many magic items a character can
+meaningfully use are:
 
-### Slot design discipline
+1. **Attunement: maximum 3 items at once.** This is the hard,
+   written limit. Most powerful Wondrous Items, Rings, and Rods
+   require attunement, so the 3-item cap is what really rations
+   access — not a body diagram.
+2. **Common sense on worn items.** A GM is free to rule that wearing
+   two helms at once looks absurd or doesn't physically work, and
+   most tables do apply that kind of narrative judgment. That's a
+   table-level call, not a rule this skill should encode as a
+   design constraint — don't write items or guidance that assume a
+   formal slot system exists.
+3. **Non-attunement items are the exception that matters most.**
+   Because they don't compete for the 3-item cap, powerful
+   non-attunement items (Bag of Holding, Decanter of Endless Water)
+   are valuable precisely because nothing rations how many a
+   character can carry.
 
-When designing a Wondrous Item:
-
-1. Pick a slot that matches the item's flavor (a helm sits on the
-   head, a cloak on the shoulders).
-2. Avoid stacking 2+ effects on the same slot (a "Cloak of Elvenkind
-   that also gives Cloak of Displacement effect" creates
-   incompatibility with other slot-conflicting items the player
-   could otherwise wear).
-3. Common slots (Head, Neck, Cloak, Boots, Gloves, Belt) are
-   "competitive" — many strong items want these slots, so any new
-   item competes for the same body real estate.
-4. Slotless items (held in pockets, in bags, on belts as non-belt
-   items) have no slot conflict but feel less identity-defining.
-5. Ring slot is *highly* contested (max 2 rings) and is where many
-   high-power items end up. Adding a ring is adding to a tight
-   competition.
-
-### Slot exclusivity (informal)
-
-Some items effectively claim *more than their slot* by being so
-identity-defining the player doesn't want to swap. A Vorpal sword
-isn't physically in a slot, but the player won't carry a second
-melee weapon. Design for the practical exclusivity, not just the
-formal slot.
+When designing a Wondrous Item, anchor its identity in its *effect
+and rarity budget* (see `balance-and-power-budgets.md`), not in a
+slot it "occupies." If an item's concept implies it's worn on the
+head or hands, that's flavor for the visual description — it isn't a
+mechanical restriction to track or enforce.
 
 ---
 

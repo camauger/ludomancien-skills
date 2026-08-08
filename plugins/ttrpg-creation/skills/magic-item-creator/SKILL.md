@@ -2,7 +2,7 @@
 name: magic-item-creator
 description: >
   Create complete custom magic items for D&D 5e 2024, formatted to match the
-  2024 DMG style. Covers the eight standard categories (Armor, Weapons,
+  2024 DMG style. Covers the nine standard categories (Armor, Weapons,
   Potions, Rings, Rods, Scrolls, Staves, Wands, Wondrous Items) at all five
   rarities (Common, Uncommon, Rare, Very Rare, Legendary). Each item gets a
   stat block with category / rarity / attunement / properties / charges plus
@@ -33,7 +33,7 @@ but an item without an origin, a journey, and a hook is just a number bonus.
 
 ## Scope and Boundary
 
-This skill covers the **eight standard categories** of D&D 5e 2024 magic
+This skill covers the **nine standard categories** of D&D 5e 2024 magic
 items at all five rarities. Deferred categories will get their own skills
 when added:
 
@@ -60,7 +60,7 @@ properties tied to identity, etc.) to a future Artifact skill.
 
 ## Before You Begin
 
-1. **Identify the category.** Which of the 8 standard categories does the
+1. **Identify the category.** Which of the 9 standard categories does the
    item fall into? Load `references/item-categories-2024.md` for the
    conventions of each category.
 
@@ -112,13 +112,16 @@ entry.
 
 ### Step 2 — Category and Mechanical Frame
 
-- **Category** (1 of 8 — see Step 1 of Before You Begin).
+- **Category** (1 of 9 — see Step 1 of Before You Begin).
 - **Sub-type within the category** (longsword vs greataxe vs rapier;
   potion vs oil; wand vs staff).
 - **Rarity** (Common / Uncommon / Rare / Very Rare / Legendary).
 - **Attunement** (yes / no; prerequisite if yes).
-- **Slot** (for wondrous items: head, neck, shoulders, arms, hands,
-  body, waist, feet, OR slotless for held / pocket items).
+- **Worn-item common sense** (5e 2024 has no body-slot rules — a
+  character could technically wear two helms. The real constraint is
+  attunement, max 3 items. Beyond that, use table-level common sense:
+  a GM can rule that a second helm looks absurd or physically doesn't
+  fit, but that's a narrative call, not a mechanical slot system).
 
 Match the mechanical frame to the lore. A Legendary helm should not
 behave like a Common cantrip-on-demand item. A Common potion should
@@ -439,10 +442,9 @@ skill. Either reframe as Legendary, or wait for the Artifact skill.
 Load these as needed — not all at once.
 
 - `references/rarity-and-attunement-guide.md` — The 5 rarity tiers with
-  power-level expectations, gold price ranges (DMG 2024), reward
-  cadence by tier, attunement rules, attunement-prerequisite patterns,
-  slot rules for wondrous items.
-- `references/item-categories-2024.md` — The 8 standard categories
+  power-level expectations, gold base values (DMG 2024), reward
+  cadence by tier, attunement rules, attunement-prerequisite patterns.
+- `references/item-categories-2024.md` — The 9 standard categories
   detailed: Armor, Weapons, Potions, Rings, Rods, Scrolls, Staves,
   Wands, Wondrous Items. For each: format conventions, naming
   patterns, sub-types, balance considerations, common pitfalls.
