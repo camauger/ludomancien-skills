@@ -25,13 +25,16 @@ deliver before greenlighting production. Honest, specific, constructive.
 ## Before You Begin
 
 1. **Identify the game system.** Load `references/system-mechanics.md` for the relevant
-   system section. If the system is not specified, infer from stat blocks, terminology, or ask.
+   system section (for D&D 5e 2024 this covers non-statblock mechanics only — see step 4).
+   If the system is not specified, infer from stat blocks, terminology, or ask.
 2. **Identify the product type.** The audit axes adapt weight based on product type (see below).
 3. **Check for brand context.** If the supplement is for a known brand (Fantasy Vixens,
    Ludomancien, etc.) or the user specifies brand expectations, load `references/brand-profiles.md`.
    If no brand context exists, skip Axis 6 or run it as generic market-fit.
-4. **Check for stat blocks.** If the supplement contains stat blocks with CR/level ratings,
-   load `references/stat-block-validation.md` for the calculation protocol.
+4. **Check for stat blocks.** If the supplement contains D&D 5e 2024 stat blocks with CR
+   ratings, plan to delegate their validation to `stat-block-validator` (one call per stat
+   block — see Axis 2). For any other system, load `references/system-mechanics.md` for
+   that system's mechanical checklist, including stat blocks where applicable.
 
 ---
 
@@ -94,37 +97,51 @@ Assess the prose at document level, not line level (line-level tics are the doma
 
 ### Axis 2 — Mechanical Coherence
 
-Validate every game-mechanical element against the declared system. Load the relevant
-section from `references/system-mechanics.md` before evaluating.
+Validate every game-mechanical element against the declared system.
 
-**Evaluate:**
+**Stat block validation is delegated, not performed here.**
 
-- **Stat block accuracy.** For any creature with a CR/level, run the validation protocol
-  from `references/stat-block-validation.md`. Check: AC calculation (armor + shield + Dex),
-  HP calculation (hit dice formula vs. declared HP), ability score → modifier consistency,
-  saving throw proficiency bonus, skill bonuses, attack bonus (proficiency + ability mod),
-  damage dice (weapon base + ability mod + any declared bonuses — flag unexplained bonuses),
-  spell save DCs.
-- **CR / encounter balance.** Does the declared CR match the offensive and defensive profile?
-  A CR that is off by >1 in either direction is a mechanical flaw that experienced GMs will catch.
+- **D&D 5e 2024 stat blocks:** invoke the `stat-block-validator` skill once per stat block
+  in the supplement (never batch multiple stat blocks into one call — see that skill's
+  boundary). Pass it the stat block text as-is. Collect its structured defect report
+  (format / arithmetic / CR math / action economy / vocabulary, each with severity) and
+  fold the findings straight into this axis's report — do not re-derive or re-check the
+  arithmetic yourself, and do not paraphrase away the severity ratings.
+- **Any other system** (5e 2014, PF2e, OSR, narrative): no dedicated validator skill exists
+  yet. Load `references/system-mechanics.md` and run that system's checklist, including its
+  stat-block checks, directly.
+
+**Evaluate directly in this axis** (applies regardless of system, and is never covered by
+`stat-block-validator`, which is pure mechanical audit and stays silent on design intent):
+
+- **CR / encounter balance as a design choice.** Where `stat-block-validator` flags a CR
+  math mismatch, treat that as a finding to report, not to re-verify. Where the math checks
+  out, still assess whether the *design* — not just the arithmetic — fits the supplement's
+  intended encounters.
 - **Feature interactions.** Do the creature's features create unintended loops, exploits, or
   dead abilities? (Example: a frightened condition that the creature's own aura prevents allies
-  from suffering — useful against PCs but makes the feature text confusing.)
+  from suffering — useful against PCs but makes the feature text confusing.) This is editorial
+  judgment about design intent, not arithmetic, so it stays in this reviewer's scope.
 - **System version compatibility.** If the product declares dual compatibility (e.g., 5e
   2014/2024), check for known breaking changes between versions (exhaustion rules, weapon
   mastery, revised conditions). Flag any mechanic that works in one version but is ambiguous
   or broken in the other.
 - **Magic item formatting.** Items should follow the system's convention for type, rarity,
   attunement, and property description.
-- **DC calibration.** Flag if >60% of DCs in the document are the same value (the "DC 15
-  problem" — AI-generated content anchors to 15 as a default "medium" difficulty). Varied
-  DCs (10–18 range for CR 5–15 content) indicate intentional calibration.
+- **Non-statblock mechanics** (5e 2024 DC calibration, rest economy, treasure placement; the
+  equivalent checks for other systems). See `references/system-mechanics.md` for the
+  system-specific checklist — this applies even for 5e 2024 supplements, since
+  `stat-block-validator` only covers stat blocks.
 
 **Verdict criteria:**
-- Strong: All math checks out, CR is defensible, features are clean.
-- Adequate: Minor arithmetic issues (1–2 errors) that don't affect play significantly.
-- Needs Work: CR mismatch >1, multiple calculation errors, or version-ambiguous mechanics.
-- Blocking: Stat blocks would not survive table play. Math is visibly wrong.
+- Strong: All delegated stat block validations pass (or pass with only Minor/Informational
+  findings), CR is defensible as a design choice, non-statblock mechanics check out.
+- Adequate: `stat-block-validator` returns Medium-severity findings only, or 1–2 non-statblock
+  arithmetic issues that don't affect play significantly.
+- Needs Work: `stat-block-validator` returns one or more Major findings, or multiple
+  non-statblock calculation errors, or version-ambiguous mechanics.
+- Blocking: `stat-block-validator` reports the stat block would not survive table play (Major
+  CR mismatch, broken core arithmetic), or the equivalent for a non-5e-2024 system.
 
 ---
 
@@ -310,6 +327,9 @@ and remaining distance, not a full re-review that ignores the work they just did
 This skill is the **whole-product reviewer**. It identifies problems but delegates
 specialized fixes:
 
+- **D&D 5e 2024 stat block validation** → delegated to `stat-block-validator` as part of
+  Axis 2 itself (one call per stat block), not a post-review handoff. Its structured
+  findings are consumed directly into the Axis 2 report.
 - **Prose-level tic detection** → hand off to `editorial-tic-auditor`
 - **Originality / cliché audit** → hand off to `ttrpg-cliche-buster`
 - **Product listing / pricing strategy** → hand off to `digital-product-evaluator`
@@ -345,13 +365,18 @@ clearly what can and cannot be evaluated from a partial submission. Do not inven
 
 Load these as needed — not all at once.
 
-- `references/system-mechanics.md` — System-specific validation rules, version differences,
-  common errors per system. Sections: D&D 5e 2014, D&D 5e 2024, Pathfinder 2e, OSR
-  (B/X + OSE), narrative systems (PbtA, Blades, Fate).
-- `references/brand-profiles.md` — Brand identity profiles with register, audience,
-  promise, and red flags. Includes: Fantasy Vixens, Ludomancien, and a template for
-  custom brand profiles the user can define.
-- `references/stat-block-validation.md` — Step-by-step CR calculation protocol for D&D 5e
-  (2014 and 2024 DMG methods), PF2e creature building benchmarks, and OSR HD-based
-  validation. Includes damage-per-round benchmarks by CR, effective HP multipliers, and
-  common AI errors in stat block generation.
+- `references/system-mechanics.md` — Short per-system mechanical checklists for Axis 2.
+  Sections: D&D 5e 2024 (non-statblock mechanics only — DCs, rest economy, treasure
+  placement; stat blocks are delegated to `stat-block-validator`), D&D 5e 2014 (Legacy),
+  Pathfinder 2e, OSR (B/X + OSE), and narrative systems (PbtA / FitD / Fate). For every
+  system other than 5e 2024, this file's checklist includes stat blocks, since no
+  dedicated validator exists for those systems yet.
+- `references/brand-profiles.md` — Brand identity profiles for Axis 5. Includes voice
+  markers, authorized registers, brand markers, and Strong/Adequate/Needs Work/Blocking
+  scoring criteria for Fantasy Vixens and Ludomancien, plus a template for custom brand
+  profiles the user can define. Also holds the published-canon name list (e.g., Maren)
+  that must never be flagged as a generic AI-generated name.
+
+**Stat block validation is not a reference file to load** — it's a delegation. For D&D 5e
+2024 stat blocks, invoke the `stat-block-validator` skill (see Axis 2) instead of loading
+a reference file.
