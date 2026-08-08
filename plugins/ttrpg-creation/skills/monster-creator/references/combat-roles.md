@@ -56,9 +56,12 @@ locked in melee. Trades sustained damage for positional flexibility.
 
 **Examples by CR:**
 - CR 1: Goblin Skirmisher (variant), Tribal Skirmisher
-- CR 5: Manticore (ranged + flying), Veteran Scout
-- CR 10: Drow Captain, Sword Wraith Commander
+- CR 3: Manticore (ranged + flying), Veteran (reflavored as a scout)
 - CR 15: Adult Bronze Dragon (mobile + breath weapon)
+
+Other flavor options (CR not confidently verified against an official
+2024 stat block — calibrate case-by-case with Section 2 of
+`cr-design-protocol-2024.md`): Drow Captain, Sword Wraith Commander.
 
 **Plays best in:** open terrain with movement room, multi-level
 environments (catwalks, rooftops), encounters where the GM uses the
@@ -93,10 +96,14 @@ melee. Trades mobility and Dex for HP and damage.
 - Recharge ability: area damage breath or thunderous attack
 
 **Examples by CR:**
-- CR 1: Ogre, Berserker
+- CR 2: Ogre, Berserker
 - CR 5: Hill Giant, Bulette
-- CR 10: Fire Giant, Stone Giant
-- CR 15: Mammoth-mounted Warlord, Ancient White Dragon (Brute slant)
+- CR 7: Stone Giant
+- CR 9: Fire Giant
+- CR 20: Ancient White Dragon (Brute slant)
+
+Other flavor options (CR not confidently verified): Mammoth-mounted
+Warlord.
 
 **Plays best in:** focal point of room, choke points the brute can
 hold, encounters where the party can't avoid melee.
@@ -130,10 +137,15 @@ enough to maintain range but vulnerable in melee.
 - A weak melee option for emergencies
 
 **Examples by CR:**
-- CR 1: Goblin Boss (with shortbow), Bandit Captain
-- CR 5: Mage, Elf Archer, Spellweaver
-- CR 10: Adult Black Dragon (acid breath), War Mage
-- CR 15: Archmage, Adult Blue Dragon
+- CR 1: Goblin Boss (with shortbow)
+- CR 2: Bandit Captain
+- CR 6: Mage
+- CR 12: Archmage
+- CR 14: Adult Black Dragon (acid breath)
+- CR 16: Adult Blue Dragon
+
+Other flavor options (CR not confidently verified): Elf Archer,
+Spellweaver, War Mage.
 
 **Plays best in:** elevated positions, behind cover, layered defenses
 (brute in front, artillery behind).
@@ -169,10 +181,12 @@ repeat. Punishes parties that don't watch their backs.
 - Often: poisons, paralysis, or restrain effects on hit
 
 **Examples by CR:**
-- CR 1/4: Giant Spider (web ambusher), Stirge
-- CR 5: Mimic-variant, Drow Inquisitor (assassin-build)
-- CR 10: Adult Green Dragon (forest stalker), Slithering Tracker
-- CR 15: Roper, Mind Flayer (ambush variant)
+- CR 1/8: Stirge
+- CR 1: Giant Spider (web ambusher)
+- CR 3: Slithering Tracker
+- CR 5: Roper, Mimic-variant, Drow Inquisitor (assassin-build)
+- CR 7: Mind Flayer (ambush variant)
+- CR 15: Adult Green Dragon (forest stalker)
 
 **Plays best in:** environments with hiding spots (dungeons, forests,
 fog, dim corridors), encounters where the lurker can choose its
@@ -208,10 +222,12 @@ monster.
 
 **Examples by CR:**
 - CR 1/2: Hobgoblin Soldier (Pack Tactics + javelin/longsword)
-- CR 3: Knight, Veteran (standard fantasy fighter)
-- CR 5: Hobgoblin Captain, Gladiator
-- CR 10: War Priest, Elite Soldier
-- CR 15: Warden, Ancient Bronze Dragon (Soldier slant)
+- CR 3: Knight, Veteran (standard fantasy fighter), Hobgoblin Captain
+- CR 5: Gladiator
+- CR 22: Ancient Bronze Dragon (Soldier slant)
+
+Other flavor options (CR not confidently verified): War Priest, Elite
+Soldier, Warden.
 
 **Plays best in:** front-line of formations, defensive positions,
 encounters with multiple monsters where the Soldier locks down
@@ -245,11 +261,13 @@ restricts movement, debuffs party. Damage is secondary.
 - AoE control spell (Hypnotic Pattern, Web, Black Tentacles)
 
 **Examples by CR:**
-- CR 2: Sea Hag (charm gaze), Banshee (frighten cone)
-- CR 5: Mind Flayer (Stunning Squid), Banshee
-- CR 10: Adult Brass Dragon (sleep + deep speech), Glabrezu (Spellcasting)
-- CR 15: Vampire (Charm + Dominate Person), Adult Green Dragon
-  (Suggestion in dragon form)
+- CR 2: Sea Hag (charm gaze)
+- CR 4: Banshee (frighten cone)
+- CR 7: Mind Flayer (Stunning Squid)
+- CR 9: Glabrezu (Spellcasting)
+- CR 13: Adult Brass Dragon (sleep + deep speech), Vampire (Charm +
+  Dominate Person)
+- CR 15: Adult Green Dragon (Suggestion in dragon form)
 
 **Plays best in:** with allies who benefit from disabled party
 members (a controller + a brute is the classic boss combo),
@@ -287,10 +305,12 @@ the field.
 - Personal attack option that's average for CR
 
 **Examples by CR:**
-- CR 3: Hobgoblin Captain, Knight Commander
-- CR 5: Hobgoblin Warlord, War Priest
-- CR 10: Knight Lord, Bandit Lord
-- CR 15: General, Cult Leader (Bonded with a Fiend), Black Knight
+- CR 3: Hobgoblin Captain
+- CR 6: Hobgoblin Warlord
+
+Other flavor options (CR not confidently verified): Knight Commander,
+War Priest, Knight Lord, Bandit Lord, General, Cult Leader (Bonded
+with a Fiend), Black Knight.
 
 **Plays best in:** encounters with minions (the Leader is force-
 multiplying *something*), formations of 5+ creatures.
@@ -325,10 +345,14 @@ caster, etc.
 - Reaction that disrupts the action being taken against it
 
 **Examples by CR:**
-- CR 5: Mage Slayer, Inquisitor
-- CR 10: Beholder (anti-caster eyes), Mind Flayer (anti-mental)
-- CR 15: Death Knight (Magic Resistance + Counterspell)
-- CR 20: Lich (massive anti-party toolkit)
+- CR 7: Mind Flayer (anti-mental)
+- CR 13: Beholder (anti-caster eyes)
+- CR 17: Death Knight (Magic Resistance + Counterspell)
+- CR 21: Lich (massive anti-party toolkit)
+
+Other flavor options (CR not confidently verified; "Mage Slayer" here
+is a build concept, not a stated official stat block): Mage Slayer,
+Inquisitor.
 
 **Plays best in:** encounters where the Spoiler counters a specific
 party strength. A Spoiler vs. a caster-heavy party is a memorable

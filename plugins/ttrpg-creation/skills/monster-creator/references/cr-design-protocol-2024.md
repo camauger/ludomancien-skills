@@ -20,53 +20,77 @@ Each row shows the expected values for a creature *at* that CR. A
 monster designed for CR X should fall close to these numbers; deviation
 in one stat is offset by adjustment in another (see Section 4).
 
-| CR | Prof Bonus | AC | HP | Attack Bonus | DPR | Save DC | XP |
-|---|---|---|---|---|---|---|---|
-| 0 | +2 | ≤13 | 1–6 | +3 | 0–1 | 13 | 0 or 10 |
-| 1/8 | +2 | 13 | 7–35 | +3 | 2–3 | 13 | 25 |
-| 1/4 | +2 | 13 | 36–49 | +3 | 4–5 | 13 | 50 |
-| 1/2 | +2 | 13 | 50–70 | +3 | 6–8 | 13 | 100 |
-| 1 | +2 | 13 | 71–85 | +3 | 9–14 | 13 | 200 |
-| 2 | +2 | 13 | 86–100 | +3 | 15–20 | 13 | 450 |
-| 3 | +2 | 13 | 101–115 | +4 | 21–26 | 13 | 700 |
-| 4 | +2 | 14 | 116–130 | +5 | 27–32 | 14 | 1,100 |
-| 5 | +3 | 15 | 131–145 | +6 | 33–38 | 15 | 1,800 |
-| 6 | +3 | 15 | 146–160 | +6 | 39–44 | 15 | 2,300 |
-| 7 | +3 | 15 | 161–175 | +6 | 45–50 | 15 | 2,900 |
-| 8 | +3 | 16 | 176–190 | +7 | 51–56 | 16 | 3,900 |
-| 9 | +4 | 16 | 191–205 | +7 | 57–62 | 16 | 5,000 |
-| 10 | +4 | 17 | 206–220 | +7 | 63–68 | 16 | 5,900 |
-| 11 | +4 | 17 | 221–235 | +8 | 69–74 | 17 | 7,200 |
-| 12 | +4 | 17 | 236–250 | +8 | 75–80 | 17 | 8,400 |
-| 13 | +5 | 18 | 251–265 | +8 | 81–86 | 18 | 10,000 |
-| 14 | +5 | 18 | 266–280 | +8 | 87–92 | 18 | 11,500 |
-| 15 | +5 | 18 | 281–295 | +8 | 93–98 | 18 | 13,000 |
-| 16 | +5 | 18 | 296–310 | +9 | 99–104 | 18 | 15,000 |
-| 17 | +6 | 19 | 311–325 | +10 | 105–110 | 19 | 18,000 |
-| 18 | +6 | 19 | 326–340 | +10 | 111–116 | 19 | 20,000 |
-| 19 | +6 | 19 | 341–355 | +10 | 117–122 | 19 | 22,000 |
-| 20 | +6 | 19 | 356–400 | +10 | 123–140 | 19 | 25,000 |
-| 21 | +7 | 19 | 401–445 | +11 | 141–158 | 20 | 33,000 |
-| 22 | +7 | 19 | 446–490 | +11 | 159–176 | 20 | 41,000 |
-| 23 | +7 | 19 | 491–535 | +11 | 177–194 | 20 | 50,000 |
-| 24 | +7 | 19 | 536–580 | +11 | 195–212 | 21 | 62,000 |
-| 25 | +8 | 19 | 581–625 | +12 | 213–230 | 21 | 75,000 |
-| 26 | +8 | 19 | 626–670 | +12 | 231–248 | 21 | 90,000 |
-| 27 | +8 | 19 | 671–715 | +12 | 249–266 | 22 | 105,000 |
-| 28 | +8 | 19 | 716–760 | +12 | 267–284 | 22 | 120,000 |
-| 29 | +9 | 19 | 761–805 | +13 | 285–302 | 22 | 135,000 |
-| 30 | +9 | 19 | 806–850 | +13 | 303–320 | 23 | 155,000 |
+**HP is given as two columns.** Column A is the 2014 DMG *construction*
+target (Monster Statistics by CR) — it is a theoretical ceiling derived
+from the CR-building formula, not what published monsters actually
+carry. Column B is the **published-monster median**, sampled from
+actual Monster Manual stat blocks at each CR: this is what a creature
+at that CR *actually* has in play, and it runs dramatically lower at
+low CR (a CR 1 Ogre-tier brute has ~60 HP, not 71–85; most true CR 1
+monsters sit well under 40). **Use column B for new designs.** Column A
+is kept for reference and for GMs cross-checking against the 2014
+construction method; the two columns converge from CR 8 upward, where
+the DMG formula and published medians agree closely.
+
+| CR | Prof Bonus | AC | HP — A: DMG construction target (2014 method) | HP — B: published-monster median (recommended) | Attack Bonus | DPR | Save DC | XP |
+|---|---|---|---|---|---|---|---|---|
+| 0 | +2 | ≤13 | 1–6 | 1–6 | +3 | 0–1 | 13 | 0 or 10 |
+| 1/8 | +2 | 13 | 7–35 | 7–20 | +3 | 2–3 | 13 | 25 |
+| 1/4 | +2 | 13 | 36–49 | 15–28 | +3 | 4–5 | 13 | 50 |
+| 1/2 | +2 | 13 | 50–70 | 20–35 | +3 | 6–8 | 13 | 100 |
+| 1 | +2 | 13 | 71–85 | 15–35 | +3 | 9–14 | 13 | 200 |
+| 2 | +2 | 13 | 86–100 | 40–60 | +3 | 15–20 | 13 | 450 |
+| 3 | +2 | 13 | 101–115 | 55–80 | +4 | 21–26 | 13 | 700 |
+| 4 | +2 | 14 | 116–130 | 75–100 | +5 | 27–32 | 14 | 1,100 |
+| 5 | +3 | 15 | 131–145 | 95–125 | +6 | 33–38 | 15 | 1,800 |
+| 6 | +3 | 15 | 146–160 | 120–150 | +6 | 39–44 | 15 | 2,300 |
+| 7 | +3 | 15 | 161–175 | 150–175 | +6 | 45–50 | 15 | 2,900 |
+| 8 | +3 | 16 | 176–190 | 176–190 (converged) | +7 | 51–56 | 16 | 3,900 |
+| 9 | +4 | 16 | 191–205 | 191–205 (converged) | +7 | 57–62 | 16 | 5,000 |
+| 10 | +4 | 17 | 206–220 | 206–220 (converged) | +7 | 63–68 | 16 | 5,900 |
+| 11 | +4 | 17 | 221–235 | 221–235 (converged) | +8 | 69–74 | 17 | 7,200 |
+| 12 | +4 | 17 | 236–250 | 236–250 (converged) | +8 | 75–80 | 17 | 8,400 |
+| 13 | +5 | 18 | 251–265 | 251–265 (converged) | +8 | 81–86 | 18 | 10,000 |
+| 14 | +5 | 18 | 266–280 | 266–280 (converged) | +8 | 87–92 | 18 | 11,500 |
+| 15 | +5 | 18 | 281–295 | 281–295 (converged) | +8 | 93–98 | 18 | 13,000 |
+| 16 | +5 | 18 | 296–310 | 296–310 (converged) | +9 | 99–104 | 18 | 15,000 |
+| 17 | +6 | 19 | 311–325 | 311–325 (converged) | +10 | 105–110 | 19 | 18,000 |
+| 18 | +6 | 19 | 326–340 | 326–340 (converged) | +10 | 111–116 | 19 | 20,000 |
+| 19 | +6 | 19 | 341–355 | 341–355 (converged) | +10 | 117–122 | 19 | 22,000 |
+| 20 | +6 | 19 | 356–400 | 356–400 (converged) | +10 | 123–140 | 19 | 25,000 |
+| 21 | +7 | 19 | 401–445 | 401–445 (converged) | +11 | 141–158 | 20 | 33,000 |
+| 22 | +7 | 19 | 446–490 | 446–490 (converged) | +11 | 159–176 | 20 | 41,000 |
+| 23 | +7 | 19 | 491–535 | 491–535 (converged) | +11 | 177–194 | 20 | 50,000 |
+| 24 | +7 | 19 | 536–580 | 536–580 (converged) | +11 | 195–212 | 21 | 62,000 |
+| 25 | +8 | 19 | 581–625 | 581–625 (converged) | +12 | 213–230 | 21 | 75,000 |
+| 26 | +8 | 19 | 626–670 | 626–670 (converged) | +12 | 231–248 | 21 | 90,000 |
+| 27 | +8 | 19 | 671–715 | 671–715 (converged) | +12 | 249–266 | 22 | 105,000 |
+| 28 | +8 | 19 | 716–760 | 716–760 (converged) | +12 | 267–284 | 22 | 120,000 |
+| 29 | +9 | 19 | 761–805 | 761–805 (converged) | +13 | 285–302 | 22 | 135,000 |
+| 30 | +9 | 19 | 806–850 | 806–850 (converged) | +13 | 303–320 | 23 | 155,000 |
+
+*CR 1/4 and CR 3–7 in column B are interpolated bridge values between
+the anchored published-monster bands (CR 1/8, 1/2, 1, 2, and the CR 8
+convergence point) — treat them as reasonable midpoints, not sampled
+medians, when calibrating a design at those specific CRs.*
 
 **Reading the table:**
 
 - **AC** is the expected armor class. ±1 is normal variance; ±2 starts
   to shift the effective CR.
-- **HP** is the *average* hit points. Use the midpoint of the range.
+- **HP** — use column B (published-monster median) for new designs;
+  it produces monsters that feel right next to existing Monster
+  Manual creatures. Use the midpoint of the recommended band. Column A
+  remains available for cross-checking against the 2014 construction
+  formula, but designing straight to column A at low CR produces
+  monsters noticeably tankier than their official counterparts.
 - **Attack Bonus** applies to weapon attacks. Add proficiency bonus +
   relevant ability modifier and check against this number.
 - **DPR** is *damage per round* averaged over 3 rounds, assuming all
   attacks hit (or assuming standard hit rate for save-based effects).
-  This is the single most important number for offensive balance.
+  This is the single most important number for offensive balance. See
+  the Action-Economy Guardrail (Section 2) for the round-1 nova check
+  this 3-round average can hide.
 - **Save DC** applies to abilities forcing saves. Calculated as
   `8 + proficiency bonus + relevant ability modifier`.
 
@@ -137,6 +161,54 @@ Either: (a) drop the resistance, (b) increase DPR significantly to
 CR 8 levels, or (c) accept that this creature is meant to be a
 sponge-defender rather than a damage threat.
 
+### Action-Economy Guardrail
+
+The 3-round DPR average hides two failure modes a single number can't
+catch. Check both before finalizing offense.
+
+**Nova (round 1) DPR vs 3-round average.** Recharge abilities,
+alpha-strike multiattacks, and "first turn" triggers can front-load
+massive round-1 damage while still averaging correctly over 3 rounds.
+Compute round-1 DPR (assume the recharge/burst fires) separately from
+the 3-round average:
+- If round-1 DPR exceeds the 3-round average by more than ~50%, the
+  creature is a nova design — flag it explicitly in the tactics notes
+  ("this creature front-loads its damage; expect a brutal opening
+  round") so the GM isn't surprised at the table.
+- A nova creature that also blows past the single-PC burst cap below
+  is the most likely cause of a "that one-shot my character" complaint.
+
+**Single-PC burst cap.** Sum every source of damage the creature can
+land on ONE PC in a single round (multiattack + bonus action + reaction
++ recharge, assuming everything hits). Compare against that PC's
+expected HP at the party's level (roughly `level × 8` to `level × 10`
+for a non-tank PC):
+- Burst ≤ 50% of expected single-target HP: safe.
+- Burst 50–75%: acceptable for a single dramatic beat (boss opener,
+  ambush), but it should not repeat every round.
+- Burst > 75%: redesign — spread the multiattack across targets, put
+  the recharge on a longer cadence, or require an actual to-hit roll
+  against a realistic AC instead of an automatic hit.
+
+**Condition value as denied actions.** A save-or-suck condition
+(stun, paralysis, restrain, banishment) is worth more than its
+"equivalent damage" framing suggests, because it removes the target's
+actions rather than reducing an HP total. Price it in **enemy actions
+denied**, not damage:
+- 1 round of a single PC unable to act ≈ that PC's full turn removed
+  from the fight (roughly one multiattack's worth of party DPR denied).
+- A condition that also strips reactions or breaks concentration is
+  worth more — treat it as ~1.5× the base value.
+- A condition affecting multiple PCs (AoE fear, AoE restrain)
+  multiplies by the number of PCs affected, and should be weighed
+  against the offensive CR bump the same way "save-or-suck" damage
+  already is (see "Damage adjustment for save-or-suck" above).
+- This "actions denied" framing is the shared currency for comparing
+  damage, control, and buff/debuff effects on the same scale — see
+  `combat-roles.md` for how each combat role spends this currency
+  differently (a Controller trades DPR for it; a Brute mostly ignores
+  it).
+
 ---
 
 ## 3. Combat Length Calibration
@@ -178,14 +250,18 @@ You can shape *how a creature feels* without moving its CR:
 Quick reference values for each CR's stat block. Use these as starting
 points and adjust by role (see `combat-roles.md`).
 
-### CR 1 baseline
+### CR 1 baseline (calibrated to column B, the published-monster median)
 
 ```
-AC 13 · HP 75 (10d8+30) · Speed 30 ft.
+AC 13 · HP 25 (3d8+9) · Speed 30 ft.
 Ability scores: 14 / 12 / 14 / 10 / 12 / 10 (Brute slant)
 Prof Bonus +2
-Attack: +5 to hit (Str +2 + prof +2 + magic +1) — 1d8+3 (avg 7.5) ×1
-DPR: ~11
+Attack: +4 to hit (Str +2 + prof +2) — 1d8+2 (avg 6.5) ×1
+DPR: ~6.5 on a single attack; add a second attack, a bonus-action
+strike, or a rider effect to climb toward the DPR band (9–14) without
+also inflating HP back toward column A's 71–85. No "magic +1" baked
+into the baseline — if the design calls for a magic weapon, add it as
+an explicit, intentional trait, not a hidden math patch.
 ```
 
 ### CR 5 baseline
