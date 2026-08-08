@@ -551,7 +551,12 @@ When the creature dies, regional effects fade over 1d10 days.
 
 ---
 
-## 9. Mythic Actions (CR 21+)
+## 9. Legacy: Mythic Actions (CR 21+, opt-in only)
+
+**Legacy note:** Mythic actions are 2020 Theros Beyond Death design,
+not 2024 Monster Manual standard — no 2024 corpus entry uses them.
+Offer this pattern only as an opt-in extra when the user explicitly
+wants a "second phase" boss; don't include it by default at CR 21+.
 
 Mythic actions trigger when a creature reaches a specified HP
 threshold (often 50% HP). The creature gains a second wind of

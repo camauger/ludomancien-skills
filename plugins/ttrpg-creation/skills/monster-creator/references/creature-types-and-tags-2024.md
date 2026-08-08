@@ -173,7 +173,7 @@ species: humans, elves, dwarves, halflings, orcs, goblins, gnolls,
 kobolds, lizardfolk.
 
 - **Examples:** Cultist, Bandit, Bandit Captain, Knight, Mage,
-  Tribal Warrior, Berserker
+  Berserker
 - **Typical alignment:** Any
 - **Common traits:** Skill-based (Stealth, Athletics), trained
   weapons, organized tactics (Pack Tactics for goblinoids)
@@ -181,7 +181,13 @@ kobolds, lizardfolk.
 - **Design notes:** Humanoids are *susceptible to charm and fear* —
   this is a defining vulnerability for parties with enchantment
   casters. A Humanoid monster that's effectively immune to charm
-  (without a tag or trait explaining why) breaks expectations.
+  (without a tag or trait explaining why) breaks expectations. The
+  2024 Monster Manual dropped the term "race" entirely (replaced by
+  "species" / "lineage") and cut most single-species humanoid stat
+  blocks in favor of generic, role-based entries (Bandit, Cultist,
+  Guard, Knight, Thug) reused across any humanoid species via
+  reflavoring — don't design a new stat block per species unless the
+  species has a genuinely distinct mechanical niche.
 
 ### Monstrosity
 
@@ -274,7 +280,6 @@ parentheses after the type: e.g., `Humanoid (Goblinoid)`.
 | Human | Humanoid | Human lineage |
 | Shapechanger | Any | Can alter form (lycanthropes, ditto-style) |
 | Titan | Any | Cosmic-scale, planar-significance creature |
-| Any race | Humanoid | "Use any humanoid species" for generic blocks |
 
 ### Tag effects on play
 
@@ -374,33 +379,37 @@ deliberately, not by gut.
 ## 6. French Vocabulary for Stat Blocks
 
 If the user's brief is in French, use this vocabulary for stat block
-labels.
+labels. Rows follow the 2024 merged-line format (see the SKILL.md
+Step 2 layout): saves live in the ability table's **Save** column,
+not on a separate line; damage and condition immunities merge into
+one **Immunities** line.
 
 | English | Français |
 |---|---|
 | Armor Class (AC) | Classe d'armure (CA) |
+| Initiative | Initiative |
 | Hit Points (HP) | Points de vie (PV) |
 | Speed | Vitesse |
 | STR / DEX / CON / INT / WIS / CHA | FOR / DEX / CON / INT / SAG / CHA |
-| Saving Throws | Jets de sauvegarde |
+| Score / Mod / Save (ability table columns) | Score / Mod / Sauvegarde |
 | Skills | Compétences |
-| Damage Resistances | Résistances aux dégâts |
-| Damage Immunities | Immunités aux dégâts |
-| Damage Vulnerabilities | Vulnérabilités aux dégâts |
-| Condition Immunities | Immunités aux états |
+| Vulnerabilities | Vulnérabilités |
+| Resistances | Résistances |
+| Immunities (damage + conditions, one merged line) | Immunités (dégâts + états, une seule ligne) |
+| Gear | Équipement |
 | Senses | Sens |
 | Languages | Langues |
-| Challenge | Facteur de Puissance (FP) |
+| Challenge (CR) | Facteur de Puissance (FP) |
 | Proficiency Bonus (PB) | Bonus de maîtrise (BM) |
 | Traits | Capacités |
 | Actions | Actions |
 | Bonus Actions | Actions bonus |
 | Reactions | Réactions |
 | Legendary Actions | Actions légendaires |
-| Lair Actions | Actions de repaire |
-| Regional Effects | Effets régionaux |
 | Multiattack | Attaque multiple |
 | Recharge X–X | Recharge X–X |
+| *Legacy, opt-in only:* Lair Actions | Actions de repaire |
+| *Legacy, opt-in only:* Regional Effects | Effets régionaux |
 
 ### French alignment terms
 
