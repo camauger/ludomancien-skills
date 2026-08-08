@@ -144,6 +144,24 @@ Each entry follows this format:
   action; only use passive agency where the story genuinely needs the character to be
   surprised by her own behavior.
 
+### V-007 — Correction Structure ("or not only" / "or rather" / "or perhaps")
+- **Pattern:** A statement is immediately hedged and re-aimed by a correction clause —
+  `or not only` / `or rather` / `or perhaps` — the same corrective reflex as the Not-X-Y
+  family, but built as an appended clause instead of a leading contrast.
+- **Detection:** Extract every sentence containing `or not only` / `or rather` / `or
+  perhaps` used as a mid-sentence correction. Flag any structure appearing > 2× in a single
+  story or > 3× across the corpus.
+- **Fix direction:** Try omitting the correction and letting the first statement carry
+  ambiguity on its own, rather than walking it back with a second clause.
+
+### V-008 — Tricolon List (adj, adj, and adj)
+- **Pattern:** A three-item list — three adjectives, or three nouns — used as the default
+  way to intensify a description (`quiet, patient, and cruel`).
+- **Detection:** Extract every three-item adjective or noun list joined by `and`. Flag any
+  structure appearing > 2× in a single story or > 3× across the corpus.
+- **Fix direction:** Try a single well-chosen word instead of the triad — specificity beats
+  accumulation.
+
 ---
 
 ## D — Doublon Tics (Inter-Story Duplicates)
@@ -226,6 +244,18 @@ Each entry follows this format:
   story-specific loss of control (shock, dissociation); otherwise attribute the reaction to
   a conscious, described sensation.
 
+### A-003 — Eyes/Lips Autonomous Signal
+- **Pattern:** Eyes or lips act as an autonomous grammatical subject to signal arousal or
+  connection without the character choosing the movement — `"her lips parted"` as the
+  default arousal signal, `"his eyes found hers across the room"` as the default
+  connection signal.
+- **Detection:** Scan for `eyes` / `lips` as grammatical subject of an involuntary verb
+  (`find`, `part`, `catch`). Count per story alongside other autonomous body-part
+  constructions; flag if the story total exceeds 4.
+- **Fix direction:** Attribute the movement to the character's choice or attention
+  (`"she let her lips part"`, `"he searched the room for her"`), or cut the beat and show
+  the connection through dialogue or action instead.
+
 ---
 
 ## R — Rhythmic Tics
@@ -247,6 +277,15 @@ Each entry follows this format:
   the corpus.
 - **Fix direction:** Write one full sentence with a subordinate clause instead — complexity,
   not fragmentation, communicates the intensity.
+
+### R-003 — Slow-Motion Adverb-Weighted Passage
+- **Pattern:** A passage slows down a peak-intensity moment by narrating every
+  micro-movement, each one weighted with an adverb, stretching a single action across
+  several sentences.
+- **Detection:** Identify peak-intensity passages per story. Flag any passage that narrates
+  ≥ 3 consecutive micro-movements, each carrying its own adverb, as a single beat.
+- **Fix direction:** Cut the passage to two or three actions maximum; trust the reader to
+  fill in the rest rather than narrating every intermediate motion.
 
 ---
 
@@ -315,6 +354,14 @@ Each entry follows this format:
 - **Fix direction:** Establish the same disorientation through a concrete sensory detail or
   action rather than the recognition-contrast sentence frame.
 
+### O-003 — Physical Description Opening ("She was [adjective]")
+- **Pattern:** The story's first sentence opens by describing the POV or focal character
+  with a simple adjective of physical or temperamental state — `"She was [adjective]"`.
+- **Detection:** Compare first-sentence grammatical skeletons across stories; flag if > 2
+  stories open with a `[Pronoun] was [adjective]` physical/temperamental description.
+- **Fix direction:** Open on an action, a sensory detail of the setting, or a line of
+  dialogue instead of a static physical-description sentence.
+
 ---
 
 ## G — Mechanical Tics *(RPG supplements only)*
@@ -348,3 +395,16 @@ Each entry follows this format:
   expression used for > 3 distinct sources in one section.
 - **Fix direction:** Stagger CR across the encounter sequence deliberately; vary damage
   expressions across sources even when the average damage stays similar.
+
+### G-004 — Resource Uniformity (G-N)
+- **Pattern:** A resource count defaults to the same value regardless of the entity's role
+  or narrative weight — every legendary creature gets exactly 3 legendary actions, every
+  lair gets exactly 3 lair action slots, every NPC of a given tier has the identical skill
+  proficiency count.
+- **Detection:** Build a resource-count table (legendary action count, lair action slot
+  count, skill proficiency count per NPC role) across the supplement. Flag when a resource
+  value is identical across all entities that could plausibly differ (different roles,
+  different power levels, different narrative weight).
+- **Fix direction:** Calibrate resource counts to the specific entity — a weaker legendary
+  creature can have 2 legendary actions, a minor lair can have fewer or no lair actions, an
+  NPC's proficiency count should track their actual competence, not a template default.

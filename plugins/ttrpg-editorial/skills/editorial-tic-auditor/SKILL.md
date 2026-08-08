@@ -579,8 +579,14 @@ The library includes:
 - Frequency tics (F) — phrase and word counts with thresholds
 - Opening structure tics (O) — first-sentence patterns
 - RPG mechanical tics (G-S and G-N) — D&D 5e 2024 specific
-- Genre-specific defaults for dark fantasy, literary erotica, and D&D supplements
-- Zarathar-specific tic risks (Memory Saturation, Island Uniformity, Danger Flattening)
+
+Each entry follows the Pattern / Detection / Fix direction format, keyed by a stable
+`X-DEFAULT` or `X-NNN` ID per category. The library currently covers the AI-default tics
+named explicitly in this file's Tic Taxonomy, scan steps, and Replacement Principles — it
+does not (yet) include a genre-specific defaults block (dark fantasy / literary erotica /
+D&D supplements) or a project-specific risk catalog (e.g. Zarathar-specific risks). Per
+the library's usage rule, an audit MAY add such entries as real instances are identified
+in a project; existing entries are never deleted, only marked `retired`.
 
 **Script for F-scan** (use when filesystem is available):
 ```python
