@@ -46,7 +46,7 @@ This skill covers **standard 5e 2024 spells** at all levels and schools.
 |---|---|
 | Cantrips (level 0) → 9th-level spells | 10th+ level / Mythic / Epic spells |
 | All 8 schools (Abjuration, Conjuration, Divination, Enchantment, Evocation, Illusion, Necromancy, Transmutation) | Class features that look like spells (Monk's Step of the Wind, Warlock invocations, Fighter Battle Master maneuvers) |
-| All 13 standard PHB 2024 classes' spell lists (Artificer is 2024 reprint) | New class design |
+| The PHB 2024's 12 classes, of which 8 have spell lists (Bard, Cleric, Druid, Paladin, Ranger, Sorcerer, Warlock, Wizard) | New class design |
 | All casting times (Action, Bonus Action, Reaction, ritual, X minutes, X hours, 24h) | Crafting cost / time rules (use DMG crafting chapter) |
 | All durations (Instantaneous, Concentration up to X, fixed duration, Until dispelled) | Spell scroll pricing (use magic-item-creator) |
 | All effect types: damage, save, attack roll, control, buff/debuff, utility, summon, divination | Innate spellcasting on monsters (use monster-creator) |
@@ -94,11 +94,12 @@ Six things to settle before designing:
    do one primary thing well. A spell that does five things at
    once is a balance failure.
 
-5. **Class list.** Which classes can cast this spell? PHB 2024
-   spell lists: Bard, Cleric, Druid, Paladin, Ranger, Sorcerer,
-   Warlock, Wizard. (Artificer if using the 2024 reprint.) Spell
-   identity often hints at the right list — a Cleric spell evokes
-   the divine; a Wizard spell often involves studied geometry; a
+5. **Class list.** Which classes can cast this spell? Of the PHB
+   2024's 12 classes, 8 have spell lists: Bard, Cleric, Druid,
+   Paladin, Ranger, Sorcerer, Warlock, Wizard. (The Artificer is
+   not in the PHB 2024 — its update came later.) Spell identity
+   often hints at the right list — a Cleric spell evokes the
+   divine; a Wizard spell often involves studied geometry; a
    Druid spell ties to nature.
 
 6. **Identity hook.** The one thing that makes this spell *itself*
@@ -138,8 +139,9 @@ PHB-style entry.
 - **Level** (Cantrip / 1 / 2 / 3 / 4 / 5 / 6 / 7 / 8 / 9).
 - **School** (Abjuration / Conjuration / Divination / Enchantment /
   Evocation / Illusion / Necromancy / Transmutation).
-- **Class list.** Pick from PHB 2024: Bard, Cleric, Druid, Paladin,
-  Ranger, Sorcerer, Warlock, Wizard, Artificer.
+- **Class list.** Pick from the 8 PHB 2024 classes with spell
+  lists: Bard, Cleric, Druid, Paladin, Ranger, Sorcerer, Warlock,
+  Wizard.
 - **Ritual?** Eligible spells (most non-combat utility spells of
   any level) can be cast as a ritual, taking 10 extra minutes and
   consuming no slot. Combat spells (damage, control in combat) are
@@ -266,8 +268,8 @@ Examples (PHB 2024):
 - *Mage Hand:* range/weight expand at character levels.
 
 **Leveled spell scaling (higher slot):**
-A spell cast at a slot *higher* than its base level gains an
-"At Higher Levels" effect. Standard patterns:
+A spell cast at a slot *higher* than its base level gains a
+"Using a Higher-Level Spell Slot" effect. Standard patterns:
 - **+1d/slot:** Damage spells gain extra damage die per slot above
   base. Most common pattern.
 - **+1 target/slot:** Single-target spells affect one extra
@@ -293,8 +295,10 @@ Which classes get this spell? PHB 2024 lists are thematic:
 - **Warlock:** patron-themed, eldritch, dark utility.
 - **Wizard:** broad, often scholarly / studied; the default
   generalist arcane list.
-- **Artificer (2024 reprint):** invention, contraption, brief
-  utility, support.
+
+(These are the 8 PHB 2024 classes with spell lists, out of the
+PHB's 12 total classes. The Artificer is not in the PHB 2024 —
+its update came later — so it's out of scope here.)
 
 A signature spell can be **exclusive** to one class (rare, like
 *Eldritch Blast* to Warlock) or **shared** across 2–4 classes.
@@ -555,7 +559,8 @@ Before considering a spell complete:
       range, components, duration, classes.
 - [ ] Description: lead with effect, then conditions, then
       exceptions. 1–4 paragraphs.
-- [ ] Scaling (cantrip upgrade *or* "At Higher Levels").
+- [ ] Scaling (cantrip upgrade *or* "Using a Higher-Level Spell
+      Slot").
 - [ ] Identity hook visible (the spell isn't interchangeable with
       a same-level same-school neighbor).
 - [ ] Power budget appropriate to level (load

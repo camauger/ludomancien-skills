@@ -51,14 +51,20 @@ spell's level.
 | 2nd | 3d8–4d8 | 4d6 |
 | 3rd | 6d6–8d6 | 8d6 (Fireball) |
 | 4th | 6d10 (single target) | 6d8 (AoE) |
-| 5th | 8d8 | 9d6 (Cone of Cold) |
+| 5th | 8d8 | 8d8 (Cone of Cold) |
 | 6th | 10d6+40 (Disintegrate) | 8d6 (multi-fire chain) |
-| 7th | 7d8+30 (Finger of Death) | 10d6 (Plane Shift damage) |
+| 7th | 7d8+30 (Finger of Death) | 12d6+ (Delayed Blast Fireball, base 12d6 growing the longer detonation is delayed) |
 | 8th | 12d6 (Sunburst-tier) | 12d6 (AoE) |
-| 9th | 14d6+ (Meteor Swarm 40d6 total split 4 AoE) | Variable |
+| 9th | Variable — capstone-tier (e.g. Power Word Kill) | 20d6 fire + 20d6 bludgeoning per creature (Meteor Swarm; a creature caught in overlapping spheres is affected only once) |
 
-**Anti-pattern: under-leveled bloater.** A 2nd-level spell doing
-6d6 damage is a 3rd-level spell mis-labeled. Re-level it.
+**Anti-pattern: under-leveled bloater.** A 2nd-level spell that
+deals **single-target, single-roll 6d6** damage is a 3rd-level
+spell mis-labeled — re-level it. (This is distinct from
+Scorching Ray, a legitimate 2nd-level spell whose 6d6 is split
+across 3 separate attack rolls of 2d6 each; splitting damage
+across multiple rolls costs accuracy and action-economy risk
+that a single roll doesn't, which is why it's balanced one level
+lower.)
 
 **Anti-pattern: over-leveled trinket.** A 5th-level spell doing
 4d6 damage and a minor utility is a 2nd-level spell mis-labeled.
@@ -78,12 +84,33 @@ Re-level or amplify the effect.
 | 8th | Dominate Monster, Power Word Stun |
 | 9th | Imprisonment (long-term), Power Word Kill |
 
+### Healing Benchmarks
+
+| Level | Spell | Healing | Notes |
+|---|---|---|---|
+| 1st | Cure Wounds | 2d8 + spellcasting modifier | Action, Touch |
+| 1st | Healing Word | 2d4 + spellcasting modifier | Bonus Action, 60 ft |
+| 3rd | Mass Healing Word | 2d4 + spellcasting modifier | Bonus Action, 60 ft, up to 6 targets |
+| 5th | Mass Cure Wounds | 5d8 + spellcasting modifier | Action, 30 ft, up to 6 targets |
+| 6th | Heal | 70 HP flat | Action, 60 ft |
+
+**Design rule: healing scales roughly half as fast as damage;
+bonus-action healing pays a die-size premium.** Compare Cure
+Wounds (1st, Action, 2d8+mod) to Healing Word (1st, Bonus Action,
+2d4+mod) — same level, same modifier, but the Bonus Action version
+uses a smaller die. The same pattern holds at 3rd (Mass Healing
+Word keeps the 2d4 die despite jumping two spell levels to add
+the "mass" tag) and 5th (Mass Cure Wounds returns to the Action
+economy and a bigger die, 5d8). Heal breaks the die-based pattern
+entirely at 6th level with a flat 70 HP, reflecting that by Tier 3
+a scaling die roll is no longer worth the table time.
+
 ### Utility Benchmarks
 
 | Level | Utility scope |
 |---|---|
 | Cantrip | Trivial (Mage Hand, Light, Mending) |
-| 1st | Short-range / 1-effect (Detect, Identify, Comprehend, Misty Step? no — that's 2nd) |
+| 1st | Short-range / 1-effect (Detect, Identify, Comprehend) |
 | 2nd | Short-distance teleport (Misty Step), illusions (Mirror Image), divination (Locate Object) |
 | 3rd | Mid-range mobility (Fly), divination (Clairvoyance), wards (Magic Circle) |
 | 4th | Greater divination, control (Banishment), shape (Wall of Fire) |
