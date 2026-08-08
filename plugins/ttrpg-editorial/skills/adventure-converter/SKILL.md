@@ -552,7 +552,7 @@ Before considering a conversion complete:
       items, encounters) complete.
 - [ ] Conversion matrix produced and referenced.
 - [ ] Every stat block converted to target-system math.
-- [ ] Every converted stat block passed `stat-block-validator`.
+- [ ] For →2024 conversions: every converted stat block passed `stat-block-validator`.
 - [ ] DCs recalibrated per target-system table.
 - [ ] Encounters rebalanced per target-system budget.
 - [ ] Structural deltas addressed (action economy, save semantics,
