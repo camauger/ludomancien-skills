@@ -605,6 +605,16 @@ Before considering a dungeon complete:
 
 Load these as needed — not all at once.
 
+- `../../references/5e-2024-baseline.md` — Plugin-wide shared
+  baseline: 2024 conditions, damage types, recharge/rest semantics,
+  the CR → XP → PB table, the MM 2024 stat block layout, and the
+  2024 deltas (surprise, potion timing, no lair actions/regional
+  effects, merged Immunities, additive encounter budgets, social
+  attitudes). Load first for any of these — the skill's own
+  references below build on it, they don't redefine it. In
+  particular, lair actions and regional effects in the Lair/Boss room
+  type (`room-types-and-functions-2024.md`) are Legacy, opt-in
+  content only — the 2024 MM dropped both.
 - `references/dungeon-structures.md` — Layout patterns (linear,
   branching, loop, hub-and-spoke, Jaquayed) with diagrams and worked
   examples. The 5-Room Dungeon model in detail. Vertical layering

@@ -20,6 +20,14 @@ Each row shows the expected values for a creature *at* that CR. A
 monster designed for CR X should fall close to these numbers; deviation
 in one stat is offset by adjustment in another (see Section 4).
 
+**Source of truth for XP/PB:** the Prof Bonus and XP columns below are
+reproduced from — and must stay numerically consistent with — the
+canonical CR → XP → PB table in
+`../../../references/5e-2024-baseline.md` Section 4. If the two ever
+disagree, the baseline wins; this table's extra columns (AC, HP, Attack
+Bonus, DPR, Save DC) are this skill's own design-benchmark content and
+aren't duplicated elsewhere.
+
 **HP is given as two columns.** Column A is the 2014 DMG *construction*
 target (Monster Statistics by CR) — it is a theoretical ceiling derived
 from the CR-building formula, not what published monsters actually

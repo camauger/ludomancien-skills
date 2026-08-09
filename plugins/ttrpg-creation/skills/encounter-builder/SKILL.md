@@ -478,6 +478,18 @@ explicit. Note the dependency in the context section.
 
 Load these as needed — not all at once.
 
+- `../../references/5e-2024-baseline.md` — Plugin-wide shared
+  baseline: 2024 conditions, damage types, recharge/rest semantics,
+  the CR → XP → PB table, the MM 2024 stat block layout, and the
+  2024 deltas (surprise, potion timing, no lair actions/regional
+  effects, merged Immunities, additive encounter budgets, social
+  attitudes). Load first for any of these — the skill's own
+  references below build on it, they don't redefine it. Note: the
+  group-XP-multiplier language in `xp-budget-and-difficulty-2024.md`
+  and the 5-attitude social ladder in
+  `social-and-exploration-protocols.md` are known to diverge from the
+  baseline's additive-budget and three-attitude deltas — tracked
+  separately, not yet reconciled.
 - `references/encounter-types-2024.md` — The five encounter types
   detailed: combat, social, exploration, chase, downtime. For each:
   defining features, primary mechanics, common pitfalls, output
