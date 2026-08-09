@@ -6,7 +6,7 @@ Audit éditorial, playtest, mise en marché et orchestration de pipeline pour su
 
 | Skill | Rôle |
 |---|---|
-| `ttrpg-supplement-reviewer` | Revue éditoriale 6 axes (writing, mechanics, table utility, structure, brand, verdict) |
+| `ttrpg-supplement-reviewer` | Revue éditoriale 7 axes (writing, mechanics, table utility, structure, brand, compliance, verdict) |
 | `ttrpg-cliche-buster` | Détection des clichés et alternatives créatives (FR/EN) |
 | `name-revision` | Remplacement des noms fantasy génériques générés par IA |
 | `editorial-tic-auditor` | Audit des tics récurrents dans la fiction long-form |
@@ -19,7 +19,7 @@ Audit éditorial, playtest, mise en marché et orchestration de pipeline pour su
 
 | Agent | Rôle |
 |---|---|
-| `ttrpg-publication-director` | Orchestrateur full-pipeline draft → launch en 7 stages (Cliché → Mécanique → Style → Playtest → Éditorial → Conversion → Marché). Triage les skills à invoquer selon le type de produit et l'intent commercial, synthétise les findings cross-stage, produit un rapport unifié avec verdict de launch et plan d'action priorisé |
+| `ttrpg-publication-director` | Orchestrateur full-pipeline draft → launch en 7 stages + Stage 5b (Cliché → Mécanique → Style → Playtest → Éditorial → Conformité → Conversion → Marché). Triage les skills à invoquer selon le type de produit et l'intent commercial, synthétise les findings cross-stage, produit un rapport unifié avec verdict de launch et plan d'action priorisé |
 
 ## Installation
 

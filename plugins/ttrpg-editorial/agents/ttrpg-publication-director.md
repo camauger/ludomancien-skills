@@ -233,7 +233,7 @@ structure, brand alignment, publication compliance, publication verdict).
 2. Capture per-axis scores and findings.
 
 **Decision criteria:**
-This is the **gate stage** — never skip. The reviewer's Axis 6 verdict
+This is the **gate stage** — never skip. The reviewer's Axis 7 verdict
 (`Ready` / `Ready with Caveats` / `Conditional` / `Major Revision` — the
 skill-verdict vocabulary in `references/output-contract.md`) feeds
 directly into the director's final launch verdict via that contract's

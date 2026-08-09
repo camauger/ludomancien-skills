@@ -1,6 +1,6 @@
 # Compliance Checklist — Licensing, AI Declaration, Safety, Accessibility
 
-Plugin-level reference. Used by `ttrpg-supplement-reviewer`'s Axis 7
+Plugin-level reference. Used by `ttrpg-supplement-reviewer`'s Axis 6
 ("Publication compliance") and by `ttrpg-publication-director`'s Stage 5b
 ("Compliance"). Findings from this checklist follow the severity and
 verdict vocabulary in `output-contract.md` — do not invent a parallel
@@ -43,10 +43,10 @@ each part needs its own check.
 
 | Item | Verdict | Check |
 |---|---|---|
-| SRD version identified | Blocking | Confirm whether the product's mechanical content derives from **SRD 5.1** (the 2014-ruleset reference document, licensed under **CC-BY-4.0**) or **SRD 5.2** (the 2024-ruleset reference document, also released under **CC-BY-4.0**). These are different documents with different rules text (SRD 5.2 covers the revised 2024 rules) — a product cannot silently blend content from both without tracking which parts came from which SRD. |
-| CC-BY-4.0 attribution present | Blocking | CC-BY-4.0 requires attribution to the licensor. The product must carry an attribution notice. **Verify the current required wording on the SRD's own licence page before publishing** — do not reuse a remembered attribution string from an older product without re-checking it against the SRD in use, since Wizards has changed the exact suggested text before. |
-| No Wizards/D&D trade dress | Blocking | SRD content under CC-BY-4.0 covers the *rules text*, not Wizards' trademarks, logos, or trade dress. A "5e-compatible" or "5e 2024-compatible" listing must not use the D&D logo, the Wizards of the Coast logo, the PHB/DMG/MM cover style, or any trademarked setting names (Forgotten Realms proper nouns, etc.) unless separately licensed. Flag any cover art, interior page furniture, or product title that echoes official branding closely enough to imply endorsement. |
-| Compatibility statement is accurate | Blocking | If the listing says "compatible with D&D 5e," confirm this is phrased as compatibility, not affiliation or endorsement ("this product uses trademarks owned by Wizards of the Coast under license" is Wizards' own required disclaimer language for products using the SRD via CC-BY — **verify the current exact disclaimer text required, since it can change**, rather than reusing an old product's boilerplate unchecked). |
+| SRD version identified | Blocking | Confirm whether the product's mechanical content derives from **SRD 5.1** (the 2014-ruleset reference document) or **SRD 5.2** (the 2024-ruleset reference document, covering the revised 2024 rules). SRD 5.2 is released under **CC-BY-4.0** only. SRD 5.1-era content has **two valid licensing paths**: the re-released **CC-BY-4.0** version, or the original **OGL 1.0a** (still a valid instrument for content published under it — do not assume it was revoked). Identify which instrument the product actually uses, then audit that instrument's own terms — do not default to assuming CC-BY-4.0 for an SRD 5.1 product without checking which licence the creator actually operated under. These are different documents with different rules text — a product cannot silently blend content across SRD versions without tracking which parts came from which SRD and which licence covers them. |
+| Attribution present, per the instrument in use | Blocking | CC-BY-4.0 requires attribution to the licensor; OGL 1.0a has its own distinct attribution/notice requirements (Section 15 copy-of-license text). The product must carry the attribution notice **for whichever instrument it actually uses** — a CC-BY notice does not satisfy an OGL 1.0a product's requirements or vice versa. **Verify the current required wording on the relevant licence's own page before publishing** — do not reuse a remembered attribution string from an older product without re-checking it against the specific SRD version and licence in use, since exact suggested text has changed before. |
+| No Wizards/D&D trade dress | Blocking | The SRD licences (CC-BY-4.0 or OGL 1.0a) cover the *rules text* only — neither grants any right to Wizards' trademarks, logos, or trade dress. A "5e-compatible" or "5e 2024-compatible" listing must not use the D&D logo, the Wizards of the Coast logo, the PHB/DMG/MM cover style, or any trademarked setting names (Forgotten Realms proper nouns, etc.) unless separately licensed. Flag any cover art, interior page furniture, or product title that echoes official branding closely enough to imply endorsement. |
+| Compatibility statement is accurate | Blocking | If the listing says "compatible with D&D 5e," keep two separate instruments straight and verify each independently: (1) the SRD's copyright licence (CC-BY-4.0 or OGL 1.0a, per above) governs the rules *text* and requires only that licence's own attribution notice — neither licence itself mandates a specific trademark disclaimer sentence; (2) using Wizards' trademarks in a compatibility statement (the D&D name, "5e" as a trademark term, any logo) is governed separately by Wizards' current trademark / fan-content policy, not by the SRD licence. **Verify Wizards' current trademark/fan-content policy directly on Wizards' site before publishing any compatibility statement** — do not assert or reuse a specific disclaimer sentence from memory or from another product's boilerplate; confirm what that policy currently requires (if anything) and phrase the statement accordingly. |
 
 ### 1.2 — Pathfinder 2e: ORC + Paizo policy
 
@@ -110,14 +110,14 @@ mature-register catalogue.
 
 ## How the Reviewer and Director Use This
 
-- `ttrpg-supplement-reviewer` Axis 7 runs all four blocks against the
+- `ttrpg-supplement-reviewer` Axis 6 runs all four blocks against the
   submitted product and reports per-item findings using this file's
   Blocking/Non-blocking column, translated into the contract's
   Critical/High (blocking) vs Medium/Low (non-blocking) severities for
   the axis's diagnostic, with the axis's own Strong / Adequate / Needs
   Work / Blocking Issue verdict.
 - `ttrpg-publication-director` Stage 5b runs this checklist (via the
-  reviewer's Axis 7, or standalone if the pipeline scope excludes a
+  reviewer's Axis 6, or standalone if the pipeline scope excludes a
   full Axis 1–6 review) and treats any Blocking finding as a launch
   blocker per the Cross-Stage Synthesis rules in
   `ttrpg-publication-director.md`.
