@@ -109,9 +109,9 @@ the brief already made; consume them.
 | **Antagonist & Faction Pressure** | Antagonist's flash profile plus the actors driving Dynamic Timeline entries J-3…J+3 |
 | **Stakes & Clock** | Dynamic Timeline's "if PCs don't intervene" beats (J+1…J+3); the tick rate sets the timeline's granularity (hours vs. days vs. scene-beats) |
 | **Structure Pattern** | Step 2 template choice — Node-based, Heist, or Time-pressure (below). If the brief names a pattern this skill has no template for (siege, chase, hybrid), adapt the closest template and flag the gap to the user rather than silently forcing node-based structure |
-| **Key NPCs** | Flash-method profiles (Step 5) — reuse the given name/role/motive/stat-note as-is; only add the missing Appearance/Manner line, don't re-invent motive or role |
+| **Key NPCs** | Flash-method profiles (Step 6) — reuse the given name/role/motive/stat-note as-is; only add the missing Appearance/Manner line, don't re-invent motive or role |
 | **Key Locations** | Key Location Table (Step 10) |
-| **Encounter Shortlist** | Major Encounters table plus the load-bearing scenes themselves (Step 5) — each shortlisted encounter becomes one full scene, keeping the brief's difficulty target and alternative-resolution path |
+| **Encounter Shortlist** | Major Encounters table (Step 10) plus the load-bearing scenes themselves (Step 5) — each shortlisted encounter becomes one full scene, keeping the brief's difficulty target and alternative-resolution path |
 | **Design Tradeoffs Locked In** | Treated as closed decisions, not defaults — see the hard rule below |
 | **Open Questions for scenario-writer** | Exactly what this skill resolves during prose: exact read-aloud wording, specific DCs, handout text |
 
@@ -349,7 +349,7 @@ Each scene follows a standardized micro-structure (see `references/scene-templat
 
 **Rewards**: What PCs gain, which scenes become available
 
-### 5. Create NPCs with Flash Method
+### 6. Create NPCs with Flash Method
 
 For scenario NPCs, use condensed profiles (see `references/npc-flash-method.md`):
 
@@ -363,7 +363,7 @@ For scenario NPCs, use condensed profiles (see `references/npc-flash-method.md`)
 
 For major NPCs requiring full development, invoke the **npc-creator** skill.
 
-### 6. Design Maps and Handouts
+### 7. Design Maps and Handouts
 
 **Maps:**
 - Provide numbered legend (1, 2, 3...)
@@ -386,7 +386,7 @@ For major NPCs requiring full development, invoke the **npc-creator** skill.
 > — V.
 ```
 
-### 7. Add GM Guidance Boxes
+### 8. Add GM Guidance Boxes
 
 Include "Casus Belli markers" (see `references/casus-markers.md`):
 

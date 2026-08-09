@@ -101,10 +101,15 @@ stage fills part of it.
   (Node-based, Heist, and Time-pressure have dedicated `scenario-writer`
   templates ; other patterns are adapted from the closest one — flag
   that to the user if it applies.)
-- **Three-act outline** :
-  - Act 1 (~25%) : <hook + setup + first scene>
-  - Act 2 (~50%) : <middle, complications, midpoint reversal>
-  - Act 3 (~25%) : <climax, resolution paths>
+- **Phase outline** : <vocabulary follows the chosen pattern — pick the
+  matching one below and fill it in ; don't leave the other two>
+  - *Node-based* : Act 1 (~25%, hook + setup + first scene) → Act 2
+    (~50%, middle, complications, midpoint reversal) → Act 3 (~25%,
+    climax, resolution paths)
+  - *Heist* : Casing → Plan → Execution (mandatory complication) →
+    Escape
+  - *Time-pressure* : global clock + three visible sub-clocks,
+    phases as they play out against the clock
 
 ## Key NPCs (3-5)
 For each : name, role, one-line motive, one-line stat block note (CR /
@@ -402,9 +407,10 @@ Stop the design dialogue and surface the issue immediately if :
 - **The completeness fetish.** A brief with 4 NPCs and 3 locations
   is fine. Don't pad to 5+5 because the schema says "3-5". Three
   load-bearing NPCs beat five thin ones.
-- **The scenario-writer mimic.** Do not produce three-act *narrative*
-  with prose. Produce three-act *structural outline* with bullet
-  points.
+- **The scenario-writer mimic.** Do not produce the phase outline as
+  *narrative* prose. Produce a *structural outline* with bullet
+  points, in whatever phase vocabulary the chosen pattern uses (Act
+  1/2/3, or Casing/Plan/Execution/Escape, or clock + phases).
 
 ---
 
