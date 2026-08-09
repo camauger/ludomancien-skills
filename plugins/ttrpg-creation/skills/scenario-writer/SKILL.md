@@ -44,6 +44,8 @@ For every crucial piece of information needed to advance the plot, provide **thr
 
 This prevents game-blocking failed rolls.
 
+When a scene's read-aloud is drafted or polished with `read-aloud-crafter`, hand along each clue as a load-bearing element (see that skill's Workflow Step 2 and its clue-preservation check, Workflow Step 5). The three-clue rule guarantees three independent paths to the information; the clue-preservation check guards the one path that runs through prose, so tone doesn't quietly narrate a clue into invisibility after this skill already guaranteed it a way through.
+
 ### Node Structure (Not Railroad)
 
 The default structure pattern. Avoid linear scene progression (A → B →
@@ -322,7 +324,7 @@ Each scene follows a standardized micro-structure (see `references/scene-templat
 ## Scene [N]: [Evocative Title]
 ```
 
-**Read-Aloud Box** (3-5 lines, sensory, not factual):
+**Read-Aloud Box** (Standard format — see `read-aloud-crafter` for the format definitions; sensory, not factual):
 ```markdown
 > *The tavern's low ceiling traps pipe smoke in lazy spirals above 
 > scarred wooden tables. Firelight catches the foam of half-empty 
@@ -560,7 +562,7 @@ Before delivering, verify:
 - [ ] Three-clue rule applied to all crucial information
 - [ ] Timeline exists showing events without PC intervention
 - [ ] Node structure allows non-linear progression
-- [ ] Every scene has read-aloud text (3-5 lines, sensory)
+- [ ] Every scene has read-aloud text (Standard format per `read-aloud-crafter`; sensory)
 - [ ] All NPCs have flash profiles or full npc-creator treatment
 - [ ] Map legend matches scene numbering
 - [ ] Handouts are written and formatted

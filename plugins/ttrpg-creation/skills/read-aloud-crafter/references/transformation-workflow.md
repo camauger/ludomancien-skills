@@ -21,7 +21,7 @@ Discard:
 
 ### Step 2: Determine Information Reveal Level
 
-**Full Reveal (Standard)**
+**Full Reveal (Default)**
 - Describe everything players would immediately perceive
 - Include obvious features, people present, general atmosphere
 - Suitable for: exploration, arrival at new location, setting scenes
@@ -69,6 +69,8 @@ For chosen tone, add appropriate sensory layers:
 - For specific situations (near ocean, in smoke, fear responses)
 
 ### Step 4: Structure for Oral Delivery
+
+This structure assumes a Set-piece (3-4 paragraphs). For Standard, compress to Paragraph 1 + the closer. For Flash, the arrival, the hook, and the closer collapse into 1-2 sentences total — see read-aloud-crafter's Read-Aloud Formats.
 
 **Paragraph 1: Arrival/Immediate Impression**
 - Establish WHERE and WHEN
@@ -166,27 +168,44 @@ Apply chosen tone's characteristics (see tone-examples.md for detailed guidance)
 - No flourishes
 - Pure function
 
-### Step 8: Craft Engagement Question
+### Step 8: Craft the Closer — Engagement Question or Its Alternative
 
-End with question that:
-- Invites immediate response
-- Matches tone (don't undercut mood)
-- Opens possibilities (avoid yes/no when possible)
-- Returns agency to players
+The closing line is optional. A question is the default, not a requirement — choose whichever closer fits the moment:
 
-**Good Examples**:
+**Option A — Question** (the default): Invites immediate response, matches tone (don't undercut mood), opens possibilities (avoid yes/no when possible), returns agency to players.
+
+**Option B — Silence**: End on the last descriptive beat and stop. Use when the scene itself is the prompt — a body on the floor, a door standing open — and asking "what do you do?" would insult the moment.
+
+**Option C — A final salient detail**: Close on one more concrete, load-bearing image instead of a question. The detail itself invites the table to react without being told to.
+
+**Option D — A threat in motion**: End on something already moving toward the PCs (a footstep, a hand reaching, a fuse burning). The threat's motion is the prompt; no question needed.
+
+**Anti-tic note**: Vary or omit. Twelve "What do you do?" in one scenario is a tic, not a technique — players start skimming past it. Track which closer you used last and don't repeat it back-to-back.
+
+**Good Question Examples** (when Option A is the right call):
 - "What draws your attention first?"
 - "Where do you go?"
 - "How do you approach?"
 - "What do you do?"
 
-**Tone-Specific**:
+**Tone-Specific Questions**:
 - Literary: "What does this place remind you of?"
 - Pulpy: "What's your move?"
 - Epic: "Will you face what awaits below?"
 - Erotica: "What do you desire here?"
 - Mysterious: "What are you afraid to discover?"
 - Terse: "Well?"
+
+### Step 9: Verify Clue Preservation
+
+If the caller supplied load-bearing elements (clues, exits, visible dangers — see read-aloud-crafter's SKILL.md Step 2), run this check against the finished draft before delivery:
+
+- For each load-bearing element: would a player who only *hears* this text read aloud once still perceive it? Not "is it technically present in the sentence" — is it audible and plain on a single pass?
+- Atmosphere and tone are allowed to surround a load-bearing element, but never to bury or replace it. "Something glints beneath the rubble" preserves a visible clue; "the rubble holds secrets older than the mountain itself" does not.
+- Exits and visible dangers get the same test: a player deciding where to run or what to avoid needs the option stated plainly, in whatever tone is chosen, not merely implied.
+- This connects directly to `scenario-writer`'s three-clue rule (see that skill's "Core Design Principles"): the writer already guaranteed three independent paths to a piece of crucial information. This step guards the read-aloud pass so tone doesn't quietly collapse one of those three paths back down to zero.
+
+Fail this check → rewrite the offending sentence, not the whole read-aloud. Tone survives; the load-bearing element becomes legible again.
 
 ## Common Pitfalls
 
@@ -222,12 +241,14 @@ End with question that:
 
 ## Quick Reference
 
-**Literary**: Poetic, layered, metaphoric, 3-5 paragraphs
-**Pulpy**: Active, vivid, urgent, 2-3 paragraphs  
-**Epic**: Grand, mythic, elevated, 3-4 paragraphs
-**Erotica**: Sensual, charged, intimate, 2-4 paragraphs
-**Mysterious**: Suggestive, ambiguous, elusive, 2-3 paragraphs
-**Terse**: Minimal, sharp, functional, 1-2 paragraphs
+Every tone fits inside the three named formats (Flash 1-2 sentences, Standard 1-2 paragraphs, Set-piece 3-4 paragraphs max — see read-aloud-crafter's SKILL.md). No tone gets a format exception, including Literary.
 
-Always: Sensory details + engagement question + oral delivery pacing
+**Literary**: Poetic, layered, metaphoric — Standard by default, Set-piece for major reveals, never beyond its 3-4 paragraph cap
+**Pulpy**: Active, vivid, urgent — Flash or Standard, keeps moving
+**Epic**: Grand, mythic, elevated — Standard to Set-piece
+**Erotica**: Sensual, charged, intimate — Standard by default, Set-piece for a scene's climax
+**Mysterious**: Suggestive, ambiguous, elusive — Flash to Standard, withholds rather than expands
+**Terse**: Minimal, sharp, functional — Flash, rarely Standard, never Set-piece
+
+Always: Sensory details + a closer (question or approved alternative, Step 8) + clue preservation (Step 9) + oral delivery pacing
 Never: Mechanics, secrets, stat blocks, or "you feel [emotion]"
