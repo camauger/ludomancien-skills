@@ -2,6 +2,45 @@
 
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le projet adhère au [versioning sémantique](https://semver.org/lang/fr/) par plugin.
 
+## [1.5.0] — 2026-08-08
+
+Phase P0 de la remédiation issue de la revue de designer du 2026-08-07 (`docs/revue-designer-2026-08-07.md`) : conformité 2024 factice corrigée, références fantômes écrites, fusion `ttrpg-tables` exécutée. Quatre plugins touchés, marketplace bumpé en 1.5.0.
+
+### Modifications
+
+- Plugin `ttrpg-creation` (1.4.0 → **1.5.0**, MINOR) :
+  - `monster-creator` — le stat block généré passe du gabarit 2014 remaquillé au vrai layout MM 2024 : ligne Initiative, bloc de caractéristiques 4 colonnes (Ability/Score/Mod/Save) au lieu de Saves séparées, ligne Immunities fusionnée (dégâts + conditions), ligne Gear, CR affiché en « CR X (XP Y ; PB +Z) ». Lair actions, effets régionaux et actions mythiques — présentés comme obligatoires dès CR 5+ — sont rétrogradés en option « Legacy » explicitement labellisée, conformément à leur suppression du MM 2024.
+  - `combat-roles.md` — table de PV reconstruite sur la colonne « médiane publiée » (recommandée) plutôt que sur les cibles de construction du DMG 2014, qui produisaient des monstres deux à quatre fois trop résistants ; environ 28 exemples de CR corrigés dans le document de calibration (dérives allant jusqu'à huit crans, ex. Roper « CR 15 » → CR 5 réel).
+  - `magic-item-creator` — tables alignées sur le DMG 2024 : armure +1/+2/+3 = Rare/Very Rare/**Legendary** (au lieu de Uncommon/Rare/Very Rare), échelle de bouclier scindée de celle de l'armure, table de rareté des scrolls ajoutée, prix de base 2024, potions passées en Bonus Action (2024), système de slots corporels supprimé (règle 3.5/PF sans équivalent 5e), neuf catégories standard (au lieu de huit annoncées pour neuf listées).
+  - `spell-creator` — benchmarks vérifiés contre le PHB 2024 : Magic Missile corrigé en 3×(1d4+1) dégâts de force (au lieu de « 4d6 perforant »), Meteor Swarm en 20d6+20d6 par créature (au lieu de « 40d6 split »), douze classes et huit listes de sorts (au lieu de treize classes), section « Using a Higher-Level Spell Slot » réintroduite, table de benchmark de soins ajoutée.
+  - `backgrounds` — reconstruit sur la vraie structure PHB 2024 : Ability Scores + Origin Feat + 2 compétences fixes + un outil + choix d'équipement A-ou-B. La Background Feature et les tables de traits/idéaux/liens/défauts (structure 2014, supprimée en 2024) deviennent une option « Legacy » explicitement labellisée. La conception d'un Origin feat custom est déléguée à `feat-creator`. Le feat Alert corrigé pour la version 2024.
+  - `npc-creator` — gabarits convertis en syntaxe MM 2024 (« Melee Weapon Attack » etc. remplacés) ; les formules de CR inventées, qui auraient échoué au propre `stat-block-validator` du marketplace, sont supprimées et déléguées à `monster-creator`/`stat-block-validator`.
+  - `feat-creator` — Boon of Fate corrigé de d10 à **2d4** (seule erreur factuelle relevée dans ce skill).
+
+- Plugin `ttrpg-editorial` (1.0.0 → **1.1.0**, MINOR) :
+  - `ttrpg-supplement-reviewer` — les trois références fantômes chargées par le skill (`brand-profiles.md`, `system-mechanics.md`, `stat-block-validation.md`) sont résolues : `brand-profiles.md` et `system-mechanics.md` sont écrits, l'axe 2 (validation mécanique) délègue désormais explicitement à `stat-block-validator` plutôt que de référencer un fichier inexistant.
+  - `editorial-tic-auditor` — `references/tic-library.md`, promis mais absent, est écrit : 36 entrées formalisées couvrant les huit familles de tics (S/P/V/D/M/A/R/F/O/G).
+  - `stat-block-validator` — le validateur audite désormais le vrai layout MM 2024 (Initiative, bloc Mod/Save 4 colonnes, Immunities fusionnées, ligne Gear) au lieu du format 2014 qu'il imposait jusqu'ici — ironie relevée par la revue : le validateur de conformité 2024 aurait recalé un vrai stat block du MM 2024. La provenance de la table CR est explicitée (méthode DMG 2014, jusqu'ici étiquetée « 2024 » à tort). Corrections arithmétiques diverses, sévérités unifiées sur une échelle unique Critical/High/Medium/Low/Info (au lieu de nomenclatures divergentes selon les checks), fixture d'auto-test ajoutée, vocabulaire d'attaque 2024 renforcé dans le check 5 (vocabulaire).
+  - `adventure-converter` — Channel Divinity corrigé pour la version 2024 (2 emplois niveau 2, 3 au niveau 6, +1 par repos court) ; un contrôle par `stat-block-validator` est désormais posé en porte de sortie du chemin de conversion 2014 → 2024.
+
+- Plugin `ttrpg-tables` (1.0.0 → **2.0.0**, MAJOR) :
+  - Fusion annoncée depuis la release précédente mais jamais exécutée : exécutée dans cette phase. `random-encounter-creator` est marqué **DEPRECATED** (redirection vers `urban-d100-encounters` dans sa description et son SKILL.md) ; le script Python d'orchestration et les références de variété/gabarits sont rapatriés sous `urban-d100-encounters`.
+  - Table de correspondance reconstruite : les 6 types hérités de `random-encounter-creator` sont mappés sur les 11 thèmes de `urban-d100-encounters`.
+  - Doctrine des PNJ nommés réconciliée entre les deux skills (le `SYSTEM_PROMPT` du script inclut désormais cette doctrine).
+  - Corrections du script : `--model` devient un argument requis (au lieu d'un défaut silencieux), `max_tokens` porté à 16000, suivi de variété au mot entier (au lieu d'un matching partiel bruyant), spécifications de batch pilotées par les cibles (`targets`), `focus_district` injecté dans le prompt.
+  - Bump **MAJOR** parce qu'un skill du plugin passe au statut déprécié — changement de contrat public au sens du contrat de stabilité défini en v1.0.0.
+
+- Plugin `ttrpg-print` (1.0.0 → **1.0.1**, PATCH) :
+  - `ttrpg-print-design` — reliure dos carré-collé (saddle-stitch) corrigée : nombre de pages divisible par **4** (une feuille pliée produit 4 pages), au lieu de « divisible par 2 » — erreur qui, en production réelle, se traduit par un refus d'imprimeur.
+  - Couverture d'encre POD (print-on-demand) plafonnée à environ 240 %, conformément aux limites usuelles des presses numériques.
+
+- `marketplace.json` : version bumpée à **1.5.0**.
+- `README.md` : la ligne `ttrpg-tables` du tableau de skills marque désormais `random-encounter-creator` comme **DEPRECATED** avec renvoi vers `urban-d100-encounters` ; le décompte global reste à 28 skills (le skill déprécié existe toujours, juste retiré de l'usage actif).
+
+### Pourquoi (remédiation revue designer)
+
+La revue de designer du 2026-08-07 (`docs/revue-designer-2026-08-07.md`) a identifié trois maladies systémiques minant la promesse centrale du marketplace (« publication-ready, 2024 rules ») : une **conformité 2024 inégale et parfois factice** (le cas le plus grave étant `stat-block-validator`, qui recalerait un vrai stat block du MM 2024 qu'il est censé valider), des **références fantômes** chargées par plusieurs skills éditoriaux mais jamais écrites (le modèle improvise silencieusement à chaque trou — exactement le comportement que ces skills prétendent éradiquer), et une **fusion `ttrpg-tables` annoncée en pied de page mais jamais exécutée**. P0 traite ces trois chantiers en priorité absolue parce qu'ils sont, contrairement aux chantiers de contrat d'interface (P1) ou d'outillage (P2), directement visibles dans l'output livré à un utilisateur final : un stat block, un objet magique ou un sort produits par ces skills contenaient jusqu'ici des erreurs mécaniques vérifiables contre les livres officiels. Cette release restaure la crédibilité factuelle de la promesse 2024 avant d'attaquer les couches de contrat plus profondes prévues en P1.
+
 ## [1.4.0] — 2026-06-10
 
 ### Ajouts

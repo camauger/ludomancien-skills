@@ -75,8 +75,8 @@ Une fois installés, les skills se déclenchent automatiquement quand tu décris
 
 | Skill | Rôle |
 |---|---|
-| `urban-d100-encounters` | Tables d100 par thème (combat, social, horreur, mystère, occulte, etc.) |
-| `random-encounter-creator` | Tables d100-d1000 tiered avec script Python d'orchestration |
+| `urban-d100-encounters` | Tables d100 par thème (combat, social, horreur, mystère, occulte, etc.) ; inclut le script Python d'orchestration et les références de variété/gabarits (rapatriés de `random-encounter-creator`) |
+| `random-encounter-creator` | **DEPRECATED** — fusionné dans `urban-d100-encounters`. Conservé pour compatibilité, ne pas déclencher pour du travail neuf |
 
 ### `ttrpg-print` — Production print
 
