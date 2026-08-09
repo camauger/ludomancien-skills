@@ -1,182 +1,203 @@
 ---
 name: fanzine-advice
-description: Create engaging fanzine-style advice articles (1000-2000 words) for tabletop RPG Game Masters and players. Use when the user requests DMing advice, GMing techniques, player guidance, table management tips, or practical RPG advice in the voice and style of classic zine culture - personal, opinionated, tested-at-the-table wisdom with a DIY aesthetic.
+description: Génère des articles de conseil style fanzine (1000-2000 mots) pour meneurs et joueurs de JDR. Utiliser quand l'utilisateur demande des conseils de meneur, des techniques de MJ, des astuces de gestion de table, ou du contenu de conseil pratique dans la voix et le style des fanzines JDR francophones classiques (Casus Belli, tradition fanzine française) — personnel, tranché, éprouvé à la table, esthétique DIY. Sortie en français par défaut ; l'anglais est produit uniquement sur demande explicite.
 ---
 
-# Fanzine-Style TTRPG Advice Articles
+# Articles de conseil style fanzine pour le JDR
 
-Create compelling advice articles in the tradition of classic RPG fanzines: personal, practical, and rooted in actual play experience. These are 1000-2000 word pieces that feel like a seasoned GM sharing hard-won wisdom over coffee.
+Génère des articles de conseil dans la tradition des fanzines JDR classiques (Casus Belli à ses débuts, la presse amateur française des années 80-2000, les fanzines DIY) : personnels, pratiques, ancrés dans une expérience de jeu réelle. Ce sont des pièces de 1000 à 2000 mots qui donnent l'impression d'un MJ chevronné qui partage une sagesse durement acquise, autour d'un café.
 
-## The Fanzine Voice
+**Langue de sortie** : français par défaut. Produire en anglais uniquement si l'utilisateur le demande explicitement.
 
-**Core characteristics:**
-- **Personal and conversational** - Write like you're talking to a fellow GM, not lecturing from a podium
-- **Opinionated with humility** - Have a clear perspective, but acknowledge other approaches exist
-- **Grounded in experience** - Every piece of advice should feel tested at actual tables
-- **Practical over theoretical** - Focus on what you actually do, not abstract RPG theory
-- **Honest about failures** - The best advice often comes from things that went wrong
+## Étape 0 : règle d'authenticité (bloquante)
 
-**Tone markers:**
-- Use "I" and "you" freely - this is a conversation
-- Occasional self-deprecating humor about GMing mishaps
-- Direct address to the reader's likely concerns
-- Modest confidence - "Here's what works for me" not "This is the only way"
-- Enthusiasm for the hobby without being preachy
+Avant de rédiger quoi que ce soit, **demander à l'utilisateur 1 à 2 anecdotes de table réelles** en lien avec le sujet de l'article (ce qui s'est passé, avec quel groupe, ce qui a marché ou raté).
+
+- Si l'utilisateur fournit une ou plusieurs anecdotes réelles : les utiliser comme matière première pour l'accroche et/ou les exemples du corps de texte, en les retravaillant pour le rythme et la clarté sans en trahir les faits.
+- Si l'utilisateur ne fournit **aucune** anecdote (absence de réponse, ou réponse du type « invente quelque chose ») : ne jamais fabriquer un souvenir de table à la première personne présenté comme vécu. Construire à la place des scènes **composites ou illustratives**, explicitement marquées comme telles dans l'article — par exemple en introduction d'exemple : « Voici une scène composite, typique de ce genre de situation » plutôt que « La semaine dernière, à ma table... ». L'article peut rester à la première personne du pluriel générique du MJ (« on a tous connu ce moment où... ») mais jamais se faire passer pour un souvenir personnel vécu et daté.
+
+**Pourquoi c'est bloquant** : cette skill s'exécute par un modèle qui n'a jamais joué à une table. Publier une anecdote de première main forgée, sous une signature, est un problème d'authenticité — le lectorat d'un fanzine fait confiance à la voix précisément parce qu'elle prétend être vécue. Un exemple composite honnêtement signalé garde toute son utilité pédagogique ; un faux souvenir présenté comme réel la détruit dès qu'il est découvert.
+
+## La voix fanzine
+
+**Caractéristiques essentielles :**
+- **Personnelle et conversationnelle** — écrire comme on parle à un·e collègue MJ, pas comme on fait un cours magistral
+- **Tranchée avec humilité** — avoir un point de vue clair, tout en reconnaissant que d'autres approches existent
+- **Ancrée dans l'expérience** — chaque conseil doit sonner comme testé à une vraie table (voir Étape 0 : réel si fourni, composite honnêtement signalé sinon)
+- **Pratique avant théorique** — se concentrer sur ce qu'on fait vraiment, pas sur la théorie ludique abstraite
+- **Honnête sur les échecs** — les meilleurs conseils viennent souvent de ce qui a raté
+
+**Marqueurs de ton :**
+- Utiliser « je » et « tu »/« vous » librement — c'est une conversation
+- Autodérision occasionnelle sur les ratés de meneur
+- Adresse directe aux préoccupations probables du lecteur
+- Confiance mesurée — « Voilà ce qui marche pour moi », pas « C'est la seule bonne façon de faire »
+- Enthousiasme pour le loisir, sans prêchi-prêcha
 
 ## Structure
 
-### Opening Hook (100-200 words)
-Start with one of:
-- A specific anecdote from your table that illustrates the problem
-- A provocative statement that challenges conventional wisdom
-- A relatable frustration most GMs have experienced
-- A concrete scenario: "You're fifteen minutes into the session when..."
+### Accroche d'ouverture (100-200 mots)
 
-The hook should make the reader think "Yes, this is exactly my problem" or "Wait, I've never thought about it that way."
+Démarrer par l'un de ces angles :
+- Une anecdote précise de table qui illustre le problème (réelle si fournie à l'étape 0, sinon composite et signalée comme telle)
+- Une affirmation qui bouscule une idée reçue
+- Une frustration à laquelle la plupart des MJ peuvent s'identifier
+- Une scène concrète : « Vous êtes à quinze minutes de la partie quand... »
 
-### The Core Argument (600-1200 words)
-Present your advice in a natural flow, not a rigid list. Typical patterns:
+L'accroche doit faire penser au lecteur « Oui, c'est exactement mon problème » ou « Attends, je n'avais jamais vu les choses comme ça ».
 
-**Problem → Solution → Implementation**
-1. Articulate the challenge clearly (with examples)
-2. Explain your approach and why it works
-3. Walk through how to actually do it at the table
+### L'argument central (600-1200 mots)
 
-**Common Mistake → Better Approach**
-1. Describe what many GMs try (and why it fails)
-2. Present the alternative method
-3. Show the difference in actual play
+Présenter le conseil dans un flux naturel, pas une liste rigide. Schémas typiques :
 
-**Principle → Applications**
-1. State the underlying insight
-2. Show 3-4 concrete examples of it in action
-3. Address common objections or complications
+**Problème → Solution → Mise en œuvre**
+1. Formuler clairement le défi (avec exemples)
+2. Expliquer l'approche et pourquoi elle fonctionne
+3. Détailler comment l'appliquer concrètement à la table
 
-**Techniques throughout:**
-- Use concrete examples from actual play, not hypotheticals
-- Include dialogue snippets when they illustrate the point
-- Address complications and edge cases honestly
-- Acknowledge when something won't work for every table
-- Give specific, actionable steps rather than vague principles
+**Erreur courante → Meilleure approche**
+1. Décrire ce que beaucoup de MJ essaient (et pourquoi ça échoue)
+2. Présenter la méthode alternative
+3. Montrer la différence en situation de jeu réelle
 
-### Sidebar/Callout Suggestions
-Include 1-2 clearly marked boxes with:
-- **Quick Reference** - Condensed version of the main advice for at-table use
-- **Three Things to Try Tonight** - Immediate, practical applications
-- **Warning Signs** - How to tell when this approach isn't working
-- **Quick Example** - A vivid illustration in 50-100 words
+**Principe → Applications**
+1. Énoncer l'intuition sous-jacente
+2. Montrer 3-4 exemples concrets de sa mise en œuvre
+3. Répondre aux objections ou complications courantes
 
-Format these clearly with headers and different treatment (indent, use of dashes, etc.)
+**Techniques transversales :**
+- Utiliser des exemples concrets de parties réelles ou composites signalées, pas des hypothèses abstraites
+- Inclure des bribes de dialogue de table quand elles illustrent le propos
+- Traiter honnêtement les complications et cas limites
+- Reconnaître qu'une approche ne convient pas forcément à toutes les tables
+- Donner des étapes précises et actionnables plutôt que des principes vagues
 
-### Closing (150-300 words)
-End with:
-- Brief recap of the key insight (1-2 sentences)
-- Acknowledgment of trade-offs or limitations
-- Encouragement to adapt the advice to the reader's table
-- A final concrete image or example that drives the point home
-- Optional: "Your Turn" - a question or challenge for the reader to consider
+### Encadrés suggérés
 
-## Content Principles
+Inclure 1-2 encadrés clairement marqués avec :
+- **Aide-mémoire** — version condensée du conseil principal, utilisable en cours de partie
+- **Trois choses à essayer ce soir** — applications immédiates et pratiques
+- **Signaux d'alerte** — comment repérer que l'approche ne fonctionne pas
+- **Exemple express** — une illustration vivante en 50-100 mots
 
-### What Makes Advice Effective
+Mettre ces encadrés en forme distinctement (titres, retraits, tirets) pour bien les séparer du corps de texte.
 
-**Specificity wins:**
-- BAD: "Make NPCs memorable"
-- GOOD: "Give each NPC one concrete detail that engages a non-visual sense - the baker who always smells of cinnamon, the guard captain whose armor squeaks when she moves"
+### Conclusion (150-300 mots)
 
-**Show the moment:**
-- Include snippets of actual table dialogue
-- Describe the physical reality of running the game
-- Paint the scene: "You're shuffling your notes, the druid is asking about the forest, and you realize you have no idea what they'll find there..."
+Terminer par :
+- Un bref rappel de l'idée-clé (1-2 phrases)
+- La reconnaissance des compromis ou limites de l'approche
+- Un encouragement à adapter le conseil à la table du lecteur
+- Une dernière image ou un dernier exemple concret qui frappe l'esprit
+- Optionnel : « À vous de jouer » — une question ou un défi pour le lecteur
 
-**Address resistance:**
-- Anticipate "But what about..." objections
-- Acknowledge when advice is context-dependent
-- Be honest about the work required: "This takes prep time, but here's why it's worth it..."
+## Principes de contenu
 
-**Avoid:**
-- Abstract RPG theory without application
-- Advice that requires elaborate prep systems
-- Condescending "You're doing it wrong" tone
-- Assuming every table plays the same way
-- Unexamined received wisdom from the internet
+### Ce qui rend un conseil efficace
 
-### Topic Categories
+**La précision l'emporte :**
+- MAUVAIS : « Rendez vos PNJ mémorables »
+- BON : « Donnez à chaque PNJ un détail concret qui mobilise un sens non-visuel — le boulanger qui sent toujours la cannelle, le capitaine de la garde dont l'armure grince à chaque pas »
 
-Strong topics for fanzine articles:
-- Specific prep techniques that work (or don't)
-- Improvisation strategies for common situations
-- Managing particular player dynamics
-- Running specific types of scenes (negotiations, chases, mysteries)
-- Adapting published material to your table
-- Handling difficult situations with grace
-- Creative use of game mechanics
-- Session pacing and energy management
-- Building specific types of atmosphere
+**Montrer l'instant :**
+- Inclure des bribes de dialogue de table réel ou composite
+- Décrire la réalité physique de la partie en train de se jouer
+- Peindre la scène : « Vous feuilletez vos notes, le druide demande ce qu'il y a dans la forêt, et vous réalisez que vous n'en avez aucune idée... »
 
-## Length & Structure Guidelines
+**Répondre aux résistances :**
+- Anticiper les objections du type « Oui mais... »
+- Reconnaître quand un conseil dépend fortement du contexte
+- Être honnête sur le travail requis : « Ça demande du temps de préparation, mais voici pourquoi ça en vaut la peine... »
 
-**Target: 1000-2000 words**
-- Under 1000: Probably not enough depth or examples
-- 1200-1600: Sweet spot for most topics
-- Over 2000: Consider if you're covering too much ground
+**À éviter :**
+- Théorie ludique abstraite sans application
+- Conseils qui exigent des systèmes de préparation lourds
+- Ton condescendant du type « Vous vous y prenez mal »
+- Supposer que toutes les tables jouent de la même façon
+- Sagesse reçue non examinée, recopiée d'internet
 
-**Paragraph rhythm:**
-- Mix short (2-3 sentences) and longer (5-7 sentences) paragraphs
-- Use paragraph breaks to create breathing room
-- One main idea per paragraph
-- Use transitional phrases to maintain flow
+### Catégories de sujets
 
-**Sectioning:**
-- Articles should flow naturally, not feel overly structured
-- Use subheadings sparingly (2-4 maximum) and only when they aid navigation
-- Let the narrative carry the reader rather than relying on formatting
+Sujets forts pour un article fanzine :
+- Techniques de préparation précises qui marchent (ou pas)
+- Stratégies d'improvisation pour des situations courantes
+- Gestion de dynamiques de joueurs particulières
+- Mener des types de scènes spécifiques (négociations, poursuites, enquêtes)
+- Adapter du matériel publié à sa propre table
+- Gérer des situations difficiles avec tact
+- Usage créatif des mécaniques de jeu
+- Rythme de séance et gestion de l'énergie
+- Construction d'ambiances spécifiques
 
-## Examples & Anti-Patterns
+## Longueur et gabarit
 
-### Strong Opening Example
-"The dragon negotiations were going great until the bard said, 'So what's your deal with all this gold anyway?' I watched the player's face light up with what they clearly thought was brilliant character work - challenging the dragon's motivation, creating dramatic tension. What they'd actually done was skip past thirty minutes of careful diplomacy I'd just improvised and insult a creature that could end the party in two rounds. As the dragon's eyes narrowed, I had about three seconds to decide: Do I have the dragon attack, undermining player agency? Let it slide, making the dragon seem toothless? Or find a third option?"
+**Cible : 1000-2000 mots**
+- Moins de 1000 : probablement pas assez de profondeur ou d'exemples
+- 1200-1600 : le point idéal pour la plupart des sujets
+- Plus de 2000 : se demander si on couvre trop de terrain à la fois
 
-**Why this works:**
-- Immediate concrete scenario
-- Real stakes and tension
-- Relatable GM dilemma
-- Sets up the article's actual topic (managing improv consequences)
+**Rythme des paragraphes :**
+- Mélanger paragraphes courts (2-3 phrases) et plus longs (5-7 phrases)
+- Utiliser les sauts de paragraphe pour créer de la respiration
+- Une idée principale par paragraphe
+- Utiliser des phrases de transition pour garder le fil
 
-### Weak Opening Anti-Pattern
-"Improvisational Game Mastering is one of the most important skills a GM can develop. In this article, I'll discuss several techniques for improving your ability to improvise during sessions."
+**Découpage :**
+- L'article doit couler naturellement, sans paraître sur-structuré
+- Utiliser des sous-titres avec parcimonie (2-4 maximum), seulement s'ils aident à la navigation
+- Laisser le récit porter le lecteur plutôt que de s'appuyer sur la mise en forme
 
-**Why this fails:**
-- Abstract and generic
-- No hook or entry point
-- Sounds like a textbook
-- Doesn't establish voice
+## Exemples et contre-exemples
 
-### Strong Body Paragraph Example
-"Here's what I do instead: I keep a 'principles cheat sheet' taped to my GM screen - not rules, but the three core truths about my setting. For my current campaign that's: '1) Magic is feared, 2) Debts are sacred, 3) The forest remembers.' When a player throws me a curveball - 'Can I convince the guards to let us go?' - I glance at those principles. The guards fear magic? They'll let you go if you seem dangerous. They value debts? Maybe you can negotiate an exchange. The forest remembers? Perhaps they're more worried about something in the woods than they are about you. Suddenly I have three possible directions for improvised dialogue, all of which reinforce what makes my world distinct."
+### Exemple d'accroche forte
 
-**Why this works:**
-- Concrete, practical technique
-- Specific example of implementation
-- Shows the thinking process
-- Immediately actionable
+« La négociation avec le dragon se passait bien jusqu'à ce que le barde lâche : "Au fond, c'est quoi ton problème avec tout cet or ?" J'ai vu le visage du joueur s'éclairer, persuadé de faire du bon jeu de rôle — remettre en question les motivations du dragon, créer de la tension dramatique. Ce qu'il venait vraiment de faire, c'était court-circuiter trente minutes de diplomatie que je venais d'improviser, et insulter une créature capable de rayer le groupe en deux rounds. Les yeux du dragon se sont plissés, et j'avais trois secondes pour décider : je fais attaquer le dragon, au risque de piétiner l'agentivité du joueur ? Je laisse filer, au risque de rendre le dragon inoffensif ? Ou je trouve une troisième voie ? »
 
-## Production Notes
+**Pourquoi ça marche :**
+- Scénario concret et immédiat
+- Enjeux et tension réels
+- Dilemme de MJ auquel on s'identifie
+- Amène naturellement le vrai sujet de l'article (gérer les conséquences de l'improvisation)
 
-- Use italics sparingly for emphasis or game terms
-- Bold for key phrases you want to stand out on a scan
-- Avoid excessive formatting - this is zine aesthetic, not web content
-- Include em-dashes for asides and parenthetical thoughts
-- Let your personality show in sentence structure and word choice
+### Contre-exemple d'accroche faible
 
-## Quality Checklist
+« Le maîtrisage improvisé est l'une des compétences les plus importantes qu'un MJ puisse développer. Dans cet article, je vais aborder plusieurs techniques pour améliorer votre capacité à improviser en séance. »
 
-Before finalizing, verify:
-- [ ] Advice is specific and actionable, not abstract
-- [ ] At least 2-3 concrete examples from actual play
-- [ ] Voice is conversational and personal, not academic
-- [ ] Acknowledged limitations or alternative approaches
-- [ ] Opening hooks the reader with a concrete scenario
-- [ ] Closing gives a clear takeaway
-- [ ] Length is 1000-2000 words
-- [ ] Would actually help a GM at their table tonight
+**Pourquoi ça échoue :**
+- Abstrait et générique
+- Aucune accroche, aucun point d'entrée
+- Sonne comme un manuel scolaire
+- N'installe aucune voix
+
+### Exemple de paragraphe de corps fort
+
+« Voici ce que je fais à la place : j'ai un "pense-bête de principes" scotché sur mon écran de MJ — pas des règles, mais les trois vérités fondamentales de mon univers. Pour ma campagne actuelle, c'est : "1) La magie fait peur, 2) Les dettes sont sacrées, 3) La forêt se souvient." Quand un joueur me lance une question piège — "Est-ce qu'on peut convaincre les gardes de nous laisser passer ?" — je jette un œil à ces principes. Les gardes ont peur de la magie ? Ils vous laissent passer si vous semblez dangereux. Ils tiennent aux dettes ? Peut-être qu'on peut négocier un échange. La forêt se souvient ? Ils sont peut-être plus inquiets de ce qui rôde dans les bois que de vous. D'un coup, j'ai trois directions possibles pour le dialogue improvisé, toutes cohérentes avec ce qui rend mon univers singulier. »
+
+**Pourquoi ça marche :**
+- Technique concrète et pratique
+- Exemple précis de mise en œuvre
+- Montre le raisonnement en train de se faire
+- Immédiatement actionnable
+
+## Notes de production
+
+- Utiliser l'italique avec parcimonie, pour l'emphase ou les termes de jeu
+- Le gras pour les phrases-clés qu'on veut voir ressortir à la lecture rapide
+- Éviter la mise en forme excessive — c'est une esthétique fanzine, pas du contenu web
+- Utiliser les tirets cadratins pour les apartés et incises
+- Laisser la personnalité transparaître dans la construction des phrases et le choix des mots
+- Orthographe française complète, avec tous les accents et diacritiques (jamais de substitution ASCII)
+
+## Liste de vérification qualité
+
+Avant de finaliser, vérifier :
+- [ ] Étape 0 respectée : anecdotes réelles demandées à l'utilisateur ; si absentes, scènes marquées comme composites/illustratives — aucun faux souvenir présenté comme vécu
+- [ ] Le conseil est précis et actionnable, pas abstrait
+- [ ] Au moins 2-3 exemples concrets de partie réelle ou composite signalée
+- [ ] La voix est conversationnelle et personnelle, pas académique
+- [ ] Les limites ou approches alternatives sont reconnues
+- [ ] L'accroche capte le lecteur avec un scénario concret
+- [ ] La conclusion donne un point à retenir clair
+- [ ] Longueur de 1000 à 2000 mots
+- [ ] Aiderait vraiment un·e MJ à sa table ce soir
+- [ ] Aucun anglicisme inutile, registre et références francophones (Casus Belli, tradition fanzine française)
