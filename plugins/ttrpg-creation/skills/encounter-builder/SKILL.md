@@ -140,10 +140,9 @@ Load `references/xp-budget-and-difficulty-2024.md`.
 
 **For Combat encounters:**
 - Calculate XP budget for the party at target difficulty
-- Select monsters whose XP totals fit the budget
-- Note encounter multiplier rules if applicable (DMG 2024 has
-  simplified the 2014 multiplier system; see the reference for the
-  current approach)
+- Select monsters whose summed XP fits the budget — 2024 budgets are
+  purely additive, no group-size multiplier; for 8+ creatures, apply
+  the qualitative action-economy note instead (see the reference)
 - Validate against monster role distribution (don't put 4 Brutes in
   one fight; mix roles for tactical interest)
 - Confirm action economy parity (party turns vs enemy turns per
@@ -484,12 +483,12 @@ Load these as needed — not all at once.
   2024 deltas (surprise, potion timing, no lair actions/regional
   effects, merged Immunities, additive encounter budgets, social
   attitudes). Load first for any of these — the skill's own
-  references below build on it, they don't redefine it. Note: the
-  group-XP-multiplier language in `xp-budget-and-difficulty-2024.md`
-  and the 5-attitude social ladder in
-  `social-and-exploration-protocols.md` are known to diverge from the
-  baseline's additive-budget and three-attitude deltas — tracked
-  separately, not yet reconciled.
+  references below build on it, they don't redefine it. Both
+  `xp-budget-and-difficulty-2024.md` (additive budgets, no
+  group-size multiplier) and the 5-state social ladder in
+  `social-and-exploration-protocols.md` (labeled a house extension of
+  the baseline's three official attitudes) now agree with this
+  baseline.
 - `references/encounter-types-2024.md` — The five encounter types
   detailed: combat, social, exploration, chase, downtime. For each:
   defining features, primary mechanics, common pitfalls, output
@@ -497,22 +496,29 @@ Load these as needed — not all at once.
   ambiguous.
 - `references/xp-budget-and-difficulty-2024.md` — D&D 5e 2024
   difficulty thresholds (Low / Moderate / High) with XP budgets per
-  PC by level. Monster XP table by CR. Group multiplier guidance.
-  Adjustment for party composition (all-martial, all-caster mixes).
-  Honest notes on the 2024 vs 2014 calibration changes.
+  PC by level. Monster XP table by CR. Additive-budget guidance (no
+  group-size multiplier; qualitative note for 8+ creatures instead).
+  Adjustment for party composition (all-martial, all-caster mixes,
+  strong magic items) and party size. House pacing guidance for
+  between-long-rest attrition (2024 dropped the daily XP budget).
+  Surprise (2024: Disadvantage on initiative, no surprise round)
+  applied to ambush design.
 - `references/terrain-and-objectives-library.md` — Combat-encounter
   terrain patterns (cover, elevation, hazards, points of interest)
   and alternative-objective patterns (capture, rescue, escape,
   protection, time pressure, negotiation, exfiltration).
 - `references/social-and-exploration-protocols.md` — Social
-  encounters: NPC attitude ladder, persuasion DCs, leverage system,
-  walk-away thresholds. Exploration encounters: navigation
-  challenges, perception/investigation gates, environmental hazards,
-  multi-path design.
+  encounters: 5-state NPC attitude ladder (a house extension of the
+  baseline's three official attitudes, labeled as such), persuasion
+  DCs, leverage system, walk-away thresholds. Exploration encounters:
+  navigation challenges, perception/investigation gates, environmental
+  hazards, multi-path design.
 - `references/chase-and-downtime-protocols.md` — Chase encounters:
-  DMG 2024 chase rules summary, complication tables by terrain,
-  segment design. Downtime encounters: activities catalog, time and
-  gold costs, success metrics, narrative side effects.
+  house chase framework (lead distance, catch/escape thresholds,
+  complication tables by terrain, segment design) labeled as such —
+  the DMG's own chase rules work differently. Downtime encounters:
+  activities catalog, time and gold costs, success metrics, narrative
+  side effects.
 - `references/read-aloud-protocols.md` — Templates and patterns for
   encounter read-aloud: entrance hooks, sensory ladders, resolution
   branches. How to write read-aloud that supports rather than

@@ -48,9 +48,14 @@ sight, gain AC bonuses, or interrupt area-effect spells.
 
 ## 2. Terrain Pattern: Elevation
 
-Height advantage is a powerful tactical lever in 5e: +5% to hit
-ranged attacks (advantage on attacks from above per some interpretations,
-or just the practical benefit of line-of-sight).
+Height advantage is a powerful tactical lever in 5e — but **no RAW
+bonus** attaches to firing from higher ground; there is no "+5% to
+hit" or automatic Advantage for elevation alone. Grant Advantage only
+through the normal channels: the target is unable to see the attacker
+(hidden), or terrain gives the attacker effective cover-breaking /
+concealment logic. What elevation reliably buys is *tactical*, not
+mechanical: better line of sight, forcing enemies to spend movement
+climbing, and denial of melee reach.
 
 ### Elevation types
 

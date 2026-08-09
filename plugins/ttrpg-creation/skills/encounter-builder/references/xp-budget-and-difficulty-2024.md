@@ -5,10 +5,12 @@ D&D 5e 2024.
 
 **Honest note on sources:** the 2024 Dungeon Master's Guide revised
 the encounter-building chapter, simplifying the 2014 "Easy / Medium /
-Hard / Deadly" tiers into "Low / Moderate / High" and adjusting the
-group multiplier approach. The benchmarks below derive from the 2014
-DMG table preserved with minor adjustments. Use as **design targets**
-— verify against the 2024 DMG before publishing commercial content.
+Hard / Deadly" tiers into "Low / Moderate / High" and replacing the
+2014 group multiplier with a purely additive budget (sum monster XP
+directly, no group-size multiplier — see Section 3). The benchmarks
+below are the 2024 table, not a 2014 holdover. Use as **design
+targets** — verify against the 2024 DMG before publishing commercial
+content.
 
 ---
 
@@ -112,8 +114,10 @@ For the 4 PCs at level 5 with a 3,000 XP Moderate budget:
 - 1 monster at CR 5 (1,800 XP) + 2 CR 1 (400 XP) = 2,200 → underbudget
 - 1 monster at CR 6 (2,300 XP) + 2 CR 1/2 (200 XP) = 2,500 → slight under
 - 1 monster at CR 7 (2,900 XP) → at budget, single-monster fight
-- 4 monsters at CR 2 (1,800 XP) → significantly underbudget; need
-  multiplier consideration (see below) or more monsters
+- 4 monsters at CR 2 (1,800 XP) → underbudget against the 3,000 XP
+  target; add another monster or two to reach budget. No multiplier
+  applies — the 2024 budget is additive, so this total is simply
+  short (see Section 3)
 
 ---
 
@@ -121,24 +125,23 @@ For the 4 PCs at level 5 with a 3,000 XP Moderate budget:
 
 The 2014 DMG used an explicit multiplier table to account for the
 action economy advantage of multiple monsters against a single
-party. The 2024 DMG simplified this — in many cases, the multiplier
-is implicit (just sum monster XP) or applied through *encounter
-intensity* notes rather than strict multipliers.
+party. **The 2024 DMG drops that multiplier entirely.** Encounter
+budgets are purely additive: sum each monster's XP directly and
+compare that sum to the party's budget. Do not scale the total up by
+any group-size factor — doing so double-counts the action-economy
+cost the 2024 designers already priced into the budget bands
+themselves, and under-fills every multi-monster encounter by roughly
+one difficulty band.
 
-**Practical recommendation:** when designing encounters with
-multiple monsters, mentally apply a 1.5× to 2× multiplier on the
-monster XP for the effective difficulty:
+A swarm of 4 CR 2 monsters is 1,800 raw XP, full stop — that is what
+you compare against the 3,000 XP Moderate budget for 4 level-5 PCs
+(underbudget; see Section 2).
 
-| Number of monsters | Effective XP multiplier (informal) |
-|---|---|
-| 1 | ×1 |
-| 2 | ×1.25 |
-| 3–6 | ×1.5 |
-| 7–10 | ×2 |
-| 11+ | ×2.5+ |
-
-A swarm of 4 CR 2 monsters at 1,800 raw XP plays like ~2,700 XP
-effective in combat — closer to Moderate against the 3,000 budget.
+**Qualitative note instead of a multiplier:** 8+ creatures: action
+economy alone raises real difficulty — prefer fewer, stronger
+monsters or add terrain (chokepoints, hazards) to keep an
+8+-monster encounter from overwhelming the party through sheer
+turn count rather than XP.
 
 ### Why this matters
 
@@ -146,7 +149,8 @@ The single-monster vs multi-monster distinction is the most
 important balance variable. A solo monster, even at high CR, can
 be focused down by a coordinated party. Multi-monster encounters
 force the party to spread attention and consume more spell slots
-per round.
+per round — but that pressure is already reflected in the additive
+XP total, not an extra multiplier on top of it.
 
 ---
 
@@ -192,50 +196,40 @@ caster + 1 hybrid, or similar balanced mix. Adjust for outliers:
 
 Smaller parties benefit per-PC; larger parties spread the load.
 
+### Magic Item Adjustment (DMG 2024 Guidance)
+
+A party carrying strong magic items — multiple Rare+ items, or
+Uncommon items across most of the party — plays roughly **one level
+higher** than its character levels suggest. Budget accordingly: treat
+a level 8 party with strong magic items as a level 9 party for
+difficulty-tier purposes, and note the adjustment explicitly in the
+calibration section so the gap isn't mistaken for a math error.
+
 ---
 
-## 5. Adventuring Day Budget
+## 5. Adventuring Day Pacing (House Guidance)
 
-The DMG suggests a "Daily XP Budget" — the total XP of all
-encounters in a single adventuring day before the party needs a
-long rest. This concept is preserved (with adjustments) in 2024.
+**2024 dropped the daily XP budget.** The 2014 DMG's "Adventuring
+Day XP" table — a per-character daily total meant to signal how many
+encounters fit between long rests — does not appear in the 2024 DMG.
+There is no official 2024 numeric daily budget to cross-check
+against; treat any table claiming to be one as a 2014 holdover.
 
-### Daily XP budget per character per level
-
-| Level | Daily budget per PC |
-|---|---|
-| 1 | 300 |
-| 2 | 600 |
-| 3 | 1,200 |
-| 4 | 1,700 |
-| 5 | 3,500 |
-| 6 | 4,000 |
-| 7 | 5,000 |
-| 8 | 6,000 |
-| 9 | 7,500 |
-| 10 | 9,000 |
-| 11 | 10,500 |
-| 12 | 11,500 |
-| 13 | 13,500 |
-| 14 | 15,000 |
-| 15 | 18,000 |
-| 16 | 20,000 |
-| 17 | 25,000 |
-| 18 | 27,000 |
-| 19 | 30,000 |
-| 20 | 40,000 |
+**House rule of thumb (not derived from an official table):** at
+most tiers, budget **at most 2 Moderate + 1 High encounter** between
+long rests, then adjust based on the attrition you actually observe
+at the table — a party that's still at 80% resources after that mix
+can absorb more; a party that's gutted after less should get fewer.
+This is pacing guidance, not a budget to hit exactly.
 
 ### Pacing implication
 
-For a party of 4 at level 5:
-- Daily budget: 4 × 3,500 = 14,000 XP
-- That's roughly 4–7 Moderate encounters per day before long rest
-- Or 2–4 High encounters per day
-- Or 1 High + 2 Moderate + 1 Low
-
-If the brief is a single encounter, the daily budget is just
-context. If the brief is a chain (use `scenario-writer`), the
-daily budget shapes the pacing.
+For a single-encounter brief, daily pacing is just context — note
+where in the day the encounter falls (Resource-depletion lever,
+Section 6) and move on. For a chain of encounters (use
+`scenario-writer`), use the 2 Moderate + 1 High rule of thumb as a
+starting shape for the day, then tune it against observed attrition
+rather than a fixed XP ceiling.
 
 ---
 
@@ -251,6 +245,25 @@ levers to shape *feel* without changing *difficulty*:
 - **4+ monsters** = horde feel, spread attention, AoE-favoring
 
 Same XP, different texture. Match the lever to the narrative beat.
+
+### Surprise lever (ambush design, 2024 rule)
+
+There is no surprise round in 2024. A surprised creature instead
+rolls **Initiative at Disadvantage** — it still acts on its own
+initiative count, just with a worse chance of acting early. Design
+ambushes around that mechanic, not around a phantom "free round" for
+the ambushers:
+
+- **Ambush the party:** the monsters get a normal turn; the surprised
+  PCs individually roll Initiative at Disadvantage, so some PCs may
+  still act before any monster does. Don't script "the monsters get
+  a free round" — resolve it through Initiative as normal.
+- **Party ambushes the enemy:** same mechanic in reverse — surprised
+  monsters roll Initiative at Disadvantage, which usually (not
+  always) drops them below the party in turn order.
+- Same XP budget, sharper texture: surprise doesn't add XP, it shifts
+  who probably acts first — model it in the pre-calculated initiative
+  order on the GM cheat sheet, don't hand-wave it.
 
 ### Power-level lever
 
@@ -314,8 +327,10 @@ When designing an encounter, walk through:
 
 4. **Monster selection**
    - Pick the action-economy lever (solo / ensemble / horde)
-   - Choose monsters totaling target XP
-   - Apply informal multiplier for multi-monster (×1.25 to ×2.5)
+   - Choose monsters whose summed XP totals the target budget — no
+     group-size multiplier; the sum is the final number
+   - If the count reaches 8+ creatures, note the qualitative action-
+     economy warning (Section 3) rather than inflating the XP total
    - Validate role distribution (don't put all Brutes)
 
 5. **Environment overlay**
@@ -363,9 +378,14 @@ A "Hard" encounter for level 5 PCs (1,100 XP per PC, 4,400 total)
 populated by a CR 7 monster (2,900 XP) is technically under-budget
 but the *single CR 7* threat in a single fight has the right feel.
 
-A "Hard" 4,400 budget filled with 8 CR 1 monsters (1,600 raw XP,
-~3,200 effective with multiplier) is under-budget AND the action
-economy feels overwhelming for level 5 PCs without strong AoE.
+A "Hard" 4,400 budget filled with 8 CR 1 monsters is only 1,600 XP
+(8 × 200) — well under-budget by the raw additive total, yet the
+action economy (8 monster turns vs 4 PC turns) already feels
+overwhelming for level 5 PCs without strong AoE. This is exactly the
+8+-creature case from Section 3: don't chase the shortfall by
+inflating the XP total with a multiplier — either add more bodies
+until the sum actually reaches 4,400, or abandon the horde shape and
+use fewer, stronger monsters instead.
 
 **Better:** match the CR scale to the encounter intent (boss vs
 horde) and let XP fall where it falls within the tier band.
@@ -389,8 +409,10 @@ After the initial design, validate:
 
 ### Phase 1: Math check
 
-- [ ] Total monster XP within ±10% of target budget
-- [ ] Multi-monster multiplier accounted for
+- [ ] Total monster XP (summed, no group-size multiplier) within
+      ±10% of target budget
+- [ ] 8+-creature encounters flagged with the qualitative action-
+      economy note (Section 3), not an XP multiplier
 - [ ] Composition adjustment applied
 - [ ] Resource-depletion adjustment applied
 

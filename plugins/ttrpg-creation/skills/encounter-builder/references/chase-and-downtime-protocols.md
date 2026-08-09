@@ -7,6 +7,15 @@ depends on time-based or movement-based variables.
 
 ## Part I — Chase Encounter Protocol
 
+**House framework, labeled as such.** The chase system below (lead
+distance, catch/escape thresholds, per-segment complication tables,
+chase exhaustion) is this skill's own design, not a restatement of
+the official rules — the DMG's own chase rules work differently. Use
+this house framework when you want segment-by-segment texture and
+named terrain complications; verify against the DMG 2024 chase rules
+directly when strict RAW compatibility matters more than that
+texture.
+
 ### 1. Chase Anatomy
 
 A chase has these structural elements:

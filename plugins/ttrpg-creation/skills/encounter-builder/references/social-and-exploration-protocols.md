@@ -10,8 +10,19 @@ advance, not driven by round-by-round movement).
 
 ### 1. The NPC Attitude Ladder
 
-NPCs have a tracked attitude toward the PCs. The DMG 2024 preserves
-the basic 5-state ladder:
+**House framework, labeled as such.** The 2024 rules define three
+attitudes — Friendly, Indifferent, and Hostile — plus the **Influence**
+action (Persuasion / Deception / Intimidation, or an applicable skill)
+used to shift a creature's attitude or extract a request. The 5-state
+ladder below is a house extension of that baseline, built for encounters
+that need finer-grained, table-trackable attitude shifts than three
+states allow. Use it when you want that granularity; when strict RAW
+compatibility matters, collapse it back to the three official states
+(Friendly / Indifferent / Hostile) and resolve shifts through Influence
+checks instead of the tier table below.
+
+NPCs have a tracked attitude toward the PCs. This skill's house
+extension expands the 2024 baseline into a 5-state ladder:
 
 | Attitude | What it means | Default action |
 |---|---|---|
