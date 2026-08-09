@@ -51,13 +51,9 @@ Blood stains on floor (3 days old). Basement entrance hidden behind altar.
 
 **Example:**
 
-> The chapel's a corpse. You can smell it before you see it.
+> The chapel's a corpse—you smell it before you see it. Stained glass crunches under your boots, every window shattered, pews smashed to kindling. The altar's worse: gouged, defaced, carved with symbols that make your eyes water if you look too long. This wasn't vandalism. This was desecration with purpose.
 >
-> Stained glass crunches under your boots—someone shattered every window. The pews? Kindling. Overturned, broken, scattered like a giant's temper tantrum. The altar's worse: gouged, defaced, carved with symbols that make your eyes water when you look at them too long. This wasn't vandalism. This was desecration with purpose.
->
-> Blood on the floor. Old enough to turn black, fresh enough to still smell like copper and fear. Three days, maybe. The kind of stains that don't come from accidents. And everywhere—walls, floor, ceiling—those symbols. Crawling across every surface like infection. You don't need to be a scholar to know this place has been claimed by something that doesn't pray to any god you'd want to meet.
->
-> There's a gap behind the altar. Darkness leading down. Basement? Crypt? Either way, that's where they went.
+> Blood's dried black on the floor—three days old, maybe four—and those symbols crawl across every surface like infection. There's a gap behind the altar. Darkness leading down. Basement? Crypt? Either way, that's where they went.
 >
 > Question is: are you going after them, or getting the hell out while you still can?
 
@@ -102,7 +98,7 @@ Blood stains on floor (3 days old). Basement entrance hidden behind altar.
 
 > The chapel welcomes you with the promise of sin in a place meant for salvation.
 >
-> You step through the doorway and feel it immediately—that electric charge in the air when something forbidden becomes possible. Stained glass lies shattered on the floor, colored light now replaced by shadows that seem to breathe against your skin. The pews are overturned, scattered, and you can almost see it: bodies pressed against wood, hands grasping, prayers becoming moans. The air is thick with lingering incense and something else—sweat, perhaps. The musk of bodies and abandon.
+> You step through the doorway into air that's gone charged—the particular hush that settles over a room when something forbidden becomes possible. Stained glass lies shattered on the floor, colored light now replaced by shadows that seem to breathe against your skin. The pews are overturned, scattered, and you can almost see it: bodies pressed against wood, hands grasping, prayers becoming moans. The air is thick with lingering incense and something else—sweat, perhaps. The musk of bodies and abandon.
 >
 > At the center: the altar. Once pristine white marble, now carved with symbols that spiral outward from a single point, each line deepened by a hand that lingered rather than hurried. Blood stains the stone—dark, intimate, the kind that comes from willing sacrifice. You can imagine it: the blade, the gasp, the offering given in ecstasy.
 >
@@ -124,13 +120,9 @@ Blood stains on floor (3 days old). Basement entrance hidden behind altar.
 
 **Example:**
 
-> The chapel keeps its secrets beneath a veneer of abandonment.
+> The chapel keeps its secrets beneath a veneer of abandonment. You stand in the doorway, and something keeps you from entering immediately—not fear, exactly, more the sense that stepping inside would mean acknowledging something you're not ready to acknowledge. The stained glass is gone; you're not certain when it shattered, or why the shards lie scattered across the floor in patterns that almost suggest intention.
 >
-> You stand in the doorway, and something keeps you from entering immediately. Not fear. Not exactly. More like the sense that stepping inside would be acknowledging something you're not ready to acknowledge. The stained glass is gone—you notice this—but you're not certain when it shattered or why the shards remain scattered across the floor in patterns that almost suggest intention. The pews lie overturned. Perhaps there was violence. Perhaps there was ecstasy. Perhaps there was simply inevitability.
->
-> The altar draws your eye despite—or because of—the marks carved into its surface. You don't recognize the symbols. That might be ignorance, or it might be wisdom. The dark stains on the floor could be three days old. Could be three years. Could be something that exists outside time as you understand it. Questions form and dissolve before you can voice them.
->
-> Behind the altar: a gap in the shadows that might be a passage. Leading where? Down, certainly. Into what? That's a different question entirely. The darkness there isn't just absence of light—it's presence of something else.
+> The altar draws your eye despite—or because of—the marks carved into its surface. You don't recognize the symbols. The dark stains on the floor could be three days old. Could be three years. Behind it: a gap in the shadows that might be a passage, leading somewhere you can't yet name.
 >
 > Do you enter? Or do you leave, understanding that some mysteries are meant to remain unsolved?
 
@@ -144,7 +136,7 @@ Blood stains on floor (3 days old). Basement entrance hidden behind altar.
 - Strong images, no embellishment
 - Present tense, second person
 - Single sharp closer at end — a question, or nothing at all
-- Flash (1-2 sentences); rarely Standard, never Set-piece
+- Standard by default; Flash for pure transitions; never Set-piece
 
 **Example:**
 

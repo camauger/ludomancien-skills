@@ -9,7 +9,7 @@ Every scene includes these elements:
 ```markdown
 ## Scene [N]: [Evocative Title]
 
-> *[Read-aloud: 3-5 lines, sensory details, present tense, no mechanics]*
+> *[Read-aloud: Standard format (1-2 paragraphs) — see `read-aloud-crafter` for the format definitions; sensory details, present tense, no mechanics]*
 
 **Stakes**: [One sentence: why are the PCs here, what do they need]
 
@@ -301,8 +301,8 @@ conspiracy rumors. Potential contact with information broker for future use.
 - Use present tense
 - Engage multiple senses (sight, sound, smell, touch)
 - Create atmosphere, not inventory
-- Keep to 3-5 lines maximum
-- End with something that invites action
+- Keep to Standard format (1-2 paragraphs) — see `read-aloud-crafter` for the format definitions
+- Close with a question, or an approved alternative (silence, a final salient detail, a threat in motion — see `read-aloud-crafter`); vary or omit, repeating the same closer scene after scene is a tic
 
 **Don't:**
 - Include mechanical information (DCs, distances)
