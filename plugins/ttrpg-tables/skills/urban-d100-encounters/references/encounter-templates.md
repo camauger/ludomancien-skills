@@ -2,6 +2,38 @@
 
 Detailed templates and examples for each tier and type combination.
 
+> **Provenance note:** This file was repatriated from the now-deprecated
+> `random-encounter-creator` skill (fused into `urban-d100-encounters`,
+> see SKILL.md footer). Its worked examples still use the old 6-type
+> taxonomy (Social, Danger, Mystery, Horror, Environmental, Event) rather
+> than the 11-theme taxonomy in `SKILL.md` §2. The examples remain useful
+> for tier calibration (length, structure, sensory density) — map the
+> **type** column to the current theme using the table below.
+
+## Taxonomy correspondence (old → current)
+
+The 11-theme taxonomy in `SKILL.md` §2 is canon. The old 6-type taxonomy
+below is retained only inside this file's worked examples.
+
+| Old type (random-encounter-creator) | Current theme (urban-d100-encounters) | Notes |
+|---|---|---|
+| Social | **Social** | Direct match |
+| Danger | **Combat** | "Threats, violence, criminals" maps to Combat's primary job |
+| Mystery | **Mystery** | Direct match |
+| Horror | **Horror** | Direct match |
+| Environmental | **Environmental** | Direct match |
+| Event | **Event** | Direct match |
+| *(none — new)* | **Erotic / Mature** | Added in the fusion; no old equivalent |
+| *(none — new)* | **Ethical** | Added in the fusion; no old equivalent |
+| *(none — new)* | **Weird** | Added in the fusion; no old equivalent |
+| *(none — new)* | **Religious / Occult** | Added in the fusion; no old equivalent |
+| *(none — new)* | **Economic** | Added in the fusion; no old equivalent |
+
+When using the templates below as a starting point for one of the five
+new themes, treat the nearest old type's tier/length guidance as a
+structural analog only — write fresh content per SKILL.md §2's primary
+job and core tension for that theme.
+
 ## Tier Guidelines
 
 ### Tier 1: Vignettes
@@ -379,5 +411,14 @@ real body, this time.
 - Vague descriptions ("a suspicious person")
 - Complete explanations (leave mystery)
 - Modern language or concepts
-- Proper nouns (use anchors)
 - Repetition of concepts within 20 entries
+
+### Naming doctrine (canon — see SKILL.md §6)
+
+Named NPCs are canon, not an exception. The seven-field expanded format's
+● field is `Name — role; want; stake`: Tier 2–3 entries should name their
+key NPC (e.g. "Maren Koss", "Sister Vael") rather than defaulting to a
+generic descriptor. Reserve generic anchors (the Guard, the Temple, the
+Syndicate, the Court) for **institutions**, not individuals — see §7.2
+for the full anchor list. Tier 1 vignettes may still stay unnamed when
+no NPC is the focus of the beat.

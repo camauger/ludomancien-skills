@@ -445,33 +445,52 @@ Take an existing entry and upgrade its tier:
 
 ## 10. Batch generation (script)
 
-For tables of 100+ entries, use `generate_encounters.py`:
+For tables of 100+ entries, use `scripts/generate_encounters.py` (path is
+skill-relative). This script was repatriated from the deprecated
+`random-encounter-creator` skill; its CLI predates the 11-theme taxonomy
+above and still speaks the legacy 6-type vocabulary:
 
 ```bash
-python generate_encounters.py \
-  --theme horror \
+python scripts/generate_encounters.py \
   --size 100 \
-  --format compact \
-  --intensity 2 \
-  --setting generic \
-  --output encounters/horror-encounters-d100.md
+  --output encounters/horror-encounters-d100.md \
+  --name "Horror Encounters" \
+  --focus "horror, slums, night" \
+  --tone "high horror" \
+  --model claude-sonnet-4-5-20250929
 ```
 
+`--model` is required (no dated default is hard-coded). `--focus` accepts
+free text; matching district/time/type tokens are extracted and injected
+into the generation prompt (see script docstring).
+
+**Known taxonomy gap:** the script's internal distribution logic and its
+Markdown output columns (`Roll | Type | District | Time | Danger |
+Encounter`) still use the legacy 6-type taxonomy (Social, Danger,
+Mystery, Horror, Environmental, Event), not the d100/Tags/Encounter
+compact format (§5) or seven-field expanded format (§6). Use the
+correspondence table at the top of `references/encounter-templates.md`
+to map the script's `Type` output to the current theme, then reformat
+into §5 or §6 before publication. Native 11-theme script output is not
+yet implemented.
+
 The script:
-1. Calculates distribution targets from §7.1
-2. Generates in batches of 20 via Anthropic API
-3. Tracks variety pools across batches to prevent repetition
-4. Validates metadata consistency (tags, tiers, distributions)
-5. **Runs anti-tic scan (§7.7)** — flags any phrase appearing >3× across entries
-6. **Validates ◈ location match (P7)** — checks sensory details against ► geography
-7. Outputs formatted Markdown with YAML frontmatter
+1. Calculates distribution targets from the legacy tier/type/time/danger
+   config in `TableConfig`
+2. Generates in batches (`--batch-size`, default 20) via the Anthropic
+   API with `max_tokens=16000` per call (raised from 4096 so a full
+   batch of Tier 3 mini-scenes doesn't get truncated mid-JSON — see
+   script header for rationale)
+3. Tracks variety pools across batches with whole-word matching to
+   prevent repetition
+4. Outputs a legacy-format Markdown table with generation statistics
 
-**Critical for batch scripts:** The system prompt for each API call MUST include:
-- The full anti-tic rules from §7.6 (especially P2: no ► citation, P3: no closers)
-- A blacklist of all phrases already generated in previous batches
-- The last 20 ◇, ◆, ◈, and ∞ outputs to prevent near-duplicates
+Manual anti-tic scanning (§7.6–7.7) and ◈/► location matching (P7) are
+**not** run by this script — run them as a separate pass after
+reformatting the output into the current spec.
 
-For manual generation (d20–d50), follow §7.3 directly without the script.
+For manual generation (d20–d50) or native 11-theme tables, follow §7.3
+directly without the script.
 
 ---
 
@@ -501,10 +520,25 @@ For manual generation (d20–d50), follow §7.3 directly without the script.
 
 ## 13. File placement
 
+Output tables (write these where the user's project keeps content, not
+inside this skill's directory):
+
 - Compact tables: `encounters/[theme]-encounters-d100.md` (kebab-case)
 - Expanded blocks: `encounters/[theme]-encounters/[theme]-encounters.md`
 - Book assembly: `encounters/[book-name]/` with one file per chapter
-- Script: `encounters/generate_encounters.py`
+
+Skill-owned files (repatriated from `random-encounter-creator`, fixed
+paths within this skill's directory):
+
+- Script: `scripts/generate_encounters.py`
+- Legacy tier/type worked examples + taxonomy correspondence table:
+  `references/encounter-templates.md`
+- Variety rotation pools (NPCs, creatures, objects, sounds, weather):
+  `references/variety-pools.md`
+
+`random-encounter-creator` is deprecated (kept one MINOR release for
+compatibility) — do not write new content there or reference its old
+paths; everything it owned now lives under this skill.
 
 ---
 
