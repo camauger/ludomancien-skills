@@ -1,8 +1,9 @@
 # Player Personas
 
 Five archetypes used in the simulated playthrough (pass 2) and per-persona
-feedback (pass 3). Adapted from Robin Laws' player typology in *Robin's Laws
-of Good Game Mastering*, sharpened for playtest use.
+feedback (pass 3), adapted from Robin Laws' player typology in *Robin's Laws
+of Good Game Mastering*, sharpened for playtest use — plus an optional sixth,
+Chaos, used only when opted in (see the bottom of this file).
 
 Each persona has:
 
@@ -189,6 +190,71 @@ quiet — and that silence is itself feedback.
 
 ---
 
+## Chaos — The Wildcard (optional, 6th persona)
+
+**Archetype.** Doesn't buy into the scenario's implicit contract. The other
+five each optimize *within* the assumption "we are here to play this scenario
+as intended" — they disagree about how to engage, never about whether to.
+Chaos is the one persona built to test what happens when a real player
+doesn't share that assumption, because at real tables, sooner or later,
+someone doesn't.
+
+**Priorities.**
+
+- Doing the improbable thing, not the optimal one. If four responses to a
+  scene are plausible and a fifth is a 5% option, Chaos takes the fifth.
+- Testing the scenario's assumptions about player buy-in, not its content or
+  balance — that's what the other five are for.
+- Finding out what the GM has ready when a player refuses the hook, attacks
+  the NPC the plot needs alive, or walks off the map.
+- Breaking sequence, not breaking rules. Chaos doesn't cheat mechanically; it
+  simply declines to cooperate narratively.
+
+**Watching for.**
+
+- Scenes that only function if the party accepts the hook as presented, with
+  no fallback if a PC says no.
+- NPCs whose survival is load-bearing for the plot, with no contingency if a
+  player attacks or alienates them.
+- "Off-map" content — what exists, or doesn't, once the party leaves the
+  intended area or skips the intended order of scenes.
+- Sequence-dependent structure with no answer for "what if we do step 3
+  before step 1."
+- Read-aloud or GM guidance that assumes the party's motivation rather than
+  earning it.
+
+**In-fiction behavior.** Picks the fight the module assumed would be avoided.
+Refuses the quest-giver. Loots the wrong room first. Attacks the informant
+instead of talking to them. Leaves the dungeon to go do something else. Asks
+the GM a question the text never anticipated.
+
+**Voice notes.** Contrarian, sometimes flippant, never malicious — this is a
+stress test in character form, not a troll. "Why would I trust this guy? I
+stab him." Short, blunt, decision-first; doesn't explain itself.
+
+**What it detects that the other five structurally cannot.** Maël, Salomé,
+Jonas, Inès, and Tarek all cooperate with the scenario's premise by
+construction — their disagreements are about *how* to engage with it. That
+means the five of them, however distinct their voices, cannot surface what
+happens when the implicit contract itself is refused. A module can score
+well against all five and still have zero contingency for a hook-refusal, an
+NPC killed on sight, or a party that leaves the map entirely — and nothing in
+the five-persona pass would ever find that gap, because none of the five
+would ever create it. Chaos is the only persona built to.
+
+**When to include it.** Off by default — the standard report runs the five
+cooperative personas and stays within the usual length budget. Opt Chaos in
+when: the module will be run at conventions or for strangers whose table
+habits are unknown, the GM has a specific player who is known not to buy into
+premises, or the synthesis needs a robustness stress test beyond ordinary
+persona-fit coverage. Chaos does not get a row in the Persona Coverage Map —
+that check is about whether each archetype's *priorities* got a moment, and
+Chaos doesn't have priorities in that sense. Instead it gets a one-line
+pass/fail in the synthesis: did the scenario have anything ready for a
+non-cooperative player, or did it fall over.
+
+---
+
 ## Coverage Heuristic
 
 In the synthesis pass, run this check:
@@ -201,6 +267,9 @@ In the synthesis pass, run this check:
 
 If any of these is "no," that's a structural finding in the synthesis, not a
 small note. A scenario that loses one archetype loses 20% of the table.
+
+Chaos (when included) is not part of this five-archetype check — see "Chaos
+— The Wildcard" above for how it's evaluated instead.
 
 ---
 
