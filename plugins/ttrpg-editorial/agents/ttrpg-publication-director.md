@@ -309,8 +309,11 @@ Rank findings by:
 1. **Launch blockers** — issues that prevent publishing (Critical
    stat-block-validator findings, "Conditional" or "Major Revision" from
    the supplement reviewer, "Blocking Issue" from the market evaluator,
-   Critical playtest findings — all named per
-   `references/output-contract.md`).
+   Critical playtest findings, or a Pass 4 playtest verdict of `Needs
+   structural revision` / `Not ready` — this last category covers
+   systemic design flaws that surface in the transcript or persona
+   feedback with zero discrete Critical findings, per Stage 4's own halt
+   condition — all named per `references/output-contract.md`).
 2. **High-impact polish** — issues that significantly improve the
    product but don't block launch (multiple cliché flags, 10+ tics,
    "Needs Work" verdict on a market axis).

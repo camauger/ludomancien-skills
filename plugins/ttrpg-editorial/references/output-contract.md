@@ -48,7 +48,11 @@ A skill that emits an overall verdict must use one of the four labels in
 the left column, in this exact casing. The director's Cross-Stage
 Synthesis maps each stage's verdict to the corresponding right-column
 label when composing the final launch verdict — no independent verdict
-vocabulary survives past that mapping.
+vocabulary survives past that mapping. The one documented exception is
+`ttrpg-playtest-orchestrator`'s Pass 4 verdict, which is a
+playtest-specific readiness scale reported *alongside* — not instead of
+— the Pass 1 severity counts; see the Per-Skill Nomenclature Crosswalk
+below for why it isn't folded into the four labels above.
 
 Per-axis verdicts *within* a multi-axis skill (e.g. `Strong / Adequate /
 Needs Work / Blocking Issue`, used by `ttrpg-supplement-reviewer` and
@@ -65,10 +69,10 @@ skill's single overall/gate verdict must use the four labels above.
 Produced by `ttrpg-cliche-buster` in AUDIT mode.
 
 ```
-cliche_density = (n éléments flagués comme clichés ÷ n éléments audités) × 100%
+cliche_density = (n elements flagged as clichés ÷ n elements audited) × 100%
 ```
 
-An "élément audité" is one distinct content unit examined (one NPC, one
+An "element audited" is one distinct content unit examined (one NPC, one
 location, one hook, one monster, one encounter). Each flagged cliché
 also carries its own severity (Critical–Info, see above) — a "wise old
 mentor" that's load-bearing to the plot might be High; a background
