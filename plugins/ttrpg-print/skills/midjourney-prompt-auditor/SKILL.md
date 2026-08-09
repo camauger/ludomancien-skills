@@ -1,11 +1,18 @@
 ---
 name: midjourney-prompt-auditor
-description: Audit and score Midjourney prompts before spending credits. Runs seven structural checks — token competition, grammar conflicts, CLIP vocabulary alignment, negative prompt coherence, specificity gradient, parameter-content alignment, and reduction testing — then produces a pass/fail scorecard with surgical rewrites for failures. Use whenever the user says "check this prompt", "audit my prompt", "will this work", "review before I generate", "score this prompt", "what's wrong with this prompt", "why isn't this working", "fix my Midjourney prompt", "optimize this prompt", or submits a Midjourney prompt and asks for feedback. Also triggers when the user pastes a prompt that produced bad results and wants to understand why. Works for any Midjourney version (v5–v7) and any subject matter. Complements midjourney-prompt-generator (which creates prompts) and midjourney-sensual-art (which handles filter navigation) — this skill evaluates prompts those skills produce or that the user writes independently.
+description: Audit and score Midjourney prompts before spending credits. Runs seven structural checks — token competition, grammar conflicts, CLIP vocabulary alignment, negative prompt coherence, specificity gradient, parameter-content alignment, and reduction testing — then produces a weighted pass/fail scorecard with an overall generate/fix-first/rewrite verdict and surgical rewrites for failures. Use whenever the user says "check this prompt", "audit my prompt", "will this work", "review before I generate", "score this prompt", "what's wrong with this prompt", "why isn't this working", "fix my Midjourney prompt", "optimize this prompt", or submits a Midjourney prompt and asks for feedback. Also triggers when the user pastes a prompt that produced bad results and wants to understand why. Works for any Midjourney version (v5–v7) and any subject matter. Complements midjourney-prompt-generator and tarot-card-portrait (which create prompts this skill evaluates) and the shared filter-navigation reference (which this skill's check 3 reinforces).
+last-verified: 2025-04
 ---
 
 # Midjourney Prompt Auditor
 
-Evaluate Midjourney prompts against seven structural criteria before generation. Produce a scorecard with pass/fail verdicts, specific failure explanations, and surgical rewrites for anything that fails.
+> **Version check first.** Parameter validity (check 6) and multi-prompt
+> support both depend on which Midjourney version is in play, and defaults
+> drift between versions. Before giving parameter advice, ask the user which
+> Midjourney version they're currently on rather than assuming the prompt's
+> stated or implied version is still current.
+
+Evaluate Midjourney prompts against seven structural criteria before generation. Produce a scorecard with pass/fail verdicts, specific failure explanations, surgical rewrites for anything that fails, and an overall verdict weighted by how much each check actually matters.
 
 ## When to Use
 
@@ -13,14 +20,20 @@ Evaluate Midjourney prompts against seven structural criteria before generation.
 - User got bad results and wants to understand why
 - User asks to "optimize", "fix", "check", "audit", or "improve" a prompt
 - User asks "will this work?" or "what's wrong with this?"
-- As a QA pass after generating prompts with midjourney-prompt-generator or midjourney-sensual-art
+- As a QA pass after generating prompts with midjourney-prompt-generator or tarot-card-portrait
 - When batch-preparing prompts and wanting consistency checks
 
 ## The Seven Audit Criteria
 
-Run every prompt through all seven checks, in order. Each check produces PASS or FAIL plus a specific explanation.
+Run every prompt through all seven checks, in order. Each check produces PASS or FAIL plus a specific explanation. Each check also carries a **weight** that determines how much its failure matters for the overall verdict (see "Overall Verdict" below):
 
-### 1. Token Competition
+| Weight | Checks | What a FAIL means |
+|---|---|---|
+| **Blocking** | 1 (Token Competition), 2 (Grammar Conflicts), 6 (Parameter–Content Alignment) | The output will likely be structurally wrong or incoherent — not a matter of polish. A Blocking FAIL forces a rewrite verdict regardless of the other six scores. |
+| **Advisory** | 3 (CLIP Vocabulary), 5 (Specificity Gradient), 7 (Reduction Test) | The output will roughly resemble intent but waste tokens or drift on details. Caps the verdict at "fix first." |
+| **Contextual** | 4 (Negative Prompt Coherence) | Matters only when `--no` is actually present. Not applicable (and non-scoring) when the prompt has no negative prompt. When applicable, treat like Advisory — unless the contradiction removes a core subject term, in which case it escalates to Blocking severity (see check 4). |
+
+### 1. Token Competition — Blocking
 
 **What it catches:** Too many descriptors fighting for attention, causing Midjourney to pick winners semi-randomly.
 
@@ -35,7 +48,7 @@ Run every prompt through all seven checks, in order. Each check produces PASS or
 
 **Rewrite strategy:** Front-load the priority concepts. Merge or cut redundant descriptors. Move secondary details after primary subject+style.
 
-### 2. Grammar Conflicts
+### 2. Grammar Conflicts — Blocking
 
 **What it catches:** The prompt asking for two incompatible rendering paradigms simultaneously.
 
@@ -60,7 +73,7 @@ Run every prompt through all seven checks, in order. Each check produces PASS or
 
 **Rewrite strategy:** Pick one paradigm. If the tension is intentional, add explicit spatial instructions ("face rendered with photographic precision, background dissolving into loose brushwork").
 
-### 3. CLIP Vocabulary Alignment
+### 3. CLIP Vocabulary Alignment — Advisory
 
 **What it catches:** Terms the model doesn't know, poetic phrases with no visual correlate, human-readable mood words that CLIP maps to nothing or something random.
 
@@ -91,7 +104,9 @@ Run every prompt through all seven checks, in order. Each check produces PASS or
 
 **Rewrite strategy:** Replace low-signal terms with high-signal equivalents. Keep poetic closers only if they don't compete with functional terms. Example: "sovereign stillness" → "composed regal expression, steady gaze" (two CLIP-visible terms instead of one invisible one).
 
-### 4. Negative Prompt Coherence
+**Filter-navigation overlap:** When a prompt is also navigating content filters (mature/dark/sensual subject matter), the shared plugin reference `../../references/filter-navigation.md` documents techniques — chiaroscuro, art-historical anchors, fabric/light concealment — that are simultaneously filter-safe and high-CLIP-signal. A prompt that follows that doctrine correctly tends to pass this check rather than fight it; a prompt that leans on vague euphemism instead of those specific techniques tends to fail both the filter and this check for the same reason.
+
+### 4. Negative Prompt Coherence — Contextual
 
 **What it catches:** The `--no` flag contradicting the positive prompt, or missing critical exclusions.
 
@@ -113,10 +128,13 @@ Run every prompt through all seven checks, in order. Each check produces PASS or
 
 **PASS if:** No contradictions between positive and negative, reasonable exclusions present
 **FAIL if:** Any term appears in both positive and `--no`, or critical exclusions are missing for the style
+**Not applicable / non-scoring if:** the prompt has no `--no` at all — skip this row in the verdict, don't count it as a pass or a fail
 
 **Rewrite strategy:** Remove contradictions (decide which direction wins). Add standard exclusions for the genre.
 
-### 5. Specificity Gradient
+**Severity escalation:** Contextual is the weight class by default, but if the contradicted term is a core subject descriptor (e.g. `--no clothing` while the positive prompt is entirely about an elaborate costume), the FAIL escalates to Blocking severity for verdict purposes — the negative prompt isn't just adding noise, it's erasing the subject.
+
+### 5. Specificity Gradient — Advisory
 
 **What it catches:** Uniform detail density that fights the model, or critical elements left unspecified while trivial ones are over-described.
 
@@ -133,7 +151,7 @@ Run every prompt through all seven checks, in order. Each check produces PASS or
 
 **Rewrite strategy:** Add minimal guidance to unspecified critical elements. Reduce over-specified secondary elements to 1-2 words. Let the specificity gradient match priority.
 
-### 6. Parameter–Content Alignment
+### 6. Parameter–Content Alignment — Blocking
 
 **What it catches:** Technical parameters that fight the prompt's intent.
 
@@ -154,7 +172,7 @@ Run every prompt through all seven checks, in order. Each check produces PASS or
 
 **Rewrite strategy:** Adjust parameters to match intent. Flag version-incompatible values.
 
-### 7. Reduction Test
+### 7. Reduction Test — Advisory
 
 **What it catches:** Dead weight — words that take up tokens without influencing the output.
 
@@ -185,33 +203,61 @@ For each audit, produce this scorecard:
 **Version detected:** [v5/v6/v7 or "not specified"]
 **Word count:** [N words positive prompt] + [N words in --no]
 
-| # | Criterion | Verdict | Issue |
-|---|-----------|---------|-------|
-| 1 | Token Competition | PASS/FAIL | [specific issue or "—"] |
-| 2 | Grammar Conflicts | PASS/FAIL | [specific issue or "—"] |
-| 3 | CLIP Vocabulary | PASS/FAIL | [specific issue or "—"] |
-| 4 | Negative Coherence | PASS/FAIL | [specific issue or "—"] |
-| 5 | Specificity Gradient | PASS/FAIL | [specific issue or "—"] |
-| 6 | Parameter Alignment | PASS/FAIL | [specific issue or "—"] |
-| 7 | Reduction Test | PASS/FAIL | [N% removable] |
+| # | Criterion | Weight | Verdict | Issue |
+|---|-----------|--------|---------|-------|
+| 1 | Token Competition | Blocking | PASS/FAIL | [specific issue or "—"] |
+| 2 | Grammar Conflicts | Blocking | PASS/FAIL | [specific issue or "—"] |
+| 3 | CLIP Vocabulary | Advisory | PASS/FAIL | [specific issue or "—"] |
+| 4 | Negative Coherence | Contextual | PASS/FAIL/N/A | [specific issue, "N/A — no --no present", or "—"] |
+| 5 | Specificity Gradient | Advisory | PASS/FAIL | [specific issue or "—"] |
+| 6 | Parameter Alignment | Blocking | PASS/FAIL | [specific issue or "—"] |
+| 7 | Reduction Test | Advisory | PASS/FAIL | [N% removable] |
 
-**Score: [N]/7**
+**Score: [N]/7** (or [N]/6 if check 4 is N/A)
+
+### Overall Verdict: [GENERATE / FIX FIRST / REWRITE]
+
+Determined by weight, not raw score — one Blocking FAIL outweighs six Advisory PASSes:
+
+1. **REWRITE** — any Blocking check (1, 2, 6) FAILs, or check 4 FAILs with Blocking-severity escalation (see check 4). The prompt needs structural rework, not polish; don't spend credits on it as-is.
+2. **FIX FIRST** — no Blocking FAIL, but at least one Advisory check (3, 5, 7) FAILs, or check 4 FAILs at ordinary severity. The prompt will likely produce a usable image, but a quick, cheap fix meaningfully improves the odds — apply the rewrite below before generating.
+3. **GENERATE** — all Blocking checks PASS, all Advisory checks PASS, and check 4 is either PASS or N/A. Ready to spend credits.
+
+[One-line justification citing which check(s) drove the verdict]
 
 ### Failures Explained
 [For each FAIL: what specifically is wrong and why it matters for the output]
 
 ### Rewritten Prompt
-[Full rewritten prompt with all failures addressed. Show the prompt ready to paste.]
+[Full rewritten prompt with all failures addressed. Show the prompt ready to paste. Required whenever verdict is FIX FIRST or REWRITE; omit when verdict is GENERATE.]
 
 ### What Changed
 [Bullet list of specific changes and rationale — not vague "improved flow" but "moved X before Y because weight distribution", "replaced Z with W because CLIP signal"]
 ```
 
-## Style-Specific Audit Extensions
+## House Style Checklists
 
-When the user is working in a known house style (e.g., Fantasy Vixens painterly impasto), apply additional checks:
+When the user is working in a known house style, the seven structural checks aren't enough — a technically clean prompt can still miss the brand's visual signature. Apply a **House Style Checklist** as an eighth, injectable check on top of the seven.
 
-**Fantasy Vixens House Style Checklist:**
+**Format.** A House Style Checklist is a short, brand-specific list of yes/no items covering the elements that make that brand's output recognizable: signature texture/medium language, a characteristic lighting setup, a palette constraint, an edge/detail hierarchy, standard `--no` exclusions, a preferred parameter range, and the specificity gradient that matches the style's own paradox (what the style deliberately over- or under-specifies). Any product line can define one; this skill doesn't ship with a fixed set beyond the worked example below.
+
+**Usage:**
+1. Ask the user (or infer from context) whether a house style applies and which checklist to use
+2. Run the checklist as items, not the seven weighted checks — house style compliance is brand preference, not structural correctness, so it doesn't feed into the Overall Verdict's Blocking/Advisory/Contextual weighting
+3. Add a **House Style Compliance** row to the scorecard (PASS/FAIL) listing specific missing elements
+4. A House Style FAIL never forces REWRITE on its own — flag it, but let the seven-check verdict stand
+
+### Worked example: Fantasy Vixens House Style Checklist
+
+Documented here as a concrete instance of the format above, not as a
+built-in default. Fantasy Vixens is a separate brand whose full Midjourney
+workflow (its own filter-navigation register scale, character/style
+libraries) lives in `midjourney-sensual-art`, shipped from the
+**fantasy-vixens-skills marketplace** — a different repository from this
+plugin. Nothing in `ttrpg-print` depends on that marketplace being
+installed; this checklist is reproduced here only so the audit has a
+runnable example without a cross-marketplace dependency.
+
 - Does the prompt include impasto/palette knife texture language?
 - Is chiaroscuro lighting specified with warm single source?
 - Is the palette limited to 3 hues maximum?
@@ -220,8 +266,6 @@ When the user is working in a known house style (e.g., Fantasy Vixens painterly 
 - Is `--s` in the 250-300 range?
 - Is `--ar 2:3` for portraits?
 - Is the face/skin rendered with more precision than the background (specificity gradient matching the style's core paradox)?
-
-If working in this style, add a **House Style Compliance** row to the scorecard (PASS/FAIL) with specific missing elements listed.
 
 ## Batch Audit Mode
 

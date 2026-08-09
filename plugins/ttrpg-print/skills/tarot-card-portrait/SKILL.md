@@ -7,9 +7,17 @@ description: >
   à un personnage ou concevoir une illustration de tarot érotique/dark fantasy pour la marque Fantasy Vixens.
   Déclenche aussi sur : "fais-moi une carte de tarot pour [personnage]", "quel arcane représente [PNJ]",
   "génère le prompt Midjourney pour la carte de [personnage]", "illustre [personnage] en style tarot".
+last-verified: 2025-04
 ---
 
 # Tarot Card Portrait — Skill
+
+> **Vérifier la version d'abord.** Les valeurs par défaut de Midjourney
+> dérivent d'une version à l'autre plus vite que ce document ne peut le
+> suivre. Avant de donner un conseil de paramètre (`--v`, `--stylize`, etc.),
+> demander à l'utilisateur quelle version de Midjourney il utilise
+> actuellement — ne pas supposer que la version « courante » décrite plus
+> bas l'est toujours.
 
 Génère un prompt Midjourney optimisé pour illustrer un personnage sous forme de **carte de tarot ornementale**
 (format vertical, bordure illustrée, composition centrée, symbolisme de l'arcane intégré).
@@ -111,13 +119,13 @@ Décrire avec précision : **race/espèce** + **rôle lisible visuellement** + *
 
 **Principes** :
 - Éviter "allure" et "aura" — trop vagues
-- Nommer une émotion spécifique : *"gaze of someone who has never needed to ask twice"*, *"vulnerable courage of being truly seen"*
+- Nommer une émotion via un ancrage visuel concret (expression du visage, posture, regard) plutôt qu'une phrase narrative abstraite. Réserver **au maximum une** touche poétique, placée en toute fin de description — au-delà, le prompt échoue les checks 3 (vocabulaire CLIP) et 7 (poids mort) de `midjourney-prompt-auditor`. Exemple : *"confident half-smile, chin tilted, the ease of someone who already knows how this ends"* (visuel d'abord, une seule touche narrative à la fin) plutôt que *"gaze of someone who has never needed to ask twice"* seule, qui n'ancre rien de visible.
 - L'état vestimentaire : silk robe slipping from shoulder / ceremonial robes layered over ritual jewelry / armor of ceremony not combat / silk caught mid-motion
 
 **Exemples** :
-- `elegant tiefling courtesan with amber slit-pupil eyes and deep gold skin, crimson silk robe loosely draped revealing collarbones, knowing smile of someone who already knows your next move,`
-- `scarred half-orc warrior woman, leather armor removed to the waist showing muscled shoulders, expression of vulnerable exhaustion contradicting her fierce reputation,`
-- `silver-haired elven arcanist, ceremonial robes over seven-strand copper necklace, ceremonial bearing masking quiet grief,`
+- `elegant tiefling courtesan with amber slit-pupil eyes and deep gold skin, crimson silk robe loosely draped revealing collarbones, confident half-smile, chin tilted, the ease of someone who already knows how this ends,`
+- `scarred half-orc warrior woman, leather armor removed to the waist showing muscled shoulders, exhausted rigid posture, hollow stare fixed past the viewer,`
+- `silver-haired elven arcanist, ceremonial robes over seven-strand copper necklace, composed still expression, eyes lowered,`
 
 #### MODULE 4 — Pose
 Choisir une pose en accord avec l'énergie de l'arcane :
@@ -134,6 +142,12 @@ Choisir une pose en accord avec l'énergie de l'arcane :
 **Formule** : `[description de la pose capturée],`
 
 #### MODULE 5 — Dissimulation / Érotisme (ajuster selon le registre)
+
+Doctrine complète (pourquoi ces techniques passent les filtres, vocabulaire à
+éviter, autres leviers) : voir la référence partagée du plugin
+**`../../references/filter-navigation.md`**. Ci-dessous, les trois
+formulations prêtes à l'emploi pour ce module — c'est l'application
+Fantasy Vixens documentée de cette doctrine, pas la doctrine elle-même.
 
 **Trois registres :**
 
@@ -220,8 +234,13 @@ Combiner **environnement spécifique à l'arcane** + **motifs ornementaux de la 
 ### Étape 4 — Ajouter les paramètres techniques
 
 ```
---ar 2:3 --stylize [VALEUR] --v 7
+--ar 2:3 --stylize [VALEUR] --v [VERSION CONFIRMÉE PAR L'UTILISATEUR]
 ```
+
+**`--v` n'est pas une constante.** Ne jamais coder en dur une version par
+défaut : demander à l'utilisateur sa version Midjourney actuelle (voir la
+note en tête de fichier) et l'insérer explicitement. Midjourney version 7
+était la version courante en avril 2025 ; ce ne l'est peut-être plus.
 
 **Choisir le `--stylize` selon l'effet voulu :**
 
@@ -277,6 +296,8 @@ Produire dans cet ordre :
 3. **Note de dissimulation** : registre choisi (Sage / Sensuel / Suggestif) + raison
 4. **Variations suggérées** : 1–2 ajustements alternatifs rapides (ex. changer artiste de référence, modifier `--stylize`)
 
+**Règle de sortie** : faire passer chaque prompt livrable par `midjourney-prompt-auditor` (mode batch pour un jeu de cartes complet) avant de dépenser des crédits Midjourney. Un prompt qui « sonne bien » à la lecture peut échouer les checks structurels de l'auditeur (compétition de tokens, vocabulaire CLIP, test de réduction) — c'est cet audit, pas l'intuition, qui détermine si le prompt est prêt.
+
 ---
 
 ## EXEMPLES COMPLETS
@@ -289,10 +310,10 @@ Produire dans cet ordre :
 
 **Prompt** :
 ```
-tarot card illustration vertical composition, dark fantasy graphic novel illustration in the style of Milo Manara, clean expressive ink lines with shadow-dominant composition, elegant tiefling courtesan with golden slit-pupil eyes and garnet-red small horns, elaborate chain jewelry worn as garment over deep-plunge crimson silk — the chains ornamental and deliberately chosen, leaning forward with slow teasing gesture that invites and ensnares, heavy-lidded gaze of absolute invitation combined with the knowledge that she holds the key, smoky dramatic chiaroscuro with deep shadow consuming most of her form while warm light falls only on face, throat, and extended hand, Velnaris shadow-temple interior with dark incense coils and subtle watching presences in the darkness, ornate tarot card border with gothic shadow-vine flourishes --ar 2:3 --stylize 185 --v 7
+tarot card illustration vertical composition, dark fantasy graphic novel illustration in the style of Milo Manara, clean expressive ink lines, shadow-dominant chiaroscuro, elegant tiefling courtesan with golden slit-pupil eyes and garnet-red small horns, elaborate chain jewelry worn as garment over deep-plunge crimson silk, leaning forward with a slow deliberate gesture, heavy-lidded direct gaze, warm light isolating face, throat, and extended hand against consuming shadow, Velnaris shadow-temple interior with dark coiling incense, ornate tarot card border with gothic shadow-vine flourishes, the quiet certainty of someone who already owns the room --ar 2:3 --stylize 185 --v [version confirmée par l'utilisateur]
 ```
 
-**Note** : Registre Sensuel — invitation érotique lisible mais corps non révélé, chains-as-garment = suggestion sans nudité.
+**Note** : Registre Sensuel — invitation érotique lisible mais corps non révélé, chains-as-garment = suggestion sans nudité. Vocabulaire concentré sur des éléments visuels concrets (chaînes, tissu, lumière/ombre) avec une seule touche narrative en toute fin ("the quiet certainty..."), conforme aux checks 3 et 7 de `midjourney-prompt-auditor`. La version précédente empilait trois clauses narratives ("that invites and ensnares", "combined with the knowledge that she holds the key", "subtle watching presences") qui échouaient checks 1 (compétition de tokens), 3 (vocabulaire CLIP) et 7 (poids mort) — elles ont été retirées ou fusionnées.
 
 **Variations** :
 - Remplacer Manara → Klimt pour version plus ornementale/flat
@@ -308,10 +329,10 @@ tarot card illustration vertical composition, dark fantasy graphic novel illustr
 
 **Prompt** :
 ```
-tarot card illustration vertical composition, Symbolist fantasy illustration evoking Fernand Khnopff, atmospheric deep-shadow rendering with inversion motifs, weathered human knight in cracked plate armor partially removed to the shoulders, draped backward over a stone ledge in an inverted arc, expression of exhausted transcendence — beyond fear, beyond regret, eyes open and directed upward, fabric artfully draped concealing while suggesting form beneath, single warm torch-light from below illuminating the cracked armor and lined face, stone dungeon antechamber with a narrow slit window showing moonlight above, ornate tarot card border with austere gothic vine lines --ar 2:3 --stylize 165 --v 7
+tarot card illustration vertical composition, Symbolist fantasy illustration evoking Fernand Khnopff, atmospheric deep-shadow rendering, weathered human knight in cracked plate armor partially removed to the shoulders, draped backward over a stone ledge in an inverted arc, hollow exhausted expression, eyes open and directed upward, fabric artfully draped concealing while suggesting form beneath, single warm torch-light from below illuminating the cracked armor and lined face, stone dungeon antechamber with a narrow slit window showing moonlight above, ornate tarot card border with austere gothic vine lines, the stillness of a man who has already made peace with the fall --ar 2:3 --stylize 165 --v [version confirmée par l'utilisateur]
 ```
 
-**Note** : Registre Sage — composition centrée sur visage et armure, aucune ambiguïté érotique.
+**Note** : Registre Sage — composition centrée sur visage et armure, aucune ambiguïté érotique. "Expression of exhausted transcendence — beyond fear, beyond regret" (trois clauses abstraites empilées, aucun ancrage visuel) a été remplacé par "hollow exhausted expression" (visible sur un visage) plus une unique touche narrative repoussée en toute fin du prompt.
 
 **Variations** :
 - Ajouter `--chaos 15` pour variations de composition plus dynamiques
@@ -327,18 +348,24 @@ Avant de livrer le prompt, vérifier :
 - [ ] Objet symbolique de l'arcane présent (dans sujet ou décor)
 - [ ] Environnement spécifique (pas "fantasy background")
 - [ ] Stratégie de dissimulation explicitée (lumière, tissu, composition)
-- [ ] Émotion nommée avec précision (pas "allure" ou "aura")
-- [ ] Paramètres `--ar 2:3 --stylize [X] --v 7` présents
-- [ ] Mot "erotic" absent du prompt (remplacé par légitimité artistique)
+- [ ] Émotion nommée avec précision (pas "allure" ou "aura"), au maximum une touche poétique en toute fin de description
+- [ ] Paramètres `--ar 2:3 --stylize [X] --v [version confirmée]` présents — `--v` jamais codé en dur
+- [ ] Mot "erotic" absent du prompt (remplacé par légitimité artistique — voir `../../references/filter-navigation.md`)
 - [ ] Cohérence entre registre (Sage/Sensuel/Suggestif) et usage déclaré
+- [ ] Prompt passé par `midjourney-prompt-auditor` (mode batch pour un jeu de cartes) avant envoi
 
 ---
 
-## NOTES TECHNIQUES MIDJOURNEY v7
+## NOTES TECHNIQUES MIDJOURNEY
 
-- `--v 7` : version actuelle — meilleure cohérence anatomique et textile
+`last-verified: 2025-04`. Ces notes datent d'avril 2025 ; **toujours confirmer
+la version Midjourney de l'utilisateur avant de les appliquer** (voir la note
+en tête de fichier) — les valeurs par défaut dérivent d'une version à
+l'autre.
+
+- `--v [confirmé]` : ne jamais présumer une version par défaut. En avril 2025, Midjourney version 7 offrait la meilleure cohérence anatomique et textile pour ce style ; vérifier que c'est toujours le cas.
 - `--stylize` : contrôle l'interprétation artistique (50–1000, recommandé 150–200 pour ce style)
 - `--chaos [0-100]` : ajouter si on veut des variations de composition (15–25 pour tarot)
 - `--ar 2:3` : format portrait standard carte de tarot
 - Éviter `--no` (negative prompts) sauf si résultat systématiquement mauvais
-- Le mot "erotic" dans les prompts Midjourney v7 peut déclencher des filtres → toujours remplacer par légitimité artistique (références classiques, qualité muséale)
+- Le mot "erotic" dans les prompts Midjourney peut déclencher des filtres → toujours remplacer par légitimité artistique (références classiques, qualité muséale) ; doctrine complète dans `../../references/filter-navigation.md`
