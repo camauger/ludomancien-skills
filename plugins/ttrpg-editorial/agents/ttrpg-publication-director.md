@@ -115,10 +115,12 @@ investment.
    factions, plot hooks, monsters, beginnings/endings).
 2. Invoke `ttrpg-cliche-buster` via Skill tool with the relevant content
    excerpts.
-3. Capture findings: cliché density per category + proposed alternatives.
+3. Capture findings: the `cliche_density` metric (per
+   `references/output-contract.md`) per category, each flagged cliché's
+   severity, and proposed alternatives.
 
-**Decision criteria:**
-- **Green** (cliché density < 30%): Continue to Stage 2.
+**Decision criteria** (against the skill's `cliche_density` metric):
+- **Green** (`cliche_density` < 30%): Continue to Stage 2.
 - **Amber** (30–60%): Continue but flag for author revision after the
   full report.
 - **Red** (> 60%): Halt the pipeline. Recommend rewriting the most-
@@ -190,14 +192,20 @@ personas. Catch design flaws that mechanics-and-style audits miss.
    - The target system (5e 2024 default).
    - 4–5 player personas (let the skill pick defaults; or specify if
      the author has a target audience in mind).
-2. Capture the four-pass output: mechanical audit, simulated play
-   transcript, per-persona feedback, cross-referenced synthesis.
+2. Capture the four-pass output: mechanical audit (severity-graded
+   findings, per `references/output-contract.md`: Critical / High /
+   Medium / Low / Info), simulated play transcript, per-persona
+   feedback, cross-referenced synthesis (Pass 4 verdict — one of `Ready
+   to run` / `Ready with minor fixes` / `Needs targeted revision` /
+   `Needs structural revision` / `Not ready`).
 
-**Decision criteria:**
-- **No "blocking" findings:** Continue.
-- **1–3 blocking findings:** Continue but elevate them in the final
-  report as launch blockers.
-- **4+ blocking findings:** Halt. Recommend design revision. Playtest
+**Decision criteria** (against the Pass 1 severity counts and the Pass 4
+verdict):
+- **0 Critical findings:** Continue.
+- **1–3 High findings (no Critical):** Continue but elevate them in the
+  final report as launch blockers.
+- **1+ Critical findings, or a Pass 4 verdict of `Needs structural
+  revision` / `Not ready`:** Halt. Recommend design revision. Playtest
   found systemic issues that the editorial review won't fix.
 
 **Skip rules:**
@@ -222,9 +230,13 @@ structure, brand alignment, publication verdict).
 2. Capture per-axis scores and findings.
 
 **Decision criteria:**
-This is the **gate stage** — never skip. The reviewer's verdict
-(Publish / Conditional / Major Revision / Reject) feeds directly into
-the director's final launch verdict.
+This is the **gate stage** — never skip. The reviewer's Axis 6 verdict
+(`Ready` / `Ready with Caveats` / `Conditional` / `Major Revision` — the
+skill-verdict vocabulary in `references/output-contract.md`) feeds
+directly into the director's final launch verdict via that contract's
+mapping: Ready → Launch-Ready, Ready with Caveats → Launch-Ready with
+Caveats, Conditional → Conditional, Major Revision → Major Revision
+Required.
 
 ### Stage 6 — System Conversion (optional)
 
@@ -294,10 +306,11 @@ Look for patterns across stages:
 
 Rank findings by:
 
-1. **Launch blockers** — issues that prevent publishing (Critical stat
-   block errors, "Major Revision" or "Reject" from supplement
-   reviewer, "Blocking Issue" from market evaluator, blocking findings
-   from playtest).
+1. **Launch blockers** — issues that prevent publishing (Critical
+   stat-block-validator findings, "Conditional" or "Major Revision" from
+   the supplement reviewer, "Blocking Issue" from the market evaluator,
+   Critical playtest findings — all named per
+   `references/output-contract.md`).
 2. **High-impact polish** — issues that significantly improve the
    product but don't block launch (multiple cliché flags, 10+ tics,
    "Needs Work" verdict on a market axis).
@@ -309,7 +322,9 @@ Rank findings by:
 
 ### Verdict
 
-Synthesize into one of four launch verdicts:
+Synthesize into one of four launch verdicts. These map 1:1 to the skill
+verdicts defined in `references/output-contract.md` — the director never
+invents a fifth label or renames one of the four:
 
 - **Launch-Ready.** All gates passed. No blockers. Minor polish only.
   Recommend launching.

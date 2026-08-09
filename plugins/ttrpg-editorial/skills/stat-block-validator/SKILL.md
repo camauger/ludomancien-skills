@@ -439,6 +439,8 @@ Critical errors]
 
 **Defect Count:** [Format: X | Arithmetic: Y | CR: Z | Action Economy: W | Vocabulary: V]
 
+**Counts per severity:** Critical: n | High: n | Medium: n | Low: n | Info: n
+
 [1-2 sentence executive summary.]
 
 ---
@@ -621,7 +623,11 @@ constructive and specific.
 
 ## Severity Levels
 
-When reporting, classify each finding by severity.
+When reporting, classify each finding by severity. This scale is the
+plugin-wide standard defined in `../../references/output-contract.md` —
+every other `ttrpg-editorial` skill that grades findings (playtest
+findings, per-cliché flags, delegated Axis 2 findings in
+`ttrpg-supplement-reviewer`) reuses it rather than inventing its own.
 
 | Severity | Definition | Examples |
 |---|---|---|

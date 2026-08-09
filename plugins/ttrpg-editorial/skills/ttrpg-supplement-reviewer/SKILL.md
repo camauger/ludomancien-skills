@@ -133,15 +133,16 @@ Validate every game-mechanical element against the declared system.
   system-specific checklist — this applies even for 5e 2024 supplements, since
   `stat-block-validator` only covers stat blocks.
 
-**Verdict criteria:**
-- Strong: All delegated stat block validations pass (or pass with only Minor/Informational
+**Verdict criteria** (severities per `../../references/output-contract.md`):
+- Strong: All delegated stat block validations pass (or pass with only Low/Info
   findings), CR is defensible as a design choice, non-statblock mechanics check out.
 - Adequate: `stat-block-validator` returns Medium-severity findings only, or 1–2 non-statblock
   arithmetic issues that don't affect play significantly.
-- Needs Work: `stat-block-validator` returns one or more Major findings, or multiple
+- Needs Work: `stat-block-validator` returns one or more High findings, or multiple
   non-statblock calculation errors, or version-ambiguous mechanics.
-- Blocking: `stat-block-validator` reports the stat block would not survive table play (Major
-  CR mismatch, broken core arithmetic), or the equivalent for a non-5e-2024 system.
+- Blocking: `stat-block-validator` returns one or more Critical findings (CR mismatch by 2+,
+  broken core arithmetic — the stat block would not survive table play), or the equivalent for
+  a non-5e-2024 system.
 
 ---
 
@@ -252,11 +253,13 @@ This is the synthesis. Not a separate evaluation — a judgment drawn from the f
 **Produce:**
 
 1. **A summary table** showing each axis verdict (Strong / Adequate / Needs Work / Blocking).
-2. **A publication readiness rating:**
+2. **A publication readiness rating** (the skill verdict, per
+   `../../references/output-contract.md` — maps directly to the
+   publication director's launch verdict):
    - **Ready** — Publishable with minor copyediting.
-   - **Almost** — One revision pass needed. Specific blocking issues identified.
-   - **Not Yet** — Multiple structural or mechanical issues. Needs significant revision.
-   - **Rethink** — Fundamental concept, scope, or brand-fit problems that copyediting won't fix.
+   - **Ready with Caveats** — One revision pass needed. Specific blocking issues identified.
+   - **Conditional** — Multiple structural or mechanical issues. Needs significant revision.
+   - **Major Revision** — Fundamental concept, scope, or brand-fit problems that copyediting won't fix.
 3. **A prioritized action list** — Numbered, in order of impact. Each item specifies:
    what to change, why it matters, and how to do it. Maximum 7 items — force-rank if more exist.
 4. **Estimated revision scope** — Rough time/effort to reach "Ready" status.
@@ -365,6 +368,9 @@ clearly what can and cannot be evaluated from a partial submission. Do not inven
 
 Load these as needed — not all at once.
 
+- `../../references/output-contract.md` — plugin-wide severity and verdict
+  vocabulary. Axis 2's delegated `stat-block-validator` findings and the
+  Axis 6 publication verdict both follow this contract.
 - `references/system-mechanics.md` — Short per-system mechanical checklists for Axis 2.
   Sections: D&D 5e 2024 (non-statblock mechanics only — DCs, rest economy, treasure
   placement; stat blocks are delegated to `stat-block-validator`), D&D 5e 2014 (Legacy),

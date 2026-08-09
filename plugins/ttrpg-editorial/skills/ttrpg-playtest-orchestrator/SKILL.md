@@ -65,16 +65,19 @@ hexcrawl/dungeon turn budget. For PbtA: clock pacing, MC moves at every silence,
 snowball danger, threat type variety, principles adherence. For FitD: clock
 slope, faction tier vs. crew tier, position/effect calibration, downtime budget.
 
-Each finding gets a **severity**: `critical` (will break the session),
-`high` (will frustrate players or the GM), `medium` (will dull a scene),
-`low` (taste/polish), `note` (observation, no action required).
+Each finding gets a **severity**, using the plugin-wide vocabulary in
+`../../references/output-contract.md`: `Critical` (will break the
+session), `High` (will frustrate players or the GM), `Medium` (will dull
+a scene), `Low` (taste/polish), `Info` (observation, no action
+required).
 
 Each finding gets a **location** (scene, NPC, room, encounter name) and a
 **concrete fix proposal** (not "rebalance this fight" but "drop the bandit
 captain's HP from 65 to 48 and remove the third minion").
 
-Output: list of `Finding` objects. Typically 8-25 findings for a one-shot,
-20-60 for a full module.
+Output: list of `Finding` objects, plus a per-severity count summary
+(`Critical: n | High: n | Medium: n | Low: n | Info: n`). Typically 8-25
+findings for a one-shot, 20-60 for a full module.
 
 ### Pass 2 — Simulated Playthrough
 
@@ -132,7 +135,9 @@ Required sections:
 
 1. **Verdict** — one of: `Ready to run`, `Ready with minor fixes`, `Needs
    targeted revision`, `Needs structural revision`, `Not ready`. One sentence
-   justification.
+   justification. This is a playtest-specific readiness scale, reported
+   alongside the Pass 1 severity counts — see the crosswalk in
+   `../../references/output-contract.md`.
 2. **Persona-coverage map** — does every archetype get at least one moment?
    If Storyteller has nothing or Power Gamer has no challenge, flag it here.
 3. **Top 5 fixes (ranked)** — actionable, specific, ordered by impact-to-

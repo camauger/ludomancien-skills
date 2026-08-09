@@ -20,10 +20,11 @@ placement).
 
 Non-statblock checks that stay in this reviewer's scope:
 
-- **DC calibration.** Flag if >60% of DCs in the document share the
-  same value (the "DC 15 problem"). Varied DCs across the document's
-  CR/level range indicate intentional calibration rather than a
-  default anchor.
+- **DC calibration.** Flag if >50% of DCs in the document share the
+  same value (the "DC 15 problem" — unified threshold, see
+  `../../../references/output-contract.md`). Varied DCs across the
+  document's CR/level range indicate intentional calibration rather than
+  a default anchor.
 - **Rest economy.** Do Short Rest / Long Rest resources (spell slots,
   recharge abilities, class features) match the pacing the product
   assumes (a one-shot with no rest opportunities but resources that

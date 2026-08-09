@@ -371,7 +371,8 @@ Each entry follows this format:
   specific task, danger, or NPC involved — the model's equivalent of "Not X — Y" for skill
   checks.
 - **Detection:** Build a DC distribution table across the supplement (G-N numerical scan).
-  Flag any single DC value appearing in > 40% of checks.
+  Flag any single DC value appearing in > 50% of checks (unified threshold across
+  `ttrpg-editorial` — see `../../../references/output-contract.md`).
 - **Fix direction:** Calibrate each DC to the specific task's difficulty and stakes;
   deliberately vary values around the target band rather than defaulting to the mid-point.
 

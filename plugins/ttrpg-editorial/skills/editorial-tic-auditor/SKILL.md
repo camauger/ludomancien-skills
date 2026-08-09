@@ -253,7 +253,8 @@ faction, encounter, magic item). Compare across entries of the same type. Flag w
 
 *G-N numerical scan:* Build a DC distribution table, a CR distribution table, and a
 damage expression inventory. Flag:
-- DC clustering: any single DC value appearing in > 40% of checks
+- DC clustering: any single DC value appearing in > 50% of checks
+  (unified threshold — see `../../references/output-contract.md`)
 - CR clustering: more than 3 consecutive entries at the same CR
 - Damage monoculture: the same dice expression (e.g. 2d6+mod) used for > 3 distinct
   sources in the same section
@@ -283,6 +284,15 @@ Produce a **Tic Register** in this format for each tic found:
 **Distribution Rule:**
 [Which story gets to keep the original; what the others must find instead]
 ```
+
+### Step 3b — Output Contract
+
+This skill's verdicts (`KEEP` / `REPLACE` / `REMOVE`) are local to tic
+remediation and aren't part of the plugin-wide severity/verdict scale in
+`../../references/output-contract.md`. The one place this skill does
+align to that contract is numeric thresholds — the G-N DC-clustering
+flag (>50%, see Step 2) matches the same figure used by
+`ttrpg-supplement-reviewer`'s Axis 2 DC calibration check.
 
 ### Step 4 — Decision Table
 
@@ -446,7 +456,7 @@ After drafting any scene, story, or supplement section:
 12. **Template check** *(RPG)* — compare this entry's skeleton to the three most recent
     entries of the same type; flag if > 2 sections are in identical order
 13. **Numbers check** *(RPG)* — list all DCs, CRs, damage expressions in this section;
-    verify no value exceeds 40% saturation relative to the project register
+    verify no value exceeds 50% saturation relative to the project register
 
 If a violation is found: **do not preserve it as a stylistic choice**. Revise immediately
 using the replacement principles from the register.

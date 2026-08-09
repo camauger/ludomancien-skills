@@ -340,7 +340,9 @@ listing makes that position visible.
 ## Output Format
 
 The evaluation should read as a marketing director's commercial readiness
-report. Use this structure:
+report. Per-axis verdicts (Strong / Adequate / Needs Work / Blocking
+Issue) and the launch-readiness summary below follow
+`../../references/output-contract.md`. Use this structure:
 
 ```
 # Évaluation Commerciale — [Product Title]
@@ -373,9 +375,11 @@ Flag any fundamental positioning problem before the detailed audit.]
 | Positionnement | … | … |
 
 ## Verdict de Lancement / Diagnostic Post-Lancement
-[Pre-launch: Ready / Almost / Not Yet, with the gating issues named.
-Post-launch: most probable cause of underperformance and the one lever
-most likely to move sales.]
+[Pre-launch: Ready / Ready with Caveats / Conditional (per
+`../../references/output-contract.md`; this skill has no equivalent of
+"Major Revision" — a Blocking Issue axis already halts launch), with the
+gating issues named. Post-launch: most probable cause of underperformance
+and the one lever most likely to move sales.]
 
 ## Plan d'Action Priorisé
 1. [Highest-ROI fix, with specific edit]

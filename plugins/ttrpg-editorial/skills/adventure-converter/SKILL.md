@@ -346,8 +346,11 @@ documents:
 
 ## Output Format
 
-Convert the source document section by section. Use this overall
-structure for the deliverable:
+Any delegated `stat-block-validator` findings on converted stat blocks
+(see Phase 3 and the Publication Checklist) follow the severity scale in
+`../../references/output-contract.md`, reported unmodified in the
+Appendix C errata / open questions section. Convert the source document
+section by section. Use this overall structure for the deliverable:
 
 ```markdown
 # [Original Title] — [Target System] Conversion

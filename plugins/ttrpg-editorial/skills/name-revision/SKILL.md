@@ -52,6 +52,13 @@ Shadowmere → Kaltvass (Germanic compound, "cold-water")
 
 Then provide the revised text with all replacements applied.
 
+## Output Contract
+
+This skill does not grade findings by severity or produce an overall
+verdict — see `../../references/output-contract.md` for the plugin-wide
+contract those skills follow. Each replacement is reported with its own
+rationale instead.
+
 ## Reference Files
 
 - `references/banned-names.md` — Comprehensive list of names to never use
