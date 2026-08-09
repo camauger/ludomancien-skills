@@ -121,17 +121,21 @@ En plus des métadonnées CMS ci-dessus, produire systématiquement ce bloc pour
 * **Liens internes suggérés** (2-3) : [Titres d'articles existants du glossaire vers lesquels pointer, avec justification d'une ligne pour chaque — thème partagé, genre partagé, ou mot associé]
 ```
 
-**Avant de produire le bloc SEO**, demander à l'utilisateur la liste des articles déjà publiés dans le glossaire (titres et mots couverts), si elle n'a pas déjà été fournie. Cette liste sert à :
-- **Dédupliquer** : vérifier que le mot proposé n'a pas déjà son propre article ; si c'est le cas, le signaler à l'utilisateur avant de continuer.
-- **Suggérer les liens internes** : choisir 2-3 articles existants pertinents plutôt que des titres inventés.
-
-Si l'utilisateur ne fournit pas cette liste malgré la demande, produire le bloc SEO sans la section liens internes et l'indiquer explicitement (« Liens internes : à compléter — liste des articles existants non fournie »).
+**Avant de produire le bloc SEO**, la liste des articles déjà publiés dans le glossaire doit déjà avoir été obtenue à l'étape 1bis ci-dessous — c'est elle qui sert à choisir 2-3 liens internes pertinents plutôt que des titres inventés. Si cette liste n'a pas pu être obtenue malgré la demande, produire le bloc SEO sans la section liens internes et l'indiquer explicitement (« Liens internes : à compléter — liste des articles existants non fournie »).
 
 ## Processus de génération
 
 1. Vérifier que le mot est authentiquement français et rare
 
-### 2bis. Vérification étymologique (étape bloquante)
+### 1bis. Vérification de doublon (étape bloquante, avant rédaction)
+
+Avant d'écrire la moindre ligne de l'article, demander à l'utilisateur la liste des articles déjà publiés dans le glossaire (titres et mots couverts), si elle n'a pas déjà été fournie.
+
+- **Dédupliquer** : si le mot proposé a déjà son propre article, le signaler immédiatement à l'utilisateur et suspendre la rédaction — proposer un mot alternatif ou attendre une confirmation explicite avant de produire un second article sur le même mot.
+- **Conserver la liste** pour l'étape 7 (bloc SEO) : elle sert à choisir 2-3 liens internes pertinents plutôt que des titres inventés.
+- Si l'utilisateur ne fournit pas cette liste malgré la demande, le signaler et continuer sans elle : le bloc SEO final n'aura alors pas de liens internes vérifiés.
+
+### 2. Vérification étymologique (étape bloquante)
 
 Avant de rédiger l'article, confirmer que le mot figure dans un dictionnaire de référence reconnu (CNRTL/TLFi, ou Littré). Cette étape est **bloquante** : on ne passe pas à la rédaction sans elle.
 
@@ -144,4 +148,4 @@ Avant de rédiger l'article, confirmer que le mot figure dans un dictionnaire de
 4. Développer 4 inspirations variées par genre
 5. Concevoir une mini-mécanique élégante
 6. Proposer des mots associés thématiquement cohérents
-7. Produire le bloc SEO (voir section « Bloc SEO » ci-dessus) — demander la liste des articles existants du glossaire si elle n'a pas été fournie
+7. Produire le bloc SEO (voir section « Bloc SEO » ci-dessus) — utiliser la liste des articles existants obtenue à l'étape 1bis pour les liens internes

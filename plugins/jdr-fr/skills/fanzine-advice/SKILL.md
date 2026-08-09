@@ -21,7 +21,7 @@ Avant de rédiger quoi que ce soit, **demander à l'utilisateur 1 à 2 anecdotes
 ## La voix fanzine
 
 **Caractéristiques essentielles :**
-- **Personnelle et conversationnelle** — écrire comme on parle à un·e collègue MJ, pas comme on fait un cours magistral
+- **Personnelle et conversationnelle** — écrire comme on parle à un collègue MJ, pas comme on fait un cours magistral
 - **Tranchée avec humilité** — avoir un point de vue clair, tout en reconnaissant que d'autres approches existent
 - **Ancrée dans l'expérience** — chaque conseil doit sonner comme testé à une vraie table (voir Étape 0 : réel si fourni, composite honnêtement signalé sinon)
 - **Pratique avant théorique** — se concentrer sur ce qu'on fait vraiment, pas sur la théorie ludique abstraite
@@ -151,7 +151,7 @@ Sujets forts pour un article fanzine :
 
 ### Exemple d'accroche forte
 
-« La négociation avec le dragon se passait bien jusqu'à ce que le barde lâche : "Au fond, c'est quoi ton problème avec tout cet or ?" J'ai vu le visage du joueur s'éclairer, persuadé de faire du bon jeu de rôle — remettre en question les motivations du dragon, créer de la tension dramatique. Ce qu'il venait vraiment de faire, c'était court-circuiter trente minutes de diplomatie que je venais d'improviser, et insulter une créature capable de rayer le groupe en deux rounds. Les yeux du dragon se sont plissés, et j'avais trois secondes pour décider : je fais attaquer le dragon, au risque de piétiner l'agentivité du joueur ? Je laisse filer, au risque de rendre le dragon inoffensif ? Ou je trouve une troisième voie ? »
+« Les négociations avec le baron routier avançaient bien, jusqu'à ce que le roublard lâche, avec un clin d'œil appuyé au reste de la table : "Bon, en vrai, c'est quoi ton problème avec la gabelle ?" Toute la table est partie dans un fou rire — private joke pur jus, une réplique qu'on se renvoie depuis la campagne précédente, à la Kaamelott. Le joueur était visiblement ravi de son effet. Sauf que dans la fiction, il venait de balayer vingt minutes de diplomatie que j'improvisais depuis le début de la scène, et d'insulter au passage un noble capable de faire pendre tout le groupe sur un simple mot. Le baron a plissé les yeux, et j'avais trois secondes pour trancher : je le fais exploser de rage, au risque de couper l'herbe sous le pied du joueur qui venait de faire rire toute la table ? Je laisse filer, au risque de rendre le baron inoffensif pour de bon ? Ou je trouve une troisième voie ? »
 
 **Pourquoi ça marche :**
 - Scénario concret et immédiat
@@ -161,7 +161,7 @@ Sujets forts pour un article fanzine :
 
 ### Contre-exemple d'accroche faible
 
-« Le maîtrisage improvisé est l'une des compétences les plus importantes qu'un MJ puisse développer. Dans cet article, je vais aborder plusieurs techniques pour améliorer votre capacité à improviser en séance. »
+« La maîtrise improvisée est l'une des compétences les plus importantes qu'un MJ puisse développer. Dans cet article, je vais aborder plusieurs techniques pour améliorer votre capacité à improviser en séance. »
 
 **Pourquoi ça échoue :**
 - Abstrait et générique
@@ -171,7 +171,7 @@ Sujets forts pour un article fanzine :
 
 ### Exemple de paragraphe de corps fort
 
-« Voici ce que je fais à la place : j'ai un "pense-bête de principes" scotché sur mon écran de MJ — pas des règles, mais les trois vérités fondamentales de mon univers. Pour ma campagne actuelle, c'est : "1) La magie fait peur, 2) Les dettes sont sacrées, 3) La forêt se souvient." Quand un joueur me lance une question piège — "Est-ce qu'on peut convaincre les gardes de nous laisser passer ?" — je jette un œil à ces principes. Les gardes ont peur de la magie ? Ils vous laissent passer si vous semblez dangereux. Ils tiennent aux dettes ? Peut-être qu'on peut négocier un échange. La forêt se souvient ? Ils sont peut-être plus inquiets de ce qui rôde dans les bois que de vous. D'un coup, j'ai trois directions possibles pour le dialogue improvisé, toutes cohérentes avec ce qui rend mon univers singulier. »
+« Voici ce que je fais à la place : j'ai un pense-bête scotché sur mon paravent de MJ — pas des règles, mais les trois vérités de mon univers, griffonnées au marqueur un soir de prépa un peu bâclée. Pour ma campagne actuelle, c'est : "1) La magie fait peur, 2) Une dette engage jusqu'à la troisième génération, 3) La forêt n'oublie rien." Quand un joueur me sort une question fourre-tout — "On peut pas juste soudoyer les gardes ?" — je jette un œil à mes trois lignes. Ils ont peur de la magie ? Un sort bien senti les fait reculer. Une dette engage sur trois générations ? Ils préfèrent peut-être un service à une bourse. La forêt n'oublie rien ? Ils ont peut-être plus peur de ce qui rôde derrière la palissade que de vous. D'un coup, j'ai trois pistes d'improvisation, toutes fidèles à ce qui fait la couleur de ma table. »
 
 **Pourquoi ça marche :**
 - Technique concrète et pratique
@@ -199,5 +199,5 @@ Avant de finaliser, vérifier :
 - [ ] L'accroche capte le lecteur avec un scénario concret
 - [ ] La conclusion donne un point à retenir clair
 - [ ] Longueur de 1000 à 2000 mots
-- [ ] Aiderait vraiment un·e MJ à sa table ce soir
+- [ ] Aiderait vraiment un MJ à sa table ce soir
 - [ ] Aucun anglicisme inutile, registre et références francophones (Casus Belli, tradition fanzine française)
