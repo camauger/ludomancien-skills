@@ -4,6 +4,13 @@ A library of recurring magic-item property patterns in D&D 5e 2024.
 Use these as building blocks when designing custom items — most strong
 items combine 1–3 patterns from this library.
 
+> **Shared definitions** (conditions, damage types, recharge/rest
+> semantics, the CR → XP → PB table, the MM 2024 stat block layout,
+> and the 2024 deltas): see
+> `../../../references/5e-2024-baseline.md` — do not redefine here.
+> This file covers magic-item-specific property patterns and rarity
+> guidance built on top of those shared definitions.
+
 ---
 
 ## 1. Static Bonuses

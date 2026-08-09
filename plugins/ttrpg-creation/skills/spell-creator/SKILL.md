@@ -580,6 +580,13 @@ Before considering a spell complete:
 
 Load these as needed — not all at once.
 
+- `../../references/5e-2024-baseline.md` — Plugin-wide shared
+  baseline: 2024 conditions, damage types, recharge/rest semantics,
+  the CR → XP → PB table, the MM 2024 stat block layout, and the
+  2024 deltas (surprise, potion timing, no lair actions/regional
+  effects, merged Immunities, additive encounter budgets, social
+  attitudes). Load first for any of these — the skill's own
+  references below build on it, they don't redefine it.
 - `references/spell-levels-and-tiers-2024.md` — Cantrip → 9th-level
   scaling. Expected magnitude per level (damage curves, condition
   cadence, utility scope). Spell slot economy by character level

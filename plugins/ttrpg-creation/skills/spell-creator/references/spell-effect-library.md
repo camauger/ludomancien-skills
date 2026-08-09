@@ -3,6 +3,14 @@
 Recurring effect patterns: area shapes, saves vs attacks, damage,
 conditions, buffs/debuffs, summons, utility, divination.
 
+> **Shared definitions** (conditions, damage types, recharge/rest
+> semantics, the CR → XP → PB table, the MM 2024 stat block layout,
+> and the 2024 deltas): see
+> `../../../references/5e-2024-baseline.md` — do not redefine here.
+> This file covers spell-specific effect design (area shapes, save
+> vs. attack choice, damage/condition patterns by spell level) built
+> on top of those shared definitions.
+
 ---
 
 ## Area-of-Effect Shapes
@@ -114,25 +122,24 @@ A damage / harmful spell uses either a **saving throw** or a
 
 ### Damage Type Choice
 
-- **Acid:** sticky, lingering, corrodes objects.
-- **Cold:** slowing, freezing, brittleness.
-- **Fire:** burning, ignites flammables.
-- **Force:** raw arcane, ignores resistance.
-- **Lightning:** bolts, chains, electricity.
-- **Necrotic:** death-energy, withers.
-- **Poison:** organic, slows / sickens.
-- **Psychic:** mind, ignores physical resistance.
-- **Radiant:** divine, anti-undead.
-- **Thunder:** sonic, audible, knocks down.
-- **Bludgeoning / Piercing / Slashing:** physical (rare for
-  spells; usually for Force spells like Magic Stone or Eldritch
-  blasts).
+Damage type definitions: see baseline Section 2. Spell-specific
+choice notes:
+
+- Fire, Cold, Lightning, Acid, Poison, Necrotic, Radiant, Thunder,
+  Psychic, and Force cover the overwhelming majority of spell
+  damage — pick by concept/flavor, not mechanical edge.
+- **Force** is the "unresisted" default when a spell should bypass
+  elemental resistances entirely (Magic Missile-style reliability).
+- **Bludgeoning / Piercing / Slashing** are rare for spells; mostly
+  reserved for Force-flavored physical effects (Magic Stone, Eldritch
+  Blast-style bolts) rather than elemental ones.
 
 ---
 
 ## Condition-Imposing Spells
 
-The 2024 PHB conditions and their typical spell-imposing form:
+Condition effects: see baseline Section 1. Below is how spells
+typically *impose* each condition, not what the condition does:
 
 | Condition | Mechanism | Save end-of-turn? | Typical spell level |
 |---|---|---|---|
