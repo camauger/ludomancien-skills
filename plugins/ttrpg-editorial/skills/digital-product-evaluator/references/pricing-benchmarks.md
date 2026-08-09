@@ -56,8 +56,13 @@ trigger initial volume.
 
 **Conversion expectation:** in PWYW at $0 minimum, typically 20–40% of
 downloaders pay something. Of those, the average payment hovers around
-30–50% of the suggested price (when a suggested price is set). Free
-downloads still count toward badge thresholds.
+**30–50% of the suggested price** (when a suggested price is set) — this
+is the single reconciled figure used across this skill (see also
+`SKILL.md`'s Axis 2, which cites this same 30–50% range); do not restate
+it as a different range elsewhere. Figure reflects early-2026
+DriveThruRPG-observed patterns per this file's header — treat as a
+benchmark to re-verify periodically against current platform data, not
+a permanent constant. Free downloads still count toward badge thresholds.
 
 ### Pay-What-You-Want with suggested price
 

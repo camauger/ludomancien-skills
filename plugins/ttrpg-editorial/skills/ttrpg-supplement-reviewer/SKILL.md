@@ -2,10 +2,11 @@
 name: ttrpg-supplement-reviewer
 description: >
   Review TTRPG supplements for publication readiness: villain supplements, adventure modules,
-  setting toolkits, bestiaries, player options, zines. Structured 6-axis editorial audit
-  (writing, mechanics, table utility, structure, brand alignment, publication verdict) with
-  multi-system validation (D&D 5e 2014/2024, PF2e, OSR, narrative) and configurable brand
-  scoring (Fantasy Vixens, Ludomancien, custom). Use on "review my supplement", "is this
+  setting toolkits, bestiaries, player options, zines. Structured 7-axis editorial audit
+  (writing, mechanics, table utility, structure, brand alignment, publication compliance,
+  publication verdict) with multi-system validation (D&D 5e 2014/2024, PF2e, OSR, narrative)
+  and configurable brand scoring (Fantasy Vixens, Ludomancien, custom). Use on "review my
+  supplement", "is this
   publishable", "critique this", "editorial feedback", "check this stat block", "ready for
   DriveThruRPG", "what needs fixing", "act as editor", "review like a publisher", or any
   TTRPG manuscript quality/completeness assessment. Also triggers on "honest feedback",
@@ -30,7 +31,7 @@ deliver before greenlighting production. Honest, specific, constructive.
 2. **Identify the product type.** The audit axes adapt weight based on product type (see below).
 3. **Check for brand context.** If the supplement is for a known brand (Fantasy Vixens,
    Ludomancien, etc.) or the user specifies brand expectations, load `references/brand-profiles.md`.
-   If no brand context exists, skip Axis 6 or run it as generic market-fit.
+   If no brand context exists, skip Axis 5 or run it as generic market-fit.
 4. **Check for stat blocks.** If the supplement contains D&D 5e 2024 stat blocks with CR
    ratings, plan to delegate their validation to `stat-block-validator` (one call per stat
    block — see Axis 2). For any other system, load `references/system-mechanics.md` for
@@ -56,9 +57,14 @@ space and scrutiny it receives.
 
 ●= minimal attention  ●●●●●= maximum scrutiny  —= skip axis
 
+**Axis 6 (Publication Compliance) is not weighted by product type.** Apply it in
+full for every product regardless of genre — licensing, AI declaration, safety,
+and accessibility gates don't scale down because a product is short or
+system-agnostic.
+
 ---
 
-## The Six Axes
+## The Seven Axes
 
 Every review covers all applicable axes in order. Each axis produces:
 - A **diagnostic** (what's working, what isn't, with specific citations from the text)
@@ -246,9 +252,67 @@ Load `references/brand-profiles.md` for the relevant brand.
 
 ---
 
-### Axis 6 — Publication Verdict
+### Axis 6 — Publication Compliance
 
-This is the synthesis. Not a separate evaluation — a judgment drawn from the five axes above.
+Legal and platform-policy readiness — a different kind of scrutiny than the
+five axes above, which judge the product as a *read* and a *table experience*.
+This axis judges the product as a thing that is legally and contractually
+allowed to go on sale in its current form.
+
+Load `../../references/compliance-checklist.md` and run all four of its
+blocks against the submitted product:
+
+- **Licensing.** Which SRD (5e), licence (PF2e's ORC, an OSR/Shadowdark
+  third-party licence), and required trademark/trade-dress restrictions
+  apply — checked per the declared system(s), never assumed from a prior
+  product.
+- **AI declaration.** Whether the product used AI-generated content
+  (text, cover art, interior art) and, if so, whether the listing
+  declares it per DriveThruRPG's policy.
+- **Safety.** Structured content warnings, lines & veils / safety tools
+  cited for mature content.
+- **Accessibility.** Tagged PDF, bookmarks, contrast, alt text for maps
+  and functional images, printer-friendly variant.
+
+**Evaluate:**
+
+- Work through each checklist item and record its Blocking/Non-blocking
+  status as it applies to *this* product (not every item applies to every
+  product — a non-mature product's safety block may be mostly Non-blocking;
+  an all-5e product skips the PF2e and OSR licensing sub-sections but must
+  still resolve the 5e sub-section).
+- Where the checklist itself flags an item as "verify the current
+  wording/policy" (licence attribution strings, platform AI-declaration
+  mechanics), do not mark it clear by default. Report it as open/unverified
+  and instruct the author to confirm the live source before launch — do not
+  assert compliance on the reviewer's own authority for anything the
+  checklist marks as a verification instruction rather than a stated fact.
+- Fold every Blocking item that fails into this axis's findings at
+  Critical or High severity (per `../../references/output-contract.md`);
+  Non-blocking failures land at Medium or Low.
+
+**Verdict criteria:**
+- Strong: All Blocking checklist items pass (or are explicitly confirmed
+  by the author against a live source); Non-blocking items are addressed
+  or consciously deferred.
+- Adequate: All Blocking items pass; several Non-blocking items (safety
+  placement, accessibility polish) are outstanding.
+- Needs Work: One Blocking item is unresolved or unverified with no
+  author confirmation path offered (e.g., AI use is present but the
+  reviewer cannot confirm from the submission whether the listing
+  declares it — flag and ask, don't assume either way).
+- Blocking: A Blocking item is confirmed failing — most critically,
+  disclosable AI-generated content with no listing declaration, or a
+  licence/trademark violation (unauthorized branding, wrong licence for
+  the declared system). This axis's own "Blocking" verdict maps to the
+  contract's **Critical** severity and should be surfaced as a launch
+  blocker regardless of how strong the other five axes are.
+
+---
+
+### Axis 7 — Publication Verdict
+
+This is the synthesis. Not a separate evaluation — a judgment drawn from the six axes above.
 
 **Produce:**
 
@@ -291,6 +355,10 @@ Flag any fundamental misalignment before the detailed review begins.]
 
 ## Axe 5 — Alignement Marque
 [Diagnostic, brand-profile comparison, verdict — or skip if generic]
+
+## Axe 6 — Conformité de Publication
+[Diagnostic against the licensing / AI declaration / safety / accessibility
+checklist, per-block findings, verdict]
 
 ## Verdict de Publication
 [Summary table + readiness rating + prioritized action list]
@@ -335,7 +403,9 @@ specialized fixes:
   findings are consumed directly into the Axis 2 report.
 - **Prose-level tic detection** → hand off to `editorial-tic-auditor`
 - **Originality / cliché audit** → hand off to `ttrpg-cliche-buster`
-- **Product listing / pricing strategy** → hand off to `digital-product-evaluator`
+- **Product listing / pricing strategy** → hand off to `digital-product-evaluator` (which
+  also runs a licence/AI-declaration check on the listing itself, in its Listing axis — this
+  reviewer's Axis 6 checks the *product*, the evaluator checks the *storefront page*)
 - **Print layout / production design** → hand off to `ttrpg-print-design`
 - **Stat block creation** (not just validation) → hand off to system-specific creation skills
 
@@ -362,6 +432,11 @@ the same threat as the 5e version?).
 **User submits only a section, not a complete product:** Review what's provided. Note
 clearly what can and cannot be evaluated from a partial submission. Do not invent context.
 
+**Compliance facts the reviewer can't verify from the submission alone:** the manuscript
+rarely proves whether the *listing* declares AI use, or whether an attribution string is
+the currently-required one. Axis 6 should report these as open/unverified items requiring
+author confirmation against the live source, not silently marked "pass."
+
 ---
 
 ## Reference Files
@@ -370,7 +445,12 @@ Load these as needed — not all at once.
 
 - `../../references/output-contract.md` — plugin-wide severity and verdict
   vocabulary. Axis 2's delegated `stat-block-validator` findings and the
-  Axis 6 publication verdict both follow this contract.
+  Axis 7 publication verdict both follow this contract.
+- `../../references/compliance-checklist.md` — Licensing (5e SRD 5.1/5.2, PF2e
+  ORC + Paizo policy, OSR/third-party licences), AI declaration, safety
+  (content warnings, lines & veils), and accessibility (tagged PDF, alt
+  text, contrast) checklist for Axis 6, each item flagged Blocking or
+  Non-blocking.
 - `references/system-mechanics.md` — Short per-system mechanical checklists for Axis 2.
   Sections: D&D 5e 2024 (non-statblock mechanics only — DCs, rest economy, treasure
   placement; stat blocks are delegated to `stat-block-validator`), D&D 5e 2014 (Legacy),
