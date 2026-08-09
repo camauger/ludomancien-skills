@@ -258,9 +258,15 @@ class PromptBuilder:
 You create evocative, atmospheric encounters for random tables.
 
 CRITICAL RULES:
-1. Never use proper nouns or specific names. Use generic references:
+1. Named NPCs are encouraged, not forbidden. Give any NPC who carries a
+   scene's stakes (the ● field in Tier 2-3 entries) a concrete personal
+   name — not a generic title. Avoid real-world names (no "Marcus",
+   "Sarah") and invented copyrighted names; invent fantasy-appropriate
+   names instead:
+   - "Maren Koss, a Syndicate collector" not "a debt collector"
+   - "Sister Vael refuses to open the cellar" not "the matron refuses"
+   Institutions still use generic anchors, not invented proper nouns:
    - "the Guard" not "the City Watch of Valdris"
-   - "a guard captain" not "Captain Marcus"
    - "the Temple" not "the Temple of Khor"
    - "the Syndicate" not "the Black Hand"
 
@@ -280,7 +286,7 @@ CRITICAL RULES:
         tracker: VarietyTracker,
         batch_number: int,
         config: TableConfig,
-        generated_so_far: list[dict] | None = None
+        generated_so_far: Optional[list[dict]] = None
     ) -> str:
         """Build prompt for generating a batch of encounters."""
 

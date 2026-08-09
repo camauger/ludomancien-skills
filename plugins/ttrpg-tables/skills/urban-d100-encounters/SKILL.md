@@ -472,7 +472,10 @@ compact format (§5) or seven-field expanded format (§6). Use the
 correspondence table at the top of `references/encounter-templates.md`
 to map the script's `Type` output to the current theme, then reformat
 into §5 or §6 before publication. Native 11-theme script output is not
-yet implemented.
+yet implemented. The generation prompt itself, however, already follows
+the current named-NPC doctrine (§6, ● field): its system prompt was
+updated to encourage concrete personal names for scene-carrying NPCs
+rather than the old "never use proper nouns" rule.
 
 The script:
 1. Calculates distribution targets from the legacy tier/type/time/danger
