@@ -625,9 +625,9 @@ as a character in a scene rather than as a sexualized object, and never use
 - Reference specific time periods or cultures
 
 **Before**: "Elf wizard"
-**After**: "Ancient elf archmage with star-map tattoos covering bald head, blind white eyes that see magic, flowing midnight blue robes with constellation embroidery, gnarled ironwood staff topped with captured starlight, the stillness of someone who stopped being surprised by anything centuries ago"
+**After**: "Ancient elf archmage with star-map tattoos covering bald head, blind white eyes that see magic, flowing midnight blue robes with constellation embroidery, gnarled ironwood staff topped with captured starlight, the stillness of centuries"
 
-Note the shape of that rewrite: every phrase up to the last is a concrete, renderable detail (tattoos, eyes, robe pattern, staff), and there is exactly **one** poetic flourish, held for the very end. That's the pattern to follow everywhere in this skill — front-load high-signal vocabulary, spend at most one closing phrase on mood, and run the result through `midjourney-prompt-auditor` (checks 3 and 7 specifically) if unsure whether it still reads as dead weight.
+Note the shape of that rewrite: every phrase up to the last is a concrete, renderable detail (tattoos, eyes, robe pattern, staff), and there is exactly **one** poetic flourish, held for the very end and kept short (4 words out of 33, ~12% of the prompt — well clear of the reduction test's 30% dead-weight line; a longer closer eats into that margin fast). That's the pattern to follow everywhere in this skill — front-load high-signal vocabulary, spend at most one *short* closing phrase on mood, and run the result through `midjourney-prompt-auditor` (checks 3 and 7 specifically) if unsure whether it still reads as dead weight.
 
 ### Problem: Unwanted Modern Elements
 

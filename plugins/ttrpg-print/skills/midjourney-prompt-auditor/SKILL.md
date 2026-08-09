@@ -162,7 +162,7 @@ Run every prompt through all seven checks, in order. Each check produces PASS or
 | `--ar` | Does it match the composition? Portrait prompt + `--ar 16:9` forces unwanted horizontal fill. Full-body character needs `--ar 2:3`, not `--ar 1:1`. |
 | `--s` | Stylize 0-50 fights painterly/artistic prompts. Stylize 500+ fights prompts needing precision/accuracy. Sweet spots: photorealistic 50-100, painterly 200-350, experimental 500+. |
 | `--c` | Chaos >30 on prompts requiring consistency (character sheets, series). Chaos <10 on exploration prompts wastes the opportunity for variation. |
-| `--v` | V7 for most work. V6 if using `--cref`, multi-prompting with weights, or needing legacy quality values. |
+| `--v` | Don't assume — confirm the user's current version before judging this row (see the version-check note at the top of this file); defaults drift. As of April 2025, V7 was the default for most work, V6 was preferred for `--cref`, multi-prompting with weights, or legacy quality values. Treat those as historical defaults to re-verify, not current fact. |
 | `--q` | V7 uses 1/2/4. If prompt says `--q 0.5` on v7, it's invalid. |
 | `--no` | See criterion 4 above. |
 | `--raw` | Fights high-stylize. Redundant with `--s 0`. |
