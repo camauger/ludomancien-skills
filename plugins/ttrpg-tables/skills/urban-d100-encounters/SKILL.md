@@ -361,22 +361,29 @@ If the ► takes place at the docks, the ◈ must smell of brine, not incense. I
 
 ### 7.7 Post-generation tic scan
 
-After generating a full d100, run these automated checks (manually or via script):
+After generating a full d100, run these automated checks (manually or via script).
+`check_injection.py` and `check_sensory_match.py` are real, unit-tested scripts
+(`scripts/test_checks.py`) — paths below are skill-relative, same convention
+as `scripts/generate_encounters.py` (§10):
 
 ```bash
 # 1. Find any sentence appearing 4+ times (P1, P3)
 grep -oP '(?<=◈ |◇ |◆ |∞ |→ ).+' entries.md | sort | uniq -c | sort -rn | head -20
 
-# 2. Find ► text fragments leaked into other fields (P2)
-# Extract each ►, check if any 6+ word substring appears in ◇/◆/∞/→
-python check_injection.py entries.md
+# 2. Find ◇ gossip fields that share a 6+ word run with another entry's
+# ◇ (the mechanically-checkable slice of P1/P2). Exit code 1 on any
+# violation — this is the hard limit ("no ◇ may share >5 words with
+# any other ◇").
+python scripts/check_injection.py entries.md
 
 # 3. Find syntactically identical closers (P5)
 # Regex for [Noun] [verb] [preposition] patterns at end of lines
 grep -P '[A-Z][a-z]+ [a-z]+s? (for|in|at|under|behind|like|until|before|when|without) ' entries.md | sort | uniq -c | sort -rn
 
-# 4. Check ◈ vs location match (P7)
-python check_sensory_match.py entries.md
+# 4. Check ◈ vs named location match (P7). Advisory — always exits 0;
+# read the warnings and use judgment (absence of a lexicon word does
+# not prove a mismatch).
+python scripts/check_sensory_match.py entries.md
 ```
 
 If any check flags >3 violations, fix before publication.
@@ -488,9 +495,13 @@ The script:
    prevent repetition
 4. Outputs a legacy-format Markdown table with generation statistics
 
-Manual anti-tic scanning (§7.6–7.7) and ◈/► location matching (P7) are
-**not** run by this script — run them as a separate pass after
-reformatting the output into the current spec.
+The script calls `check_injection.py` and `check_sensory_match.py`
+(§7.7) at the end of its run, but since its own output is the legacy
+table (not seven-field), those checks currently find 0 entries and
+report a documented no-op — they start doing real work automatically
+once the output is reformatted into the seven-field spec. Full manual
+anti-tic scanning (§7.6–7.7), including the grep-based P1/P3/P5
+passes, still needs to be run as a separate step after reformatting.
 
 For manual generation (d20–d50) or native 11-theme tables, follow §7.3
 directly without the script.

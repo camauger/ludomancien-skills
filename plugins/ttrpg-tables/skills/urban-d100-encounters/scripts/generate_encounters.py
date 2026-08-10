@@ -607,6 +607,73 @@ class OutputFormatter:
 
 
 # =============================================================================
+# Post-generation anti-tic checks (SKILL.md section 7.7)
+# =============================================================================
+
+def run_post_generation_checks(markdown: str) -> None:
+    """Run the section 7.7 anti-tic checks (check_injection.py,
+    check_sensory_match.py) against the generated Markdown.
+
+    This script's own output uses the legacy Roll/Type/District/Time/
+    Danger/Encounter table (section 10, "Known taxonomy gap"), not the
+    seven-field ►◈●→◆◇∞ format those checks parse (section 6). On
+    unconverted output this is a documented no-op: parse_entries()
+    finds zero entries and the function says so. It is wired in here
+    (rather than left as a manual step) so the checks run automatically
+    the moment output *is* reformatted into the seven-field spec —
+    nothing else needs to change to start getting real coverage.
+    Neither check's exit code affects this script's own exit code:
+    they are a post-generation report, not a gate on save.
+    """
+    import check_injection
+    import check_sensory_match
+
+    # Field symbols (►◈●→◆◇∞) and the ↔ separator below fall outside
+    # Windows' default console codepage (cp1252); reconfigure stdout to
+    # UTF-8 so this doesn't crash on a plain Windows terminal. Mirrors
+    # the same guard in check_injection.main() / check_sensory_match.main().
+    try:
+        sys.stdout.reconfigure(encoding="utf-8")
+    except (AttributeError, ValueError):
+        pass
+
+    entries = check_injection.parse_entries(markdown)
+    if not entries:
+        print(
+            "\nPost-generation anti-tic checks (section 7.7): 0 seven-field "
+            "entries found in the generated output (expected — this "
+            "script emits the legacy table format; see section 10). "
+            "Reformat into the seven-field spec (section 6) before "
+            "running these checks for real."
+        )
+        return
+
+    print(
+        f"\nRunning post-generation anti-tic checks on {len(entries)} "
+        "entries (SKILL.md section 7.7)..."
+    )
+
+    injection_violations = check_injection.find_gossip_injections(entries)
+    if injection_violations:
+        print(f"  check_injection: {len(injection_violations)} violation(s):")
+        for entry_a, entry_b, shared in injection_violations:
+            print(f'    {entry_a.name} ↔ {entry_b.name}: shared "{shared}"')
+    else:
+        print("  check_injection: OK - no shared 6+ word gossip runs found.")
+
+    sensory_mismatches = check_sensory_match.find_sensory_mismatches(entries)
+    if sensory_mismatches:
+        print(f"  check_sensory_match: {len(sensory_mismatches)} possible mismatch(es):")
+        for entry, location in sensory_mismatches:
+            print(
+                f'    WARNING: {entry.name} names "{location}" but no '
+                "matching sensory word found."
+            )
+    else:
+        print("  check_sensory_match: OK - no mismatches found.")
+
+
+# =============================================================================
 # CLI
 # =============================================================================
 
@@ -742,13 +809,15 @@ def main():
     output_path = Path(config.output)
     output_path.write_text(markdown, encoding="utf-8")
     print(f"\nMarkdown saved to: {output_path}")
-    
+
     if args.json:
         json_path = output_path.with_suffix(".json")
         json_path.write_text(formatter.format_json(encounters), encoding="utf-8")
         print(f"JSON saved to: {json_path}")
-    
+
     print(f"\nGeneration complete! {len(encounters)} encounters created.")
+
+    run_post_generation_checks(markdown)
 
 
 if __name__ == "__main__":
