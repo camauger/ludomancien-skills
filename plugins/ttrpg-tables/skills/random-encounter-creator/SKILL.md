@@ -1,6 +1,7 @@
 ---
 name: random-encounter-creator
 description: DEPRECATED — superseded by urban-d100-encounters (same plugin), kept one MINOR release for compatibility. Do not trigger for new work; route to urban-d100-encounters. This skill generated d100-d1000 random encounter tables for dark fantasy cities across a six-category taxonomy (Social, Danger, Mystery, Horror, Environmental, Event); all of its references and its generation script have been repatriated to urban-d100-encounters, which uses an 11-theme taxonomy and named NPCs.
+status: deprecated
 ---
 
 # Random Encounter Creator (Deprecated)

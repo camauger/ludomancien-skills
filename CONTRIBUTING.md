@@ -94,6 +94,59 @@ Un agent ne se justifie que s'il produit une *synthèse* qu'un appel direct de s
 - **Pas d'emojis** dans le code, les SKILL.md, les agents ou la doc, sauf si explicitement demandé.
 - **Trigger phrases** : multilingues quand pertinent (FR + EN), couvrant les variations naturelles (« crée un X », « create an X », « fabrique-moi », « génère »).
 
+## Dépréciation d'un skill
+
+Un skill ne se supprime jamais du jour au lendemain — retrait physique
+seulement au prochain MAJOR. La convention (établie en pratique sur
+`random-encounter-creator`, fusionné dans `urban-d100-encounters`) :
+
+1. **Frontmatter** : ajoute `status: deprecated`.
+2. **Description préfixée** : `description:` commence par `DEPRECATED — `
+   suivi d'une phrase qui dit vers quoi rediriger (« superseded by
+   `<skill-remplaçant>` », ou l'absence de remplaçant si le skill est
+   simplement retiré) et rappelle « Do not trigger for new work ».
+3. **Corps réduit au renvoi** : tout le contenu opérationnel (workflow,
+   références, scripts) est retiré du corps du `SKILL.md`. Ce qui reste :
+   un titre `# <Nom> (Deprecated)`, une explication de ce qui a été fusionné
+   ou où est parti le contenu (fichiers de référence, scripts), et
+   l'instruction explicite de ne pas déclencher ce skill pour du travail
+   neuf.
+4. **Retrait physique au prochain MAJOR** : le dossier reste sur disque —
+   avec sa description dépréciée qui continue à passer la validation
+   (`scripts/validate.py` n'exige que `name` + `description` valides) —
+   pendant au moins une version MINOR pour compatibilité descendante avec
+   toute référence externe au nom du skill. Il est supprimé seulement au
+   prochain bump MAJOR, noté dans `CHANGELOG.md`.
+
+Si le skill remplacé possédait des `references/` ou des scripts encore
+utiles, ils migrent vers le skill qui le remplace (pas de duplication ni de
+perte) ; le `SKILL.md` déprécié documente cette migration dans son corps
+réduit.
+
+## Fraîcheur des connaissances (`last-verified`)
+
+Certains skills documentent le comportement d'une plateforme tierce qui
+change sans préavis — versions Midjourney, politiques et paliers de prix
+DriveThruRPG, etc. Ce savoir se périme même quand le skill lui-même ne
+change pas.
+
+- **Obligatoire** pour tout skill dont les conseils dépendent d'une
+  plateforme tierce mouvante (Midjourney, DriveThruRPG — la liste
+  s'étend à toute nouvelle dépendance de ce type).
+- **Frontmatter** : `last-verified: YYYY-MM`, la date du dernier moment où
+  quelqu'un a vraiment revérifié le contenu contre la plateforme réelle
+  (pas la date de rédaction du skill).
+- **À rafraîchir** à chaque vérification réelle — pas à chaque édition
+  cosmétique du `SKILL.md`. Modifier la date sans avoir revérifié le
+  contenu est plus trompeur que de la laisser périmée.
+- **Enforcement** : `scripts/validate.py` émet un **warning** (« stale
+  platform knowledge ») si `last-verified` est présent et date de plus de
+  6 mois. C'est un warning, pas une erreur — il n'échoue jamais le build ;
+  il sert de signal pour planifier une revérification, pas de blocage.
+- Exemples actuels : `midjourney-prompt-generator`,
+  `midjourney-prompt-auditor`, `tarot-card-portrait` (Midjourney) et
+  `digital-product-evaluator` (DriveThruRPG).
+
 ## Validation locale
 
 Avant chaque commit :
@@ -110,6 +163,9 @@ Le script vérifie :
 - chaque agent (`<plugin>/agents/<nom>.md`) a un frontmatter YAML valide, et le `name` matche le nom de fichier
 - chaque description ≤ 1536 caractères (avertissement sinon — Claude Code tronque au-delà)
 - chaque skill ou agent listé existe physiquement
+- si `last-verified` est présent dans le frontmatter d'un skill, il n'est
+  pas plus vieux que 6 mois (avertissement « stale platform knowledge »
+  sinon — voir *Fraîcheur des connaissances* ci-dessus)
 
 Aucune dépendance externe : le script utilise un mini-parser YAML maison, pas de `pyyaml`.
 

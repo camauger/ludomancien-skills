@@ -22,6 +22,7 @@ description: >
   print layout (use ttrpg-print-design), or cover art generation (use
   midjourney-prompt-generator + tarot-card-portrait). This skill evaluates the
   product as a thing to sell, not as a thing to read.
+last-verified: 2026-01
 ---
 
 # Digital Product Evaluator

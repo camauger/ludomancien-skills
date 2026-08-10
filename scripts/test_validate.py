@@ -21,6 +21,7 @@ from __future__ import annotations
 import sys
 import tempfile
 import unittest
+from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -224,6 +225,65 @@ class CheckCrossSkillRefsTests(unittest.TestCase):
         warnings: list[str] = []
         validate.check_cross_skill_refs(all_names, skill_md_text, warnings)
         self.assertEqual(warnings, [])
+
+
+class CheckLastVerifiedTests(unittest.TestCase):
+    """last-verified: YYYY-MM is the freshness stamp required on skills
+    pinned to a fast-moving third-party platform (Midjourney,
+    DriveThruRPG). Older than 6 months relative to "today" -> warning
+    ("stale platform knowledge"), never an error (warnings don't fail the
+    build). A malformed value must warn, never crash the validator."""
+
+    def test_stale_last_verified_is_a_warning(self) -> None:
+        warnings: list[str] = []
+        validate.check_last_verified(
+            "2025-04", warnings, "some/SKILL.md", today=date(2026, 8, 8)
+        )
+        self.assertEqual(len(warnings), 1)
+        self.assertIn("stale platform knowledge", warnings[0])
+        self.assertIn("2025-04", warnings[0])
+
+    def test_recent_last_verified_is_not_a_warning(self) -> None:
+        warnings: list[str] = []
+        validate.check_last_verified(
+            "2026-06", warnings, "some/SKILL.md", today=date(2026, 8, 8)
+        )
+        self.assertEqual(warnings, [])
+
+    def test_exactly_six_months_is_not_a_warning(self) -> None:
+        # 2026-02 -> 2026-08 is exactly 6 months, not yet "older than" 6.
+        warnings: list[str] = []
+        validate.check_last_verified(
+            "2026-02", warnings, "some/SKILL.md", today=date(2026, 8, 8)
+        )
+        self.assertEqual(warnings, [])
+
+    def test_seven_months_is_a_warning(self) -> None:
+        warnings: list[str] = []
+        validate.check_last_verified(
+            "2026-01", warnings, "some/SKILL.md", today=date(2026, 8, 8)
+        )
+        self.assertEqual(len(warnings), 1)
+        self.assertIn("stale platform knowledge", warnings[0])
+
+    def test_malformed_value_is_a_warning_not_a_crash(self) -> None:
+        warnings: list[str] = []
+        try:
+            validate.check_last_verified(
+                "not-a-date", warnings, "some/SKILL.md", today=date(2026, 8, 8)
+            )
+        except Exception as exc:  # pragma: no cover - defensive
+            self.fail(f"check_last_verified raised {exc!r} on malformed input")
+        self.assertEqual(len(warnings), 1)
+        self.assertIn("malformed", warnings[0])
+
+    def test_malformed_month_is_a_warning_not_a_crash(self) -> None:
+        warnings: list[str] = []
+        validate.check_last_verified(
+            "2025-13", warnings, "some/SKILL.md", today=date(2026, 8, 8)
+        )
+        self.assertEqual(len(warnings), 1)
+        self.assertIn("malformed", warnings[0])
 
 
 if __name__ == "__main__":

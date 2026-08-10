@@ -25,6 +25,7 @@ import re
 import sys
 import tempfile
 from dataclasses import dataclass, field
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -201,6 +202,42 @@ def check_description_length(
         )
 
 
+LAST_VERIFIED_PATTERN = re.compile(r"^(\d{4})-(\d{2})$")
+STALE_MONTHS_THRESHOLD = 6
+
+
+def check_last_verified(
+    value: str, warnings: list[str], location: str, today: date | None = None
+) -> None:
+    """`last-verified: YYYY-MM` is the freshness stamp required on skills
+    pinned to a fast-moving third-party platform (Midjourney, DriveThruRPG
+    pricing/policy...). If it's present and older than
+    STALE_MONTHS_THRESHOLD months relative to `today`, warn ("stale
+    platform knowledge") — never an error, since a stale stamp doesn't
+    make the skill broken, just due for a human re-check.
+
+    Parses defensively: anything that isn't a strict YYYY-MM (including an
+    out-of-range month) is reported as a malformed-value warning rather
+    than raising, so a typo in frontmatter can never crash the validator.
+    """
+    if today is None:
+        today = date.today()
+    match = LAST_VERIFIED_PATTERN.match(value.strip())
+    if not match:
+        warnings.append(f"{location}: malformed last-verified value '{value}'")
+        return
+    year, month = int(match.group(1)), int(match.group(2))
+    if not (1 <= month <= 12):
+        warnings.append(f"{location}: malformed last-verified value '{value}'")
+        return
+    months_ago = (today.year - year) * 12 + (today.month - month)
+    if months_ago > STALE_MONTHS_THRESHOLD:
+        warnings.append(
+            f"{location}: stale platform knowledge (last-verified {value}, "
+            f"{months_ago} months ago)"
+        )
+
+
 def check_cross_skill_refs(
     all_skill_names: set[str], skill_md_text: str, warnings: list[str]
 ) -> None:
@@ -322,6 +359,9 @@ def validate_skill(
         report.warnings,
         f"{rel}/SKILL.md",
     )
+    last_verified = fm.get("last-verified")
+    if last_verified:
+        check_last_verified(last_verified, report.warnings, f"{rel}/SKILL.md")
 
 
 def validate_agent(
