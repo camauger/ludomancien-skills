@@ -653,24 +653,14 @@ def run_post_generation_checks(markdown: str) -> None:
         "entries (SKILL.md section 7.7)..."
     )
 
+    # Reuse each check module's own report formatter (rather than
+    # re-implementing the print layout here) so a format change only
+    # needs one edit, in the module, not a second copy in this script.
     injection_violations = check_injection.find_gossip_injections(entries)
-    if injection_violations:
-        print(f"  check_injection: {len(injection_violations)} violation(s):")
-        for entry_a, entry_b, shared in injection_violations:
-            print(f'    {entry_a.name} ↔ {entry_b.name}: shared "{shared}"')
-    else:
-        print("  check_injection: OK - no shared 6+ word gossip runs found.")
+    print(check_injection.format_violation_report(injection_violations, len(entries)))
 
     sensory_mismatches = check_sensory_match.find_sensory_mismatches(entries)
-    if sensory_mismatches:
-        print(f"  check_sensory_match: {len(sensory_mismatches)} possible mismatch(es):")
-        for entry, location in sensory_mismatches:
-            print(
-                f'    WARNING: {entry.name} names "{location}" but no '
-                "matching sensory word found."
-            )
-    else:
-        print("  check_sensory_match: OK - no mismatches found.")
+    print(check_sensory_match.format_mismatch_report(sensory_mismatches, len(entries)))
 
 
 # =============================================================================

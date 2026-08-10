@@ -147,6 +147,27 @@ def find_gossip_injections(
     return violations
 
 
+def format_violation_report(
+    violations: List[Tuple[Entry, Entry, str]], entry_count: int
+) -> str:
+    """Render `find_gossip_injections()`'s result as the report text
+    printed by both this module's CLI and generate_encounters.py's
+    post-generation wiring, so a format change only needs one edit.
+    """
+    if not violations:
+        return (
+            f"check_injection: OK - {entry_count} entries scanned, "
+            "no shared 6+ word runs found."
+        )
+    lines = [
+        f"check_injection: {len(violations)} violation(s) found among "
+        f"{entry_count} entries:"
+    ]
+    for entry_a, entry_b, shared in violations:
+        lines.append(f'{entry_a.name} ↔ {entry_b.name}: shared "{shared}"')
+    return "\n".join(lines)
+
+
 def main(argv: Optional[List[str]] = None) -> int:
     # Field symbols (►◈●→◆◇∞) and the ↔ separator below are outside
     # Windows' default console codepage (cp1252); reconfigure stdout to
@@ -171,20 +192,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     entries = parse_entries(text)
     violations = find_gossip_injections(entries)
 
-    if not violations:
-        print(
-            f"check_injection: OK - {len(entries)} entries scanned, "
-            "no shared 6+ word runs found."
-        )
-        return 0
-
-    print(
-        f"check_injection: {len(violations)} violation(s) found among "
-        f"{len(entries)} entries:"
-    )
-    for entry_a, entry_b, shared in violations:
-        print(f'{entry_a.name} ↔ {entry_b.name}: shared "{shared}"')
-    return 1
+    print(format_violation_report(violations, len(entries)))
+    return 1 if violations else 0
 
 
 if __name__ == "__main__":

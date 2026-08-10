@@ -6,7 +6,7 @@ check_injection.py nor check_sensory_match.py exists yet, so running
 this file is expected to fail with an ImportError — see task-23-report.md
 for the recorded RED evidence.
 
-The fixture below (FIXTURE_MD) is a 6-entry seven-field Markdown table
+The fixture below (FIXTURE_MD) is a 7-entry seven-field Markdown table
 (SKILL.md section 6 format: number/title heading, then ► ◈ ● → ◆ ◇ ∞
 field lines) built so that:
 
@@ -16,15 +16,28 @@ field lines) built so that:
   - Entries 3 and 4 share only a 3-word run in their ◇ fields
     ("they say the") before diverging — under the 6-word window, so
     check_injection must NOT flag this pair.
-  - Entry 5's ◈ (Sensory) field names "docks" but every sensory
+  - Entry 5's ◈ (Sensory) field itself names "docks" but every sensory
     descriptor in it (and in its ► and ◇ fields) is forge vocabulary
     (anvil, sparks, molten, quench) — no docks-lexicon word anywhere
-    — so check_sensory_match must flag it.
+    — so check_sensory_match must flag it via the ◈-names-it-directly
+    path.
   - Entry 6 is a clean control: its ◈ field names "market" and its
     descriptive fields genuinely use market-lexicon words (stalls,
     haggling, canvas, awnings, baskets, produce) — check_sensory_match
     must NOT flag it. This guards against a check that only ever
     warns and is never actually exercised negatively.
+  - Entry 7 is the classic P7 shape named in SKILL.md section 7.6
+    itself: its ► field places the scene "in the graveyard" but its
+    ◈ field never repeats "graveyard" (or any graveyard-lexicon word)
+    and instead is entirely furnace/forge-flavored (sparks, hammer,
+    quenching steel) — check_sensory_match must flag it via the
+    ►-fallback path (detect_location() checks ◈ first, then ►).
+    Entries 1 and 4 also incidentally name a location in ► ("docks",
+    "temple" respectively) without repeating it in ◈, but their ◈
+    fields already contain real matching sensory words for that
+    location — they exercise the same fallback path but must NOT be
+    flagged, which is what proves the fallback checks real content
+    and doesn't just rubber-stamp anything ► names.
 
 Run directly:
     python -m unittest plugins/ttrpg-tables/skills/urban-d100-encounters/scripts/test_checks.py
@@ -109,6 +122,16 @@ FIXTURE_MD = """# Fixture: Anti-tic Test Encounters
 ◆ Guild inspectors fine market vendors for spoiled goods, but they rarely inspect before noon.
 ◇ Ressa's been selling three-day catch as fresh since her husband died — everyone knows, nobody says.
 ∞ If reported: Ressa loses her stall within the week. If ignored: the ring's owner comes looking for it two days later.
+
+### 7. The Graveyard Furnace
+
+► A robed figure kneels in the graveyard under a shovel's rhythmic scrape, working fast before the watch patrol returns.
+◈ Sparks fountain from a portable furnace bolted to a handcart, hammer ringing on hot iron, the hiss of quenching steel drowning out the wind.
+● **Old Casker** — grave-robber and back-alley smith; wants to melt down looted jewelry before dawn; will flee at the first sign of a lantern.
+→ Confront Casker directly (AC 11, HP 7, crowbar +2). Alert the temple wardens (DC 13 to reach them before he flees). Blackmail him with what you've seen.
+◆ Disturbing a grave carries the same penalty as murder under city law, whether or not the body is claimed.
+◇ Casker's been robbing graves since the plague year — everyone in the district knows, nobody has proof.
+∞ If caught: the temple wardens make an example of him publicly. If he escapes: fresh graves keep turning up empty across the district.
 """
 
 
@@ -119,9 +142,9 @@ def write_fixture_file(tmpdir: str) -> str:
 
 
 class ParseEntriesTests(unittest.TestCase):
-    def test_parses_all_six_entries(self):
+    def test_parses_all_seven_entries(self):
         entries = check_injection.parse_entries(FIXTURE_MD)
-        self.assertEqual(len(entries), 6)
+        self.assertEqual(len(entries), 7)
 
     def test_each_entry_has_seven_fields(self):
         entries = check_injection.parse_entries(FIXTURE_MD)
@@ -161,6 +184,47 @@ class CheckInjectionTests(unittest.TestCase):
         violations = check_injection.find_gossip_injections(self.entries)
         for _a, _b, shared in violations:
             self.assertGreaterEqual(len(shared.split()), 6)
+
+    def test_window_boundary_five_shared_words_not_flagged(self):
+        # Pins the off-by-one directly: constructing entries whose ◇
+        # fields share exactly 5 consecutive words (under the window)
+        # bypasses the bigger fixture so the boundary itself is what's
+        # under test, not incidental fixture wording.
+        entry_a = check_injection.Entry(
+            name="A", index=1,
+            fields={check_injection.FIELD_GOSSIP: "the guard walks past the tavern twice"},
+        )
+        entry_b = check_injection.Entry(
+            name="B", index=2,
+            fields={check_injection.FIELD_GOSSIP: "the guard walks past the market instead"},
+        )
+        violations = check_injection.find_gossip_injections([entry_a, entry_b])
+        self.assertEqual(violations, [])
+
+    def test_window_boundary_six_shared_words_flagged(self):
+        entry_a = check_injection.Entry(
+            name="A", index=1,
+            fields={check_injection.FIELD_GOSSIP: "the guard walks past the old tavern"},
+        )
+        entry_b = check_injection.Entry(
+            name="B", index=2,
+            fields={check_injection.FIELD_GOSSIP: "the guard walks past the old market"},
+        )
+        violations = check_injection.find_gossip_injections([entry_a, entry_b])
+        self.assertEqual(len(violations), 1)
+        _a, _b, shared = violations[0]
+        self.assertEqual(shared, "the guard walks past the old")
+
+    def test_format_violation_report_ok_message_when_clean(self):
+        report = check_injection.format_violation_report([], entry_count=3)
+        self.assertIn("OK", report)
+        self.assertIn("3 entries", report)
+
+    def test_format_violation_report_lists_each_violation(self):
+        violations = check_injection.find_gossip_injections(self.entries)
+        report = check_injection.format_violation_report(violations, len(self.entries))
+        for entry_a, entry_b, shared in violations:
+            self.assertIn(f'{entry_a.name} ↔ {entry_b.name}: shared "{shared}"', report)
 
     def test_cli_exits_1_when_violation_found(self):
         with tempfile.TemporaryDirectory() as tmpdir:
@@ -202,13 +266,58 @@ class CheckSensoryMatchTests(unittest.TestCase):
         flagged_indices = {entry.index for entry, _location in mismatches}
         self.assertNotIn(6, flagged_indices)
 
-    def test_entries_with_no_recognized_location_are_ignored(self):
-        # Entries 1-4 don't name a recognized location inside their ◈
-        # field, so they must not appear in the mismatch list either
-        # way (this check is advisory, not "no location = violation").
+    def test_flags_classic_situation_only_p7_case(self):
+        # Entry 7: ► says "graveyard", ◈ never repeats it (or any
+        # graveyard-lexicon word) and is entirely furnace-flavored.
+        # This is the SKILL.md section 7.6 P7 example verbatim ("if
+        # the ► takes place at the docks, the ◈ must smell of brine")
+        # and requires the ►-fallback in detect_location() to catch.
+        mismatches = check_sensory_match.find_sensory_mismatches(self.entries)
+        location_by_index = dict((entry.index, location) for entry, location in mismatches)
+        self.assertEqual(location_by_index.get(7), "graveyard")
+
+    def test_situation_fallback_does_not_over_flag(self):
+        # Entries 1 and 4 also name a location only in ► ("docks",
+        # "temple") without repeating it in ◈ — but their ◈ fields
+        # already use real matching sensory words for that location,
+        # so the fallback must NOT flag them. Only 5 (◈-direct
+        # mismatch) and 7 (►-fallback mismatch) should ever appear;
+        # 6 is the clean control.
         mismatches = check_sensory_match.find_sensory_mismatches(self.entries)
         flagged_indices = {entry.index for entry, _location in mismatches}
-        self.assertTrue(flagged_indices.issubset({5, 6}))
+        self.assertEqual(flagged_indices, {5, 7})
+
+    def test_sensory_field_takes_priority_over_situation(self):
+        # When ◈ itself names a (different) recognized location, it
+        # wins over whatever ► says — detect_location() checks ◈
+        # first, only falling back to ► when ◈ names nothing.
+        entry = check_injection.Entry(
+            name="Priority Check",
+            index=1,
+            fields={
+                check_injection.FIELD_SITUATION: "A bell tolls somewhere near the temple gates.",
+                check_injection.FIELD_SENSORY: (
+                    "The market stalls hum with haggling voices, canvas awnings "
+                    "snapping, baskets of produce stacked high."
+                ),
+            },
+        )
+        self.assertEqual(check_sensory_match.detect_location(entry), "market")
+        # And it's correctly NOT flagged: the ◈ text genuinely has
+        # market-lexicon words.
+        mismatches = check_sensory_match.find_sensory_mismatches([entry])
+        self.assertEqual(mismatches, [])
+
+    def test_format_mismatch_report_ok_message_when_clean(self):
+        report = check_sensory_match.format_mismatch_report([], entry_count=4)
+        self.assertIn("OK", report)
+        self.assertIn("4 entries", report)
+
+    def test_format_mismatch_report_lists_each_mismatch(self):
+        mismatches = check_sensory_match.find_sensory_mismatches(self.entries)
+        report = check_sensory_match.format_mismatch_report(mismatches, len(self.entries))
+        for entry, location in mismatches:
+            self.assertIn(f'WARNING: {entry.name} names "{location}"', report)
 
     def test_cli_always_exits_0_even_with_mismatches(self):
         with tempfile.TemporaryDirectory() as tmpdir:
