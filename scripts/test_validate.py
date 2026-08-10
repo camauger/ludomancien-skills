@@ -167,12 +167,53 @@ class CheckCrossSkillRefsTests(unittest.TestCase):
         validate.check_cross_skill_refs(all_names, skill_md_text, warnings)
         self.assertEqual(warnings, [])
 
-    def test_prefix_of_known_skill_is_not_a_warning(self) -> None:
+    def test_prefix_of_known_skill_on_tag_line_is_not_a_warning(self) -> None:
         # A backticked fragment that is a strict prefix of a real skill name
-        # (e.g. a tag like `mots-rares` next to the real skill
-        # `mots-rares-jdr`) is not a broken reference, so it must not warn.
+        # AND sits on a structural tag line (e.g. `mots-rares` next to the
+        # real skill `mots-rares-jdr`, on a "Tags:" line) is not a broken
+        # reference, so it must not warn.
         all_names = {"mots-rares-jdr"}
         skill_md_text = "Tags: `rare`, `mots-rares`.\n"
+        warnings: list[str] = []
+        validate.check_cross_skill_refs(all_names, skill_md_text, warnings)
+        self.assertEqual(warnings, [])
+
+    def test_prefix_of_known_skill_outside_tag_line_is_a_warning(self) -> None:
+        # Bypass #1 from code review: the OLD implementation exempted a
+        # prefix match anywhere in the document, not just on a tag line.
+        # The same fragment used as prose ("the `mots-rares` skill") is not
+        # a tag — it reads as a genuine, broken reference to
+        # `mots-rares-jdr` and must warn. This exact string is already in
+        # active use in the repo, so the collision is real, not hypothetical.
+        all_names = {"mots-rares-jdr"}
+        skill_md_text = "Complements the `mots-rares` skill for glossary depth.\n"
+        warnings: list[str] = []
+        validate.check_cross_skill_refs(all_names, skill_md_text, warnings)
+        self.assertEqual(len(warnings), 1)
+        self.assertIn("mots-rares", warnings[0])
+
+    def test_prefix_of_external_allowlist_entry_is_a_warning(self) -> None:
+        # Bypass #2 from code review: EXTERNAL_SKILL_ALLOWLIST entries were
+        # folded into all_skill_names before the prefix-exclusion ran, so a
+        # broken reference that happens to be a hyphen-boundary prefix of an
+        # external name (e.g. `intimate-noir` vs. the real external skill
+        # `intimate-noir-prose`) passed silently even though `intimate-noir`
+        # is not a real skill anywhere, local or external. Must warn, even
+        # on a tag line, even when the caller's set already includes the
+        # allowlist (the function must defend against this itself).
+        all_names = {"mots-rares-jdr"} | validate.EXTERNAL_SKILL_ALLOWLIST
+        skill_md_text = "Tags: `intimate-noir`.\n"
+        warnings: list[str] = []
+        validate.check_cross_skill_refs(all_names, skill_md_text, warnings)
+        self.assertEqual(len(warnings), 1)
+        self.assertIn("intimate-noir", warnings[0])
+
+    def test_genuine_external_skill_citation_is_not_a_warning(self) -> None:
+        # The exact, correct name of a documented external skill is still a
+        # legitimate citation and must not warn — only the prefix pool
+        # excludes external names, not exact matches.
+        all_names = {"mots-rares-jdr"} | validate.EXTERNAL_SKILL_ALLOWLIST
+        skill_md_text = "See also `midjourney-sensual-art` for the full workflow.\n"
         warnings: list[str] = []
         validate.check_cross_skill_refs(all_names, skill_md_text, warnings)
         self.assertEqual(warnings, [])

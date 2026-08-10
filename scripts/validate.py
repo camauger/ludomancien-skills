@@ -52,6 +52,14 @@ FILE_REF_PATTERN = re.compile(
 # `foo-bar-baz`...). Single words (`python`, `json`) never match.
 SKILL_LIKE_BACKTICK_PATTERN = re.compile(r"`([a-z0-9]+(?:-[a-z0-9]+){1,})`")
 
+# A line that structurally declares a tag list rather than prose, e.g.
+# "- **Tags** : `rare`, `mots-rares`" or "Tags: `foo`". This is the ONLY
+# context in which a backticked token gets the prefix-of-a-known-name
+# exclusion below — a bare "list tag that happens to be a name fragment"
+# is only distinguishable from "broken reference to that name" by this
+# kind of structural signal, not by content alone.
+TAG_LINE_PATTERN = re.compile(r"^\s*[-*]?\s*\*{0,2}tags?\*{0,2}\s*:", re.IGNORECASE)
+
 # Skill names that are real but live in a *different* marketplace/repo, and
 # are cited here deliberately (each SKILL.md that mentions one says so in
 # prose: "shipped from the fantasy-vixens-skills marketplace", "a different
@@ -201,21 +209,43 @@ def check_cross_skill_refs(
     a skill that was renamed, never built, or only aspirational.
 
     Two deliberate exclusions to avoid false positives without weakening
-    detection:
-      - the token itself is a known name -> fine, real reference.
-      - the token is a strict prefix of a known name (e.g. `mots-rares`
-        next to the real skill `mots-rares-jdr`) -> it's a tag/fragment,
-        not a broken reference to a skill that should exist standalone.
+    detection — both scoped tightly to the evidence that motivated them,
+    not to "any backticked occurrence anywhere":
+      - the token itself is a known name -> fine, real reference. This
+        includes EXTERNAL_SKILL_ALLOWLIST entries: citing the full,
+        correct name of a documented external skill is legitimate.
+      - the token is a strict prefix of a *local* known name (e.g.
+        `mots-rares` next to the real skill `mots-rares-jdr`) AND the
+        occurrence is on a structural tag line (see TAG_LINE_PATTERN) ->
+        it's a tag/fragment, not a broken reference. Both conditions are
+        required: a prefix match alone is not enough (the same fragment
+        used as prose, e.g. "the `mots-rares` skill", is not a tag and
+        must still warn), and EXTERNAL_SKILL_ALLOWLIST names never feed
+        this pool — a prefix of an external name that isn't itself a
+        known local name is still a genuinely unknown reference.
     """
+    # Local-only pool for the prefix exclusion. Even if a caller passes a
+    # set that already includes external names (e.g. because main() also
+    # unions EXTERNAL_SKILL_ALLOWLIST into all_skill_names for exact-match
+    # purposes), external names are stripped back out here so they can
+    # never make a broken reference look like a tag fragment.
+    local_for_prefix = all_skill_names - EXTERNAL_SKILL_ALLOWLIST
+
     seen: set[str] = set()
-    for match in SKILL_LIKE_BACKTICK_PATTERN.finditer(skill_md_text):
-        token = match.group(1)
-        if token in all_skill_names or token in seen:
-            continue
-        if any(name.startswith(token + "-") for name in all_skill_names):
-            continue
-        seen.add(token)
-        warnings.append(f"possible unknown skill/agent reference: `{token}`")
+    for line in skill_md_text.splitlines():
+        is_tag_line = bool(TAG_LINE_PATTERN.match(line))
+        for match in SKILL_LIKE_BACKTICK_PATTERN.finditer(line):
+            token = match.group(1)
+            if token in all_skill_names or token in seen:
+                continue
+            if is_tag_line and any(
+                name.startswith(token + "-") for name in local_for_prefix
+            ):
+                continue
+            seen.add(token)
+            warnings.append(
+                f"possible unknown skill/agent reference: `{token}`"
+            )
 
 
 def validate_marketplace(report: Report) -> dict | None:
