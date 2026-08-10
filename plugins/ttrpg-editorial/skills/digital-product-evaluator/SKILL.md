@@ -22,6 +22,7 @@ description: >
   print layout (use ttrpg-print-design), or cover art generation (use
   midjourney-prompt-generator + tarot-card-portrait). This skill evaluates the
   product as a thing to sell, not as a thing to read.
+last-verified: 2026-01
 ---
 
 # Digital Product Evaluator
@@ -131,17 +132,58 @@ or a buy.
 - **Category placement.** Is the product in the right primary category?
   Wrong category = invisible to the audience that would buy it.
 
+**Compliance sub-section (blocking): AI declaration and licence mentions
+on the page itself.** This is a distinct check from the content-quality
+items above — it's a platform-policy gate, not a conversion lever, and a
+failure here overrides an otherwise-Strong Axis 1 diagnosis. Cross-reference
+`../../references/compliance-checklist.md` (Block 2 — AI Declaration, and
+Block 1 — Licensing) for the underlying rules; this sub-section applies
+them specifically to the *listing page*, as distinct from the product file
+itself (which `ttrpg-supplement-reviewer`'s Axis 6 audits).
+
+- **AI-content declaration present if applicable.** If the product used
+  AI-generated text, cover art, or interior art, the DriveThruRPG listing
+  must carry the platform's AI-content declaration. Confirm the current
+  declaration mechanism and required wording directly on DriveThruRPG's
+  policy page before evaluating — do not assume a remembered process is
+  still current. Non-declaration when AI content is present is a **Blocking
+  Issue** on its own, regardless of how strong the rest of the listing is:
+  DriveThruRPG can pull an undeclared listing, which is a worse commercial
+  outcome (lost sales history, badge reset) than fixing the listing text.
+- **Licence / compatibility mentions accurate.** If the listing claims
+  system compatibility ("5e-compatible," "OSR," "PF2e"), verify it doesn't
+  imply official endorsement or use restricted branding (Wizards/D&D logos
+  and trade dress, unlicensed Paizo trademarks) and that any required
+  disclaimer or attribution text (SRD 5.1/5.2 CC-BY attribution, ORC
+  License notice, an OSR/Shadowdark third-party licence's own requirement)
+  is present on the page, not just inside the PDF. Treat an absent or
+  wrong-system disclaimer as a **Blocking Issue**; a present-but-stale
+  disclaimer (an older attribution string that may no longer match the
+  platform's current requirement) as **Needs Work** pending verification.
+- **Hand off, don't duplicate.** This sub-section evaluates listing-page
+  wording only. The product's internal compliance (the PDF's own licence
+  page, safety content, accessibility) is `ttrpg-supplement-reviewer`'s
+  Axis 6 — if the user hasn't run that axis, note the gap and recommend it
+  rather than re-deriving licence law here.
+
 **Verdict criteria:**
 
 - **Strong:** Title is specific and hook-driven; blurb hits the 3 jobs in
-  the first paragraph; tags and keywords are exhaustive; category is correct.
+  the first paragraph; tags and keywords are exhaustive; category is
+  correct; AI declaration (if applicable) and licence mentions are present
+  and current.
 - **Adequate:** Title is functional but could be sharper; blurb works but
-  buries the hook; 80%+ of relevant tags present.
+  buries the hook; 80%+ of relevant tags present; AI declaration and
+  licence mentions are present but wording should be re-verified against
+  the current platform/licence source.
 - **Needs Work:** Generic title; blurb leads with worldbuilding instead of
-  product; major tag gaps; visible category mismatch.
+  product; major tag gaps; visible category mismatch; licence disclaimer
+  present but stale or incomplete.
 - **Blocking Issue:** Title is meaningless without context; blurb fails to
   explain what the product is; tags missing the primary system; category
-  is wrong.
+  is wrong; **or** the product uses AI-generated content with no listing
+  declaration; **or** the listing claims system compatibility without the
+  required licence disclaimer or with restricted branding present.
 
 ### Axis 2 — Pricing Strategy
 
@@ -164,8 +206,10 @@ How much to charge, in what model, with what cadence.
     revenue per download. Right for: first release, building reputation,
     free quickstarts that lead to paid follow-ups, brand-building zines.
   - PWYW with suggested price: middle ground. Average pay often lands
-    20–35% of suggested. Useful for "name your price but here's where I'd
-    set it" framing.
+    30–50% of the suggested price (2026 DriveThruRPG-observed range; see
+    `references/pricing-benchmarks.md` §2 — treat as a benchmark to
+    re-verify periodically, not a fixed constant). Useful for "name your
+    price but here's where I'd set it" framing.
   - Fixed price: maximum revenue per sale, lower download volume. Right
     for: established audience, dense product, sequel to a successful
     earlier release, niche premium content.
@@ -340,7 +384,9 @@ listing makes that position visible.
 ## Output Format
 
 The evaluation should read as a marketing director's commercial readiness
-report. Use this structure:
+report. Per-axis verdicts (Strong / Adequate / Needs Work / Blocking
+Issue) and the launch-readiness summary below follow
+`../../references/output-contract.md`. Use this structure:
 
 ```
 # Évaluation Commerciale — [Product Title]
@@ -373,9 +419,11 @@ Flag any fundamental positioning problem before the detailed audit.]
 | Positionnement | … | … |
 
 ## Verdict de Lancement / Diagnostic Post-Lancement
-[Pre-launch: Ready / Almost / Not Yet, with the gating issues named.
-Post-launch: most probable cause of underperformance and the one lever
-most likely to move sales.]
+[Pre-launch: Ready / Ready with Caveats / Conditional (per
+`../../references/output-contract.md`; this skill has no equivalent of
+"Major Revision" — a Blocking Issue axis already halts launch), with the
+gating issues named. Post-launch: most probable cause of underperformance
+and the one lever most likely to move sales.]
 
 ## Plan d'Action Priorisé
 1. [Highest-ROI fix, with specific edit]
@@ -430,6 +478,11 @@ This skill is the **commercial reviewer**. It identifies sales-blocking
 issues but delegates content fixes:
 
 - **Manuscript quality / content audit** → hand off to `ttrpg-supplement-reviewer`
+- **Product-internal compliance** (the PDF's own licence page, safety
+  content, accessibility) — as opposed to the listing-page AI-declaration
+  and licence-mention check performed inline in Axis 1 above — hand off
+  to `ttrpg-supplement-reviewer`'s Axis 6, or `../../references/compliance-checklist.md`
+  directly
 - **Prose tics in the blurb** → hand off to `editorial-tic-auditor`
 - **Generic fantasy names in title/blurb** → hand off to `name-revision`
 - **Cliché trope in title/positioning** → hand off to `ttrpg-cliche-buster`
@@ -499,3 +552,11 @@ Load these as needed — not all at once.
 - `references/positioning-templates.md` — USP framework, competitive
   landscape mapping protocol, audience-channel-fit matrix
   (DriveThruRPG / itch.io / Ko-fi), brand alignment audit.
+- `../../references/compliance-checklist.md` — plugin-wide licensing, AI
+  declaration, safety, and accessibility checklist. Axis 1's compliance
+  sub-section applies Block 1 (Licensing) and Block 2 (AI Declaration)
+  to the listing page specifically; Blocks 3–4 (Safety, Accessibility)
+  are product-internal and belong to `ttrpg-supplement-reviewer`'s Axis 6.
+- `../../references/output-contract.md` — plugin-wide severity and
+  verdict vocabulary; this skill's per-axis verdicts and its
+  pre-launch Ready / Ready with Caveats / Conditional summary follow it.

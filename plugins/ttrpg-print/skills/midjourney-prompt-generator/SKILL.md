@@ -1,9 +1,15 @@
 ---
 name: midjourney-prompt-generator
 description: Generate effective Midjourney prompts for AI image generation with focus on TTRPG illustrations, character art, scenes, and environments. Covers prompt structure, parameters, style references, composition techniques, and filter navigation strategies.
+last-verified: 2025-04
 ---
 
 # Midjourney Prompt Generator Skill
+
+> **Version check first.** Parameter defaults and behavior drift between
+> Midjourney versions faster than this document can track. Before giving any
+> parameter advice, ask the user which Midjourney version they're currently
+> on — don't assume the "current" version described below still is.
 
 ## Purpose
 Generate effective, well-structured Midjourney prompts that produce high-quality AI-generated images, with particular focus on TTRPG illustrations including character art, creatures, environments, items, and scenes. This skill covers prompt architecture, parameter usage, style techniques, composition strategies, and methods for achieving desired aesthetics while working within platform constraints.
@@ -263,7 +269,7 @@ Generate effective, well-structured Midjourney prompts that produce high-quality
 
 **Example Prompt**
 ```
-/imagine prompt: Ancient elven library ruins overgrown with luminescent vines and flowers, crumbling marble columns with carved runes, shafts of moonlight through broken dome ceiling, floating books and magical particles in air, ethereal blue-green glow, sense of lost knowledge and melancholy beauty, fantasy environment concept art, detailed matte painting style, --ar 16:9 --s 300
+/imagine prompt: Ancient elven library ruins overgrown with luminescent vines and flowers, crumbling marble columns with carved runes, shafts of moonlight through broken dome ceiling, floating books and magical particles in air, ethereal blue-green glow, fantasy environment concept art, detailed matte painting style, the quiet of a place nobody has read in centuries, --ar 16:9 --s 300
 ```
 
 **Environment Techniques**
@@ -562,38 +568,17 @@ The --no parameter reads each word INDEPENDENTLY. This means:
 
 ### Working with Content Filters
 
-**Mature Fantasy Content**
-When creating content that might trigger filters (tasteful sensuality, dark themes):
+Full doctrine (euphemistic language, art-historical anchors, clothing/pose
+emphasis, context framing, light-and-shadow concealment, intensity
+registers) lives in the shared plugin reference:
+**`../../references/filter-navigation.md`**. Read it before generating
+mature, dark, or sensual content — this section is intentionally just a
+pointer so the doctrine has one home instead of three.
 
-**Approach 1: Euphemistic Language**
-- "Elegant evening wear" instead of direct descriptions
-- "Classical artistic nudity, Renaissance painting style"
-- "Tasteful, museum-quality artistic figure study"
-- "Romantic fantasy, Pre-Raphaelite influence"
-
-**Approach 2: Art Historical References**
-- "Botticelli composition"
-- "Titian style portraiture"
-- "Classical sculpture aesthetic"
-- "Academic art tradition"
-
-**Approach 3: Clothing and Pose Emphasis**
-- Specify elegant garments in detail
-- "Flowing silk gown", "ornate ceremonial robes"
-- Focus on facial expression and atmosphere
-- "Confident pose, regal bearing"
-
-**Approach 4: Context and Class**
-- "Courtesan in lavish boudoir, baroque opulence"
-- "Noble lady in private chambers"
-- "Dancer in performance, graceful movement"
-- Frame as character portrait, not sexualization
-
-**Dark Fantasy Content**
-- "Gothic horror aesthetic" over "gore"
-- "Ominous atmosphere, shadowy" over explicit violence
-- "Battle-scarred, weathered" over graphic wounds
-- "Eldritch, cosmic horror" for disturbing elements
+Quick reminder of the shape of it: prefer classical-art framing over direct
+description, let fabric/light/pose carry the suggestion, frame the subject
+as a character in a scene rather than as a sexualized object, and never use
+"erotic," "nude," or clinical anatomical terms directly.
 
 ### Scene Composition for TTRPG
 
@@ -640,7 +625,9 @@ When creating content that might trigger filters (tasteful sensuality, dark them
 - Reference specific time periods or cultures
 
 **Before**: "Elf wizard"
-**After**: "Ancient elf archmage with star-map tattoos covering bald head, blind white eyes that see magic, flowing midnight blue robes with constellation embroidery, gnarled ironwood staff topped with captured starlight, emanating quiet power and ancient wisdom"
+**After**: "Ancient elf archmage with star-map tattoos covering bald head, blind white eyes that see magic, flowing midnight blue robes with constellation embroidery, gnarled ironwood staff topped with captured starlight, the stillness of centuries"
+
+Note the shape of that rewrite: every phrase up to the last is a concrete, renderable detail (tattoos, eyes, robe pattern, staff), and there is exactly **one** poetic flourish, held for the very end and kept short (4 words out of 33, ~12% of the prompt — well clear of the reduction test's 30% dead-weight line; a longer closer eats into that margin fast). That's the pattern to follow everywhere in this skill — front-load high-signal vocabulary, spend at most one *short* closing phrase on mood, and run the result through `midjourney-prompt-auditor` (checks 3 and 7 specifically) if unsure whether it still reads as dead weight.
 
 ### Problem: Unwanted Modern Elements
 
@@ -854,7 +841,7 @@ Before finalizing an image for use:
 
 **Forest Guardian**
 ```
-/imagine prompt: Massive tree ent with moss-covered bark skin, gnarled branch limbs, glowing amber sap veins, autumn leaves growing from body, wise ancient eyes like tree knots, protective stance, dappled forest sunlight, small woodland creatures nestled in branches, gentle giant presence, fantasy creature design, painterly style, warm natural lighting, --ar 2:3 --s 250 --c 40
+/imagine prompt: Massive tree ent with moss-covered bark skin, gnarled branch limbs, glowing amber sap veins, autumn leaves growing from body, ancient eyes like knots in wood, protective stance, dappled forest sunlight, small woodland creatures nestled in branches, fantasy creature design, painterly style, warm natural lighting, the patience of something that measures time in centuries, --ar 2:3 --s 250 --c 40
 ```
 
 **Demonic Horror**
@@ -866,7 +853,7 @@ Before finalizing an image for use:
 
 **Mystical Library**
 ```
-/imagine prompt: Vast circular library with towering bookshelves reaching into darkness, floating books and magical tomes, spiral staircases, ethereal blue-white lights hovering, aged wooden tables with ancient scrolls, stained glass dome ceiling filtering moonlight, dust motes dancing in light beams, sense of infinite knowledge, fantasy interior environment, detailed matte painting, volumetric lighting, --ar 16:9 --s 350
+/imagine prompt: Vast circular library with towering bookshelves reaching into darkness, floating books and magical tomes, spiral staircases, ethereal blue-white lights hovering, aged wooden tables with ancient scrolls, stained glass dome ceiling filtering moonlight, dust motes dancing in light beams, fantasy interior environment, detailed matte painting, volumetric lighting, --ar 16:9 --s 350
 ```
 
 **Volcanic Wasteland**
@@ -883,7 +870,7 @@ Before finalizing an image for use:
 
 **Cursed Artifact**
 ```
-/imagine prompt: Ominous black iron crown with jagged points, dark red gems set in metal that seem to pulse with inner light, ancient runes etched along band, aura of malevolence, wisps of shadow emanating, displayed on stone altar, cold blue-green lighting, fantasy cursed item, detailed illustration, dramatic shadows, --ar 1:1 --s 150
+/imagine prompt: Ominous black iron crown with jagged points, dark red gems set in metal that seem to pulse with inner light, ancient runes etched along band, wisps of black shadow coiling upward from the points, displayed on stone altar, cold blue-green lighting, fantasy cursed item, detailed illustration, dramatic shadows, --ar 1:1 --s 150
 ```
 
 ## Accessibility and Inclusivity
@@ -961,6 +948,7 @@ When generating Midjourney prompts using this skill, Claude should:
 6. **Include refinement tips**: Suggest iteration strategies
 7. **Format clearly**: Present prompt ready to copy/paste
 8. **Consider context**: Match TTRPG genre expectations and use case
+9. **Audit before delivery**: Run every deliverable prompt through `midjourney-prompt-auditor` (batch mode for card sets or multi-prompt series) before the user spends generation credits. This is not optional polish — a prompt that reads well but fails the audit's structural checks (token competition, CLIP vocabulary, reduction test, etc.) wastes real money on bad generations.
 
 **Output Format Example**
 ```

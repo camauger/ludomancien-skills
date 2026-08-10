@@ -13,53 +13,60 @@ A 2024 stat block reads top-to-bottom in this order:
 [Name]
 [Size + Type + (Tag) + Alignment]
 
-AC [value] ([armor type if applicable])
+AC [value] ([armor type if applicable])  Initiative +[value] ([10+value])
 HP [value] ([HD formula])
 Speed [value], [other speeds if any]
 
-[Ability score block — 6-column with score + modifier]
+[Ability score block — 4-column table (Ability/Score/Mod/Save), 6 rows]
 
-[Saves — if proficient saves exist]
-[Skills — if proficient skills exist]
-[Damage Resistances / Immunities / Vulnerabilities — if any]
-[Condition Immunities — if any]
-[Senses — always includes Passive Perception]
-[Languages — always; "—" if none]
-CR [value] (XP [value]; PB +[value])
-PB +[value]
+[Skills — if proficient skills exist] / [Vulnerabilities — if any] /
+[Resistances — if any] / [Immunities — damage types then conditions,
+one merged line, if any] / [Gear — equipment carried, if any] /
+[Senses — always includes Passive Perception] /
+[Languages — always; "—" if none] / CR [value] (XP [value]; PB +[value])
 
 [Habitat — biome list, comma-separated]
 [Treasure — tier label]
 
+**Traits** — [header, if any traits exist]
 [Traits — italicized name. period. body text.]
 
-ACTIONS
+**Actions**
 [Actions — italicized name. period. body text.]
 
-[BONUS ACTIONS — header if any bonus actions exist]
+**Bonus Actions** — [header if any bonus actions exist]
 [Bonus action entries]
 
-[REACTIONS — header if any reactions exist]
+**Reactions** — [header if any reactions exist]
 [Reaction entries]
 
-LEGENDARY ACTIONS — [if creature has legendary actions]
+**Legendary Actions** — [if creature has legendary actions]
 [Legendary actions header text]
 [Sub-action 1]
 [Sub-action 2]
 [Sub-action 3]
 
-LAIR ACTIONS — [if creature has lair actions]
+**Lair Actions** — [if creature has lair actions]
 [Lair actions header text]
 [Sub-actions]
 
-REGIONAL EFFECTS — [if creature has regional effects]
+**Regional Effects** — [if creature has regional effects]
 [Regional effects header text]
 [Effect entries]
 
-MYTHIC ACTIONS — [Tier 4 only, if applicable]
+**Mythic Actions** — [Tier 4 only, if applicable]
 [Header text + trigger condition]
 [Sub-actions]
 ```
+
+**Section headers are bold, title case — never ALL CAPS.** This
+matches monster-creator's canonical convention (`**Traits**`,
+`**Actions**`, `**Bonus Actions**`, `**Reactions**`,
+`**Legendary Actions**`, and by extension `**Lair Actions**`,
+`**Regional Effects**`, `**Mythic Actions**`). A stat block using
+ALL-CAPS section headers (`ACTIONS`, `LEGENDARY ACTIONS`, etc.)
+instead of the bold title-case form is not 2024 MM format — flag
+it and recommend the bold form.
 
 ---
 
@@ -134,6 +141,24 @@ Format: `AC [value] ([armor source if applicable])`
 | AC 18 (natural armor) | Natural armor monster |
 | AC 16 (Shield) | Magical/dexterous shield |
 
+### Initiative (2024 NEW)
+
+Format: `Initiative +[value] ([10+value])`
+
+The stat block shows the creature's Initiative modifier (same
+value as its Dex modifier unless the creature has an Initiative
+proficiency or bonus) followed by the flat score it produces
+(10 + modifier), in parentheses. Printed immediately after AC on
+the same line.
+
+Examples:
+- `Initiative +2 (12)`
+- `Initiative +7 (17)`
+- `Initiative +0 (10)`
+
+A stat block missing the Initiative line is 2014-format and must
+be flagged.
+
 ### HP
 
 Format: `HP [average] ([HD formula])`
@@ -159,31 +184,33 @@ Examples:
 
 ### Ability Score Block
 
-Six columns:
+The 2024 layout is a four-column table per ability: Score,
+Modifier, and **Save** (the ability's saving throw bonus,
+proficient or not).
 
 ```
-| STR    | DEX    | CON    | INT    | WIS    | CHA    |
-| 16 +3  | 14 +2  | 12 +1  | 10 +0  | 12 +1  | 8 -1   |
+| Ability | Score | Mod | Save |
+|---|---|---|---|
+| STR | 16 | +3 | +3 |
+| DEX | 14 | +2 | +2 |
+| CON | 12 | +1 | +1 |
+| INT | 10 | +0 | +0 |
+| WIS | 12 | +1 | +3 |
+| CHA | 8  | -1 | -1 |
 ```
 
-Or inline:
-```
-STR 16 (+3) DEX 14 (+2) CON 12 (+1) INT 10 (+0) WIS 12 (+1) CHA 8 (-1)
-```
+The Save column is the ability's saving throw bonus for *every*
+ability, not just proficient ones — a non-proficient save equals
+the ability modifier alone (WIS +1 in the example above would
+read Save +1 if not proficient, +3 if proficient with PB +2, as
+shown). This is the load-bearing 2024 structural change: **saving
+throws live inside the ability table, not as a separate line.**
 
-Modifier is in parentheses next to score, OR shown as a tighter
-grid. The 2024 MM uses both formats.
-
-### Saving Throws
-
-Format: `Saves [Ability] [bonus], [Ability] [bonus]`
-
-Examples:
-- `Saves Wis +5, Dex +4`
-- `Saves Con +6, Int +6, Wis +6`
-
-Only proficient saves are listed. Non-proficient ability mods are
-calculated as ability mod alone if needed elsewhere.
+**2014 pattern — flag as legacy.** A stat block that instead
+presents a standalone `Saving Throws` or `Saves` line below the
+ability scores (e.g., `Saves Wis +5, Dex +4`) is using the 2014
+format. Flag it and recommend folding the values into a Save
+column on the ability table.
 
 ### Skills
 
@@ -195,27 +222,46 @@ Examples:
 
 ### Resistances / Immunities / Vulnerabilities
 
-Three separate lines if any apply:
+`Resistances` and `Vulnerabilities` remain their own lines when
+applicable. **`Immunities` is a single merged line** carrying both
+damage-type immunities and condition immunities together — the
+2024 format drops the 2014 split between "Damage Immunities" and
+"Condition Immunities".
 
 - `Resistances [damage types]`
-- `Immunities [damage types]`
 - `Vulnerabilities [damage types]`
+- `Immunities [damage types], [conditions]`
 
 Damage types: Acid, Bludgeoning, Cold, Fire, Force, Lightning,
 Necrotic, Piercing, Poison, Psychic, Radiant, Slashing, Thunder.
 
 Examples:
 - `Resistances Bludgeoning, Piercing, Slashing from Nonmagical Attacks`
-- `Immunities Fire, Poison`
 - `Vulnerabilities Cold`
+- `Immunities Fire, Poison, Charmed, Frightened` (damage types
+  first, then conditions, one line)
+- `Immunities Poison, Exhaustion`
 
-### Condition Immunities
+**2014 pattern — flag as legacy.** A stat block presenting a
+separate `Condition Immunities` line (distinct from a damage
+`Immunities`/`Damage Immunities` line) is using the 2014 split
+format. Flag it and recommend merging both onto one `Immunities`
+line.
 
-Format: `Condition Immunities [list]`
+### Gear (2024 NEW)
+
+Format: `Gear [equipment list]`
+
+Lists notable equipment the creature carries or wields that isn't
+already implied by its attacks (a key, a scroll, a specific
+weapon it can be disarmed of). Optional — only present when the
+creature actually carries something worth naming. Never emit an
+empty `Gear` line, and never flag its *absence* as an error; only
+flag it if present but malformed.
 
 Examples:
-- `Condition Immunities Charmed, Frightened, Poisoned`
-- `Condition Immunities Exhaustion`
+- `Gear Rusty shortsword, Lantern`
+- `Gear Spellbook, Component pouch`
 
 ### Senses
 
@@ -249,6 +295,13 @@ Examples:
 - `CR 20 (XP 25,000; PB +6)`
 
 CR values: 0, 1/8, 1/4, 1/2, 1, 2, 3, ... 30.
+
+The Proficiency Bonus is **always integrated into the CR line**
+(`PB +[value]` inside the parentheses). A stat block that repeats
+a standalone `PB +[value]` line elsewhere (below the CR line, or
+as its own field) is carrying a redundant 2014-era leftover — flag
+it and recommend removing the standalone line, keeping only the
+PB embedded in `CR [value] (XP [value]; PB +[value])`.
 
 ### Habitat (2024 NEW)
 
@@ -304,28 +357,38 @@ condition or is otherwise not Surprised.
 
 ## Actions
 
-Header: `ACTIONS` (all caps, no bold).
+Header: `**Actions**` (bold, title case — monster-creator's
+canonical convention; never ALL CAPS).
 
 Action entries:
 ```
 ***[Action Name].*** [Action description.]
 ```
 
-**Attack format example:**
+**Attack format example (2024):**
 ```
-***Scimitar.*** Melee Weapon Attack: +4 to hit, reach 5 ft., one
-target. Hit: 5 (1d6+2) Slashing damage.
+***Scimitar.*** *Melee Attack Roll:* +4, reach 5 ft. *Hit:* 5
+(1d6 + 2) Slashing damage.
 ```
 
 Components of an attack action:
 - Action name (italicized).
-- Attack type: "Melee Weapon Attack" / "Ranged Weapon Attack" /
-  "Spell Attack" / etc.
-- To-hit bonus.
-- Reach or range (and target description).
-- "Hit:" prefix to damage.
+- Attack type: `Melee Attack Roll:` / `Ranged Attack Roll:` /
+  `Melee or Ranged Attack Roll:` (for weapons with both a reach
+  and a thrown/ranged profile). Spell attacks use the same forms
+  — there is no separate "Spell Attack" label in 2024.
+- Attack bonus (no "to hit" suffix).
+- Reach or range.
+- "Hit:" prefix to damage (italicized: `*Hit:*`).
 - Average damage with formula in parentheses.
 - Damage type.
+
+**2014 pattern — flag as legacy.** `Melee Weapon Attack:`,
+`Ranged Weapon Attack:`, and `Spell Attack:` are 2014 labels.
+`Melee Weapon Attack:` is the single most identifiable 2014 tell
+in an attack block — flag it on sight. See
+`references/trait-vocabulary-2024.md` (Attack Syntax) for the
+full 2014→2024 mapping.
 
 **Multiattack format:**
 ```
@@ -338,18 +401,7 @@ Or:
 ***Multiattack.*** The wizard makes three attacks with its staff.
 ```
 
-**Spellcasting (innate spellcasting) format:**
-```
-***Spellcasting.*** The wizard casts one of the following spells,
-using Intelligence as the spellcasting ability (spell save DC 14,
-+6 to hit with spell attacks):
-
-At will: detect magic, light, mage hand
-3/day: misty step, scorching ray
-1/day: animate objects, lightning bolt
-```
-
-Or in the more recent unified 2024 syntax:
+**Spellcasting (innate spellcasting) format — 2024:**
 ```
 ***Spellcasting.*** The creature casts the following spells, using
 Intelligence as the spellcasting ability (spell save DC 14):
@@ -359,16 +411,36 @@ At will: prestidigitation, fire bolt, mage hand
 1/week each: fly, scorching ray
 ```
 
+The trait states only the save DC. If one of the listed spells makes
+an attack roll (here, *fire bolt*), it gets its own action entry with
+`Ranged Attack Roll: +6` — the same unified attack-roll syntax a
+weapon uses — rather than baking a "to hit" bonus into the
+Spellcasting trait text.
+
+**2014 pattern — flag as legacy.** Older stat blocks fold the attack
+bonus into the trait itself:
+```
+***Spellcasting.*** The wizard casts one of the following spells,
+using Intelligence as the spellcasting ability (spell save DC 14,
++6 to hit with spell attacks):
+
+At will: detect magic, light, mage hand
+3/day: misty step, scorching ray
+1/day: animate objects, lightning bolt
+```
+The `, +X to hit with spell attacks` clause is a 2014 tell — flag it
+on sight, same as `Melee Weapon Attack:`.
+
 ---
 
 ## Bonus Actions, Reactions
 
 ### Bonus Actions
 
-Header: `BONUS ACTIONS` (if any exist).
+Header: `**Bonus Actions**` (bold, title case; if any exist).
 
 ```
-BONUS ACTIONS
+**Bonus Actions**
 
 ***Cunning Action.*** The rogue takes the Dash, Disengage, or Hide
 action as a Bonus Action on each of its turns.
@@ -376,10 +448,10 @@ action as a Bonus Action on each of its turns.
 
 ### Reactions
 
-Header: `REACTIONS` (if any exist).
+Header: `**Reactions**` (bold, title case; if any exist).
 
 ```
-REACTIONS
+**Reactions**
 
 ***Parry.*** When a creature the spy can see hits the spy with a
 melee attack, the spy adds 2 to its AC for that attack only,
@@ -391,7 +463,7 @@ potentially causing the attack to miss.
 ## Legendary Actions
 
 ```
-LEGENDARY ACTIONS
+**Legendary Actions**
 
 The dragon can take 3 legendary actions, choosing from the options
 below. Only one legendary action option can be used at a time and
@@ -421,7 +493,7 @@ Legendary actions:
 ## Lair Actions
 
 ```
-LAIR ACTIONS
+**Lair Actions**
 
 On initiative count 20 (losing initiative ties), the dragon takes
 a lair action to cause one of the following effects; the dragon
@@ -454,7 +526,7 @@ Lair actions:
 ## Regional Effects
 
 ```
-REGIONAL EFFECTS
+**Regional Effects**
 
 The region containing a legendary red dragon's lair is warped by
 the dragon's magic, which creates one or more of the following
@@ -485,7 +557,7 @@ Regional effects:
 ## Mythic Actions (Tier 4 only)
 
 ```
-MYTHIC ACTIONS
+**Mythic Actions**
 
 If the dragon's [Mythic Action] feature is available, it can use
 the options below as legendary actions for 1 hour after using
@@ -534,9 +606,8 @@ Mythic actions trigger when the boss reaches a specific condition
 | Regional Effects | Effets régionaux |
 | Mythic Actions | Actions mythiques |
 | Damage | Dégâts |
-| Melee Weapon Attack | Attaque d'arme au corps à corps |
-| Ranged Weapon Attack | Attaque d'arme à distance |
-| Spell Attack | Attaque magique |
+| Melee Attack Roll | Jet d'attaque au corps à corps |
+| Ranged Attack Roll | Jet d'attaque à distance |
 
 Conditions in FR:
 
@@ -557,3 +628,81 @@ Conditions in FR:
 | Stunned | Étourdi |
 | Unconscious | Inconscient |
 | Exhaustion | Épuisement |
+
+---
+
+## Self-test
+
+The following is a hand-transcribed, official-style D&D 5e 2024
+stat block for a low-CR humanoid skirmisher (generic content,
+written for this validator — not copied from any published book).
+Every field, every derived number, and every 2024 structural
+choice (Initiative line, saves folded into the ability table,
+merged Immunities line, optional Gear line, PB integrated in the
+CR line, no standalone PB line) is deliberately correct. **A
+conforming validator must declare this block format-compliant.**
+
+```markdown
+**Bramblefang Skirmisher**
+*Small Humanoid (Goblinoid), Neutral Evil*
+
+**AC** 13 (leather armor)  **Initiative** +2 (12)
+**HP** 7 (2d6)
+**Speed** 30 ft.
+
+| Ability | Score | Mod | Save |
+|---|---|---|---|
+| STR | 8  | -1 | -1 |
+| DEX | 14 | +2 | +4 |
+| CON | 10 | +0 | +0 |
+| INT | 10 | +0 | +0 |
+| WIS | 8  | -1 | -1 |
+| CHA | 8  | -1 | -1 |
+
+**Skills** Stealth +4 / **Gear** Shortbow, 10 arrows /
+**Senses** Darkvision 60 ft., Passive Perception 9 /
+**Languages** Common, Goblin / **CR** 1/4 (XP 50; PB +2)
+
+**Habitat** Forest, Hill
+**Treasure** None
+
+**Traits**
+**Skulking Ambush.** The skirmisher has Advantage on attack rolls
+against any creature it Surprises.
+
+**Actions**
+**Dagger.** *Melee Attack Roll:* +4, reach 5 ft. *Hit:* 4 (1d4 + 2)
+Piercing damage.
+```
+
+**Arithmetic provenance (verify before trusting the fixture):**
+
+- **Modifiers** — `(score − 10) / 2` floored: STR 8 → -1, DEX 14 →
+  +2, CON 10 → +0, INT 10 → +0, WIS 8 → -1, CHA 8 → -1.
+- **Saves** — only Dex is proficient: Dex +2 mod + PB +2 = +4.
+  Every other Save equals its ability mod alone (non-proficient),
+  per the merged Save-column rule above.
+- **Initiative** — Dex mod +2 → `Initiative +2 (12)` (10 + 2 = 12).
+- **Skill** — Stealth (proficient): Dex +2 + PB +2 = +4.
+- **Passive Perception** — 10 + Wis mod (-1), not proficient in
+  Perception = 9.
+- **HP** — 2d6, Con mod +0: (2 × 3.5) + (2 × 0) = 7.0, floored = 7.
+  Matches the displayed `HP 7 (2d6)`.
+- **AC** — leather armor base 11 + Dex mod +2 (no cap on leather)
+  = 13. Matches the displayed `AC 13 (leather armor)`.
+- **Attack bonus** — Dex +2 + PB +2 = +4. Matches `+4 to hit`.
+- **Damage** — 1d4 average 2.5 + Dex mod +2 = 4.5, floored = 4.
+  Matches the displayed `4 (1d4 + 2) Piercing damage`.
+- **PB for CR 1/4** — CR 0–4 bracket → PB +2. Matches `PB +2`.
+- **XP for CR 1/4** — standard CR→XP table value = 50. Matches
+  `XP 50`.
+
+**A note on Check 3 for this fixture.** Running the CR-math audit
+(`references/cr-math-2024.md`) on this block will show the
+expected low-CR deviation the provenance note above warns about:
+HP 7 sits in the DMG-2014 table's "CR 1/8" defensive band even
+though the block is correctly built as CR 1/4. That is the
+documented table limitation, not a defect in this fixture — the
+format, arithmetic, action-economy, and vocabulary checks (1, 2,
+4, 5) all pass cleanly; only the CR-math approximation in check 3
+under-predicts, exactly as flagged.

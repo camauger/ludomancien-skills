@@ -38,8 +38,8 @@ Une fois installés, les skills se déclenchent automatiquement quand tu décris
 | `settlement-toolkit-creator` | Toolkits de villages/villes (10-20 pages, lieux, PNJ, accroches, lore) |
 | `backgrounds` | Backgrounds D&D 5e 2024 au format PHB officiel |
 | `read-aloud-crafter` | Transformation de texte de jeu en narration immersive pour la table |
-| `monster-creator` | Monstres complets D&D 5e 2024 (stat block + lair actions + écologie + tactiques GM + plot hooks) — à l'unité, format Monster Manual |
-| `magic-item-creator` | Objets magiques custom D&D 5e 2024 — 8 catégories standards (Armor/Weapons/Potions/Rings/Rods/Scrolls/Staves/Wands/Wondrous), 5 raretés (Common→Legendary), format DMG complet (stat + lore + variants + plot hooks) |
+| `monster-creator` | Monstres complets D&D 5e 2024 (stat block + écologie + tactiques GM + plot hooks, avec lair actions Legacy 2014 en option pour CR 5+) — à l'unité, format Monster Manual |
+| `magic-item-creator` | Objets magiques custom D&D 5e 2024 — 9 catégories standards (Armor/Weapons/Potions/Rings/Rods/Scrolls/Staves/Wands/Wondrous), 5 raretés (Common→Legendary), format DMG complet (stat + lore + variants + plot hooks) |
 | `encounter-builder` | Encounters table-ready D&D 5e 2024 — 5 types (combat, social, exploration, chase, downtime), calibrage par party (XP budget, DCs, lead distance), terrain + objectifs alternatifs + livrables table (read-aloud + GM cheat sheet) |
 | `dungeon-creator` | Donjons complets D&D 5e 2024 — 3 échelles (5-room / small 10-15 / full 16-25), 5 patterns de layout (linéaire / branching / loop / hub-and-spoke / Jaquayed), 10 fonctions de salles, occupation factionnelle dynamique, pièges + hazards + theme through-line, ASCII map + room key + GM flow notes |
 | `spell-creator` | Sorts custom D&D 5e 2024 — tous niveaux (Cantrip → 9e), 8 écoles, toutes classes PHB 2024, format PHB officiel (niveau / école / temps d'incantation / portée / composantes / durée / classes + description + scaling + lore + plot hooks). Discipline Concentration, save vs attack roll, scaling cantrip et upcast |
@@ -49,18 +49,18 @@ Une fois installés, les skills se déclenchent automatiquement quand tu décris
 
 | Agent | Rôle |
 |---|---|
-| `scenario-architect` | Dialogue itératif pour concevoir un scénario *avant* de l'écrire. Sept stages (seed, tone & genre, antagonist & stakes, pillar mix & set pieces, structure pattern, key NPCs & locations, encounter shortlist), 2-4 questions par stage, détection de tensions cross-stage (genre vs antagonist, length vs scope, party level vs encounter). Produit un *Scenario Design Brief* Markdown prêt à passer à `scenario-writer` pour exécution |
+| `scenario-architect` | Dialogue itératif pour concevoir un scénario *avant* de l'écrire. Six stages (seed ; tone, genre & content boundaries ; antagonist & stakes ; structure pattern & pillar mix ; key NPCs & locations ; set pieces & encounter shortlist), 2-4 questions par stage, détection de tensions cross-stage (genre vs antagonist, length vs scope, party level vs encounter). Produit un *Scenario Design Brief* Markdown prêt à passer à `scenario-writer` pour exécution |
 | `bestiary-builder` | Orchestrateur de bestiaire cohérent (5-30 créatures). Designe un framework écologique (origine partagée, prédateurs-proies, niches non-redondantes, traits récurrents, tone keywords, anti-theme), planifie un roster validé avant génération, orchestre `monster-creator` par entrée avec framework + créatures voisines en contexte, audite cross-créature par batch (niche duplication, framework drift, CR distribution, trait conflict, encounter mix feasibility), optionnellement valide chaque stat block via `stat-block-validator`, assemble un bestiaire publication-ready (intro + créatures + diagramme prédateurs-proies + encounter tables tiered + appendix de traits récurrents) |
 
 ### `ttrpg-editorial` — Audit éditorial, playtest et mise en marché
 
 | Skill | Rôle |
 |---|---|
-| `ttrpg-supplement-reviewer` | Revue éditoriale 6 axes (writing, mechanics, table utility, structure, brand, verdict) |
+| `ttrpg-supplement-reviewer` | Revue éditoriale 7 axes (writing, mechanics, table utility, structure, brand, compliance, verdict) |
 | `ttrpg-cliche-buster` | Détection des clichés et alternatives créatives (FR/EN) |
 | `name-revision` | Remplacement des noms fantasy génériques générés par IA |
 | `editorial-tic-auditor` | Audit des tics récurrents dans la fiction long-form |
-| `ttrpg-playtest-orchestrator` | Playtest multi-passes (audit mécanique, simulation 4-5 personas, retours en voix, synthèse) — 5e 2024, OSR, PbtA, FitD |
+| `ttrpg-playtest-orchestrator` | Playtest multi-passes (audit mécanique, simulation 5 personas + Chaos en option, retours en voix, synthèse) — 5e 2024, OSR, PbtA, FitD |
 | `digital-product-evaluator` | Évaluation commerciale DriveThruRPG 4 axes (listing, pricing, visuels, positionnement) — modes pre-launch et post-launch |
 | `adventure-converter` | Conversion d'aventures et suppléments JDR entre systèmes : 5e 2014 → 5e 2024, 5e → PF2e, 5e → OSR (B/X, OSE, Shadowdark), 5e → narratif (PbtA/FitD notes). Audit source + matrice de conversion + livrable converti + notes GM |
 | `stat-block-validator` | Audit mécanique de stat blocks D&D 5e 2024 (format MM 2024, arithmétique, math CR offensive/défensive, action economy, vocabulaire 2024). Rapport de défauts avec sévérité et correctifs proposés. Pure validation, non-éditorial |
@@ -69,14 +69,14 @@ Une fois installés, les skills se déclenchent automatiquement quand tu décris
 
 | Agent | Rôle |
 |---|---|
-| `ttrpg-publication-director` | Orchestrateur full-pipeline draft → launch en 7 stages (Cliché → Mécanique → Style → Playtest → Éditorial → Conversion → Marché). Triage les skills à invoquer selon le type de produit et l'intent commercial, synthétise les findings cross-stage, produit un rapport unifié avec verdict de launch (Launch-Ready / Launch-Ready with Caveats / Conditional / Major Revision Required) et plan d'action priorisé |
+| `ttrpg-publication-director` | Orchestrateur full-pipeline draft → launch en 7 stages + Stage 5b (Cliché → Mécanique → Style → Playtest → Éditorial → Conformité → Conversion → Marché). Triage les skills à invoquer selon le type de produit et l'intent commercial, synthétise les findings cross-stage, produit un rapport unifié avec verdict de launch (Launch-Ready / Launch-Ready with Caveats / Conditional / Major Revision Required) et plan d'action priorisé |
 
 ### `ttrpg-tables` — Tables aléatoires
 
 | Skill | Rôle |
 |---|---|
-| `urban-d100-encounters` | Tables d100 par thème (combat, social, horreur, mystère, occulte, etc.) |
-| `random-encounter-creator` | Tables d100-d1000 tiered avec script Python d'orchestration |
+| `urban-d100-encounters` | Tables d100 par thème (combat, social, horreur, mystère, occulte, etc.) ; inclut le script Python d'orchestration et les références de variété/gabarits (rapatriés de `random-encounter-creator`) |
+| `random-encounter-creator` | **DEPRECATED** — fusionné dans `urban-d100-encounters`. Conservé pour compatibilité, ne pas déclencher pour du travail neuf |
 
 ### `ttrpg-print` — Production print
 
@@ -148,6 +148,17 @@ Le script vérifie que :
 - chaque `SKILL.md` a un frontmatter YAML valide avec `name` et `description`
 - chaque fichier d'agent (`<plugin>/agents/<nom>.md`) a un frontmatter YAML valide avec `name` et `description`, et le `name` correspond au nom de fichier
 - chaque skill listé dans un plugin existe physiquement sur le disque
+
+Ainsi que, plus récemment :
+
+- chaque `references/*.md` ou `scripts/*.py` cité dans un `SKILL.md` ou un fichier d'agent existe réellement sur le disque (référence fantôme = erreur)
+- chaque script Python livré dans un plugin compile (`py_compile`, sans laisser de `__pycache__`)
+- chaque token type-nom-de-skill entre backticks (`` `foo-bar` ``) correspond à un skill/agent/plugin connu de ce marketplace ou à la liste blanche externe documentée, sinon warning de référence fantôme possible
+- une `description` de plus de 1536 caractères est une **erreur** (au-delà de la limite de troncature de Claude Code), pas juste un warning
+
+Le script émet aussi des **warnings de fraîcheur** : un frontmatter `last-verified: YYYY-MM` vieux de plus de 6 mois (skills pinnés sur une plateforme tierce qui bouge vite — Midjourney, DriveThruRPG) déclenche un warning « stale platform knowledge » sans faire échouer le build.
+
+`scripts/validate.py` et toutes les suites `test_*.py` (dossier `scripts/` et scripts de skills individuels) tournent aussi en **CI** sur chaque push et pull request — voir `.github/workflows/validate.yml`.
 
 ## Versioning
 

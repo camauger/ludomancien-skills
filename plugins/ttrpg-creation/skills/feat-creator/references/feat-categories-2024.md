@@ -163,7 +163,7 @@ against long-term balance.
 | **Combat Prowess** | Once per turn, turn a missed melee attack into a hit |
 | **Dimensional Travel** | After Attack/Magic action, teleport 30 ft for free |
 | **Energy Resistance** | Resistance to 2 damage types + Reaction redirect |
-| **Fate** | d10 (add or subtract) on a nearby d20 Test, recharges on Initiative |
+| **Fate** | 2d4 (add or subtract) on a nearby d20 Test, recharges on Initiative |
 | **Fortitude** | +40 HP and regain HP when healing others |
 | **Irresistible Offense** | Ignore all resistance to Bludgeoning/Piercing/Slashing; crit = double extra |
 | **Recovery** | 1/day self-revive at half HP + dice pool self-heal |
@@ -177,7 +177,7 @@ against long-term balance.
 with a melee attack, hit instead. No save, no resource, no recharge —
 a standing rewrite of the d20. This is the offensive ceiling.
 
-**Dissection — Boon of Fate.** Reaction-flavored d10 swing on someone
+**Dissection — Boon of Fate.** Reaction-flavored 2d4 roll to add or subtract from someone
 else's d20 Test, recharging when you roll Initiative. The lesson: even
 at epic tier, *reactive narrative control* uses a recharge clock, not
 an unlimited toggle.

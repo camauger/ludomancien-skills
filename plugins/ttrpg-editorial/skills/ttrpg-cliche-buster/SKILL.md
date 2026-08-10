@@ -49,6 +49,8 @@ Répondre dans la langue de l'utilisateur. Si le contenu soumis est en anglais m
 **[Nom du cliché]** *(catégorie : Lieu / PNJ / Faction / Accroche / Monstre / Rencontre)*
 > Citation ou description de l'élément dans le texte
 
+**Sévérité :** [Critical / High / Medium / Low / Info — voir `../../references/output-contract.md`]
+
 **Pourquoi c'est un cliché :** [1-2 phrases]
 
 **Alternatives :**
@@ -69,6 +71,21 @@ Répéter le bloc pour chaque cliché identifié. S'il n'y a pas de clichés év
 - **1-3 clichés** : les traiter tous en détail.
 - **4+ clichés** : regrouper les moins importants, traiter les 3 plus lourds en profondeur.
 - Ne jamais lister plus de 6 clichés sans regroupement.
+
+### Métriques (obligatoire en mode AUDIT)
+
+Terminer tout audit par un bloc quantifié :
+
+```
+**cliche_density :** [n éléments flagués ÷ n éléments audités] = XX %
+**Répartition par sévérité :** Critical: n | High: n | Medium: n | Low: n | Info: n
+```
+
+Un « élément audité » est une unité de contenu distincte examinée (un PNJ, un lieu, une
+accroche, un monstre, une rencontre — voir la définition complète dans
+`../../references/output-contract.md`). La sévérité par cliché suit la même échelle : Critical
+(compromet la publication) / High (à corriger avant lancement) / Medium (à corriger si le temps
+le permet) / Low (optionnel) / Info (hommage assumé, contexte seulement — pas une correction).
 
 ---
 

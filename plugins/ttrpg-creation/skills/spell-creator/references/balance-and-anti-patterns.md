@@ -12,35 +12,35 @@ comparable. Deviating by more than ~20% requires a justifying
 tradeoff (longer casting time, costly material, smaller area,
 no scaling, etc.).
 
-### Single-target damage (Attack roll)
+### Single-target damage
 
 | Level | Damage | Reference |
 |---|---|---|
 | Cantrip | 1d10 (scales to 4d10) | Fire Bolt |
-| 1st | 4d6 piercing (Magic Missile = 3 × 1d4+1) | Magic Missile |
-| 2nd | 4d6 (Scorching Ray pattern) | Scorching Ray (3 × 2d6) |
-| 3rd | 6d6 in line | Lightning Bolt single targets in line |
-| 4th | 6d10 to one target (Greater Invisibility is utility) | Phantasmal Killer |
+| 1st | 3 × (1d4+1) force ≈10.5, auto-hit — no attack roll (Magic Missile); +1 dart per slot above 1st | Magic Missile |
+| 2nd | 6d6 across 3 separate attack rolls (2d6 per ray) | Scorching Ray (3 × 2d6) |
+| 3rd | 8d6 in line, Dex save (not attack roll — hits every target in the line) | Lightning Bolt |
+| 4th | 4d10 psychic per turn while frightened, no attack roll (Greater Invisibility is utility, not damage) | Phantasmal Killer |
 | 5th | 8d8 single target | Destructive Wave-tier |
 | 6th | 10d6+40 force damage | Disintegrate |
 | 7th | 7d8+30 necrotic | Finger of Death |
-| 8th | 12d6 | Sunburst single-target potential |
-| 9th | varies — capstone-tier | Meteor Swarm |
+| 8th | 12d6 (as a benchmark ceiling; Sunburst itself is AoE-only, no single-target version) | Sunburst-tier |
+| 9th | varies — capstone-tier | Power Word Kill |
 
 ### Area damage (Save half)
 
 | Level | Damage | Reference |
 |---|---|---|
 | Cantrip | 1d6–1d8 small AoE | Acid Splash |
-| 1st | 3d6 in 15-ft cube | Thunderwave |
-| 2nd | 4d6 in 15-ft cube | Shatter |
+| 1st | 2d8 in 15-ft cube | Thunderwave |
+| 2nd | 3d8 in 10-ft-radius sphere | Shatter |
 | 3rd | 8d6 in 20-ft sphere | Fireball |
-| 4th | 6d8 in 20-ft cylinder | Ice Storm |
+| 4th | 2d8 bludgeoning + 4d6 cold in 20-ft-radius, 40-ft-tall cylinder | Ice Storm |
 | 5th | 8d8 in 60-ft cone | Cone of Cold |
-| 6th | 8d6 chain | Chain Lightning |
-| 7th | 10d6+ in 30-ft sphere | Delayed Blast Fireball |
+| 6th | 10d8 per target, up to 4 targets (1 primary + 3 chained) | Chain Lightning |
+| 7th | 12d6 base in 20-ft sphere, growing the longer detonation is delayed | Delayed Blast Fireball |
 | 8th | 12d6 radiant | Sunburst |
-| 9th | 40d6 total split across 4 AoE | Meteor Swarm |
+| 9th | 20d6 fire + 20d6 bludgeoning per creature (a creature caught in overlapping spheres is affected only once — no doubling) | Meteor Swarm |
 
 **Calibration formula (rough):**
 - AoE = roughly 1.5× single-target damage at same level (because

@@ -4,6 +4,13 @@ A library of recurring magic-item property patterns in D&D 5e 2024.
 Use these as building blocks when designing custom items — most strong
 items combine 1–3 patterns from this library.
 
+> **Shared definitions** (conditions, damage types, recharge/rest
+> semantics, the CR → XP → PB table, the MM 2024 stat block layout,
+> and the 2024 deltas): see
+> `../../../references/5e-2024-baseline.md` — do not redefine here.
+> This file covers magic-item-specific property patterns and rarity
+> guidance built on top of those shared definitions.
+
 ---
 
 ## 1. Static Bonuses
@@ -28,7 +35,16 @@ Rarity by bonus:
 You have a +[1 / 2 / 3] bonus to AC while wearing this [armor/shield].
 ```
 
-Rarity by bonus:
+Body armor and shields follow **different** rarity ladders in the
+DMG 2024 — don't reuse the weapon progression for armor, and don't
+reuse the armor progression for shields.
+
+Rarity by bonus — **Armor** (body armor: light/medium/heavy):
+- +1: Rare
+- +2: Very Rare
+- +3: Legendary
+
+Rarity by bonus — **Shield**:
 - +1: Uncommon
 - +2: Rare
 - +3: Very Rare

@@ -181,26 +181,49 @@ missing damage type, "damage" without specification.
 
 ## Attack Syntax
 
-### Melee Weapon Attack
+**2024 canonical form.** Every attack — weapon or spell, melee or
+ranged — uses the unified "Attack Roll" phrasing. There is no
+separate "Spell Attack" label in 2024: a spell that makes an
+attack roll uses the same Melee/Ranged Attack Roll syntax as a
+weapon.
+
+### Melee Attack Roll
 
 ```
-[Weapon Name]. Melee Weapon Attack: +X to hit, reach 5 ft., one
-target. Hit: [average] ([die roll]) [damage type] damage.
+[Weapon or Spell Name]. Melee Attack Roll: +X, reach 5 ft. Hit:
+[average] ([die roll]) [damage type] damage.
 ```
 
-### Ranged Weapon Attack
+### Ranged Attack Roll
 
 ```
-[Weapon Name]. Ranged Weapon Attack: +X to hit, range 80/320 ft.,
-one target. Hit: [average] ([die roll]) [damage type] damage.
-```
-
-### Spell Attack
-
-```
-[Spell Name]. Spell Attack: +X to hit, range 60 ft., one target.
+[Weapon or Spell Name]. Ranged Attack Roll: +X, range 80/320 ft.
 Hit: [average] ([die roll]) [damage type] damage.
 ```
+
+### Melee or Ranged Attack Roll
+
+For weapons usable at reach or thrown/at range:
+
+```
+[Weapon Name]. Melee or Ranged Attack Roll: +X, reach 5 ft. or
+range 20/60 ft. Hit: [average] ([die roll]) [damage type] damage.
+```
+
+**2014 pattern — flag as legacy.** `Melee Weapon Attack:` is the
+single most identifiable 2014 tell in an attack block — flag it
+on sight. `Ranged Weapon Attack:` and `Spell Attack:` are the same
+era and must be flagged too.
+
+| 2014 (flag) | 2024 (correct) |
+|---|---|
+| `Melee Weapon Attack:` | `Melee Attack Roll:` |
+| `Ranged Weapon Attack:` | `Ranged Attack Roll:` |
+| `Spell Attack:` | `Melee Attack Roll:` or `Ranged Attack Roll:` (matching the spell's delivery — never a standalone "Spell Attack" label) |
+
+The 2014 forms also carry a "to hit" suffix and an explicit "one
+target" clause that 2024 drops — `+X to hit` becomes `+X`, and the
+default single-target case is implied rather than stated.
 
 ### Targeting Conventions
 
@@ -267,14 +290,20 @@ At will: [spell 1], [spell 2]
 
 ```
 ***Spellcasting.*** The [creature] is a Xth-level spellcaster. Its
-spellcasting ability is [Ability] (spell save DC X, +X to hit with
-spell attacks). The [creature] has the following spells prepared:
+spellcasting ability is [Ability] (spell save DC X). The [creature]
+has the following spells prepared:
 
 Cantrips (at will): [list]
 1st level (X slots): [list]
 2nd level (X slots): [list]
 ...
 ```
+
+Same rule as Innate/Spell-like Abilities above: no "+X to hit with
+spell attacks" in the trait text — that clause is a 2014 tell (see
+Attack Syntax). A prepared spell that makes an attack roll gets its
+own `Melee Attack Roll:` / `Ranged Attack Roll:` action entry with its
+own `+X`.
 
 ---
 
@@ -291,6 +320,10 @@ Cantrips (at will): [list]
 | "advantage on Wisdom (Perception) checks" | "advantage on Perception checks" | Streamlined |
 | "Speed 30 ft" | "Speed 30 ft." (with period) | Format standard |
 | Damage type lowercase | Damage type Capitalized | 2024 standard |
+| Melee Weapon Attack: | Melee Attack Roll: | 2024 unified attack-roll phrasing; single most identifiable 2014 tell |
+| Ranged Weapon Attack: | Ranged Attack Roll: | 2024 unified attack-roll phrasing |
+| Spell Attack: | Melee Attack Roll: / Ranged Attack Roll: | 2024 folds spell attacks into the same weapon-attack forms; no standalone "Spell Attack" label |
+| ALL-CAPS section headers (ACTIONS, LEGENDARY ACTIONS, etc.) | Bold title case (**Actions**, **Legendary Actions**, etc.) | monster-creator's canonical convention |
 
 ### Vocabulary Drift from Free-Form to MM-Standard
 
@@ -326,6 +359,10 @@ Cantrips (at will): [list]
 | Recharge | Recharge |
 | Recharge after a Long Rest | Recharge après un Repos long |
 | Saving Throw | Jet de sauvegarde |
+| Melee Attack Roll: | Jet d'attaque au corps à corps : |
+| Ranged Attack Roll: | Jet d'attaque à distance : |
+| Melee or Ranged Attack Roll: | Jet d'attaque au corps à corps ou à distance : |
+| Hit: | Touché : |
 | Damage | Dégâts |
 | Damage Resistance | Résistance aux dégâts |
 | Damage Immunity | Immunité aux dégâts |
@@ -370,11 +407,25 @@ Cantrips (at will): [list]
 | Slashing damage | Dégâts tranchants |
 | Thunder damage | Dégâts de tonnerre |
 
-### Attack syntax in French
+### Attack syntax in French — 2024
 
+```
+[Nom de l'arme]. Jet d'attaque au corps à corps : +X, allonge 1,5 m.
+Touché : Y (Zd6+W) dégâts tranchants.
+```
+
+(Allonge = reach; touché = hit.) Like the English form, 2024 drops the
+"au toucher" ("to hit") suffix and the explicit "une cible" ("one
+target") clause — the attack-bonus number stands alone, and single-
+target is implied.
+
+**2014 pattern — flag as legacy.** The pre-2024 French form keeps both
+of those:
 ```
 [Nom de l'arme]. Attaque d'arme au corps à corps : +X au toucher,
 allonge 1,5 m, une cible. Touché : Y (Zd6+W) dégâts tranchants.
 ```
-
-(Allonge = reach; au toucher = to hit; touché = hit)
+`Attaque d'arme au corps à corps :` (and its ranged counterpart
+`Attaque d'arme à distance :`) is the French equivalent of the
+`Melee Weapon Attack:` 2014 tell — flag it on sight, same as the
+English form.

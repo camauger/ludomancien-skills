@@ -12,8 +12,8 @@ Création de contenu JDR : PNJ, factions, scénarios, settlements, monstres, obj
 | `settlement-toolkit-creator` | Toolkits de villages/villes (10-20 pages, lieux, PNJ, accroches, lore) |
 | `backgrounds` | Backgrounds D&D 5e 2024 au format PHB officiel |
 | `read-aloud-crafter` | Transformation de texte de jeu en narration immersive pour la table |
-| `monster-creator` | Monstres complets D&D 5e 2024 (stat block + lair actions + écologie + tactiques GM + plot hooks), format Monster Manual |
-| `magic-item-creator` | Objets magiques custom D&D 5e 2024 — 8 catégories, 5 raretés, format DMG complet |
+| `monster-creator` | Monstres complets D&D 5e 2024 (stat block + écologie + tactiques GM + plot hooks, avec lair actions Legacy 2014 en option pour CR 5+), format Monster Manual |
+| `magic-item-creator` | Objets magiques custom D&D 5e 2024 — 9 catégories, 5 raretés, format DMG complet |
 | `encounter-builder` | Encounters table-ready D&D 5e 2024 — 5 types (combat, social, exploration, chase, downtime), calibrage par party, terrain + objectifs alternatifs + livrables table |
 | `dungeon-creator` | Donjons complets — 3 échelles (5-room / small 10-15 / full 16-25), 5 patterns de layout, ASCII map + room key + GM flow notes |
 | `spell-creator` | Sorts custom D&D 5e 2024 — tous niveaux (Cantrip → 9e), 8 écoles, toutes classes PHB 2024, format PHB officiel |
@@ -23,7 +23,7 @@ Création de contenu JDR : PNJ, factions, scénarios, settlements, monstres, obj
 
 | Agent | Rôle |
 |---|---|
-| `scenario-architect` | Dialogue itératif pour concevoir un scénario *avant* de l'écrire. Sept stages (seed, tone & genre, antagonist & stakes, pillar mix & set pieces, structure pattern, key NPCs & locations, encounter shortlist), 2-4 questions par stage, détection de tensions cross-stage. Produit un *Scenario Design Brief* Markdown prêt à passer à `scenario-writer`. À utiliser quand tu pars d'une idée vague ; à ne pas utiliser si tu as déjà un design complet (invoque `scenario-writer` directement) |
+| `scenario-architect` | Dialogue itératif pour concevoir un scénario *avant* de l'écrire. Six stages (seed ; tone, genre & content boundaries ; antagonist & stakes ; structure pattern & pillar mix ; key NPCs & locations ; set pieces & encounter shortlist), 2-4 questions par stage, détection de tensions cross-stage. Produit un *Scenario Design Brief* Markdown prêt à passer à `scenario-writer`. À utiliser quand tu pars d'une idée vague ; à ne pas utiliser si tu as déjà un design complet (invoque `scenario-writer` directement) |
 | `bestiary-builder` | Orchestrateur de bestiaire cohérent (5-30 créatures). Designe un framework écologique (origine partagée, prédateurs-proies, niches non-redondantes, traits récurrents), planifie le roster, orchestre `monster-creator` par entrée avec le framework en contexte, audite cross-créature par batch (niche duplication, framework drift, CR distribution, encounter mix), optionnellement valide via `stat-block-validator`, assemble un bestiaire publication-ready (intro + créatures + diagramme prédateurs-proies + encounter tables). À utiliser pour un *set* de créatures ; pour un seul monstre, invoque `monster-creator` directement |
 
 ## Quand utiliser quoi

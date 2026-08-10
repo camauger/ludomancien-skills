@@ -1,6 +1,7 @@
 ---
 skill: <nom-du-skill-ou-agent>
 plugin: <ttrpg-creation | ttrpg-editorial | ttrpg-tables | ttrpg-print | jdr-fr>
+plugin-version: <version du plugin au moment de la génération — voir plugins/<plugin>/.claude-plugin/plugin.json>
 date: YYYY-MM-DD
 prompt: |
   <le prompt ou la demande qui a généré ce contenu, tel que formulé à Claude>

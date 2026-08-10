@@ -12,6 +12,10 @@ Draw from underused historical and regional sources:
 
 ### Underused Language Pools
 - **Breton/Welsh**: Maret, Gwenvred, Yannig, Konan, Herve, Nolwenn
+  *(Nolwenn ends in -wenn — see `banned-names.md` → Banned Patterns →
+  Suffixes to Avoid → Exception: an attested real name from this pool
+  is not banned merely for sharing a letter pattern with a synthesized
+  fantasy suffix.)*
 - **Basque**: Iker, Eneko, Amaia, Irati, Koldo, Ainhoa
 - **Georgian**: Tamar, Nino, Giorgi, Vakhtang, Levan, Ketevan
 - **Finnish**: Väinö, Aino, Toivo, Ilmari, Lempi, Kauko

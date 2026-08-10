@@ -4,9 +4,14 @@ Random Encounter Table Generator
 Generates large-scale encounter tables for dark fantasy cities using the Anthropic API.
 
 Usage:
-    python generate_encounters.py --size 100 --output encounters.md
-    python generate_encounters.py --size 200 --focus "docks, night" --tone "high horror"
-    python generate_encounters.py --config config.json
+    python generate_encounters.py --size 100 --output encounters.md --model <model-id>
+    python generate_encounters.py --size 200 --focus "docks, night" --tone "high horror" --model <model-id>
+    python generate_encounters.py --config config.json --model <model-id>
+
+    --model is required (no dated default is hard-coded) — pass the
+    current Claude model id. If using --config, the JSON file may
+    supply "model" instead; --model is still parsed but ignored in
+    that branch.
 
 Requirements:
     pip install anthropic
@@ -38,7 +43,15 @@ except ImportError:
 
 @dataclass
 class TableConfig:
-    """Configuration for encounter table generation."""
+    """Configuration for encounter table generation.
+
+    `model` has no default: the caller (CLI or --config JSON) must
+    always name the Claude model explicitly. A hard-coded dated default
+    silently goes stale as models are deprecated — see --model in
+    parse_args(). It is listed first because dataclass fields without a
+    default must precede fields that have one.
+    """
+    model: str
     size: int = 100
     output: str = "encounters.md"
     table_name: str = "Urban Encounters"
@@ -86,9 +99,8 @@ class TableConfig:
     # Tone adjustments
     horror_multiplier: float = 1.0  # 1.5 = 50% more horror
     danger_multiplier: float = 1.0  # 0.5 = 50% less danger
-    
+
     # API settings
-    model: str = "claude-sonnet-4-20250514"
     max_retries: int = 3
 
 
@@ -110,7 +122,7 @@ class VarietyTracker:
     def add_encounter(self, encounter_text: str):
         """Extract and track elements from an encounter."""
         text_lower = encounter_text.lower()
-        
+
         # Track NPC types
         npc_patterns = [
             "beggar", "merchant", "guard", "noble", "priest", "sailor",
@@ -118,26 +130,32 @@ class VarietyTracker:
             "artisan", "drunk", "prostitute", "cultist", "monk"
         ]
         for npc in npc_patterns:
-            if npc in text_lower:
+            if self._word_present(npc, text_lower):
                 self._add_to_list(self.recent_npcs, npc)
-        
+
         # Track creatures
         creature_patterns = [
             "rat", "cat", "dog", "crow", "raven", "spider", "snake",
             "horse", "mule", "pig", "chicken", "undead", "ghost"
         ]
         for creature in creature_patterns:
-            if creature in text_lower:
+            if self._word_present(creature, text_lower):
                 self._add_to_list(self.recent_creatures, creature)
-        
+
         # Track weather/atmosphere
         weather_patterns = [
             "fog", "rain", "thunder", "wind", "cold", "heat", "mist",
             "storm", "lightning", "snow", "ice"
         ]
         for weather in weather_patterns:
-            if weather in text_lower:
+            if self._word_present(weather, text_lower):
                 self._add_to_list(self.recent_weather, weather)
+
+    @staticmethod
+    def _word_present(word: str, text_lower: str) -> bool:
+        """Whole-word match so short tokens (e.g. "man", "cat") don't
+        false-positive inside unrelated words ("woman", "cattle")."""
+        return re.search(r'\b' + re.escape(word) + r'\b', text_lower) is not None
     
     def _add_to_list(self, lst: list, item: str):
         """Add item to tracking list, maintaining window size."""
@@ -240,9 +258,15 @@ class PromptBuilder:
 You create evocative, atmospheric encounters for random tables.
 
 CRITICAL RULES:
-1. Never use proper nouns or specific names. Use generic references:
+1. Named NPCs are encouraged, not forbidden. Give any NPC who carries a
+   scene's stakes (the ● field in Tier 2-3 entries) a concrete personal
+   name — not a generic title. Avoid real-world names (no "Marcus",
+   "Sarah") and invented copyrighted names; invent fantasy-appropriate
+   names instead:
+   - "Maren Koss, a Syndicate collector" not "a debt collector"
+   - "Sister Vael refuses to open the cellar" not "the matron refuses"
+   Institutions still use generic anchors, not invented proper nouns:
    - "the Guard" not "the City Watch of Valdris"
-   - "a guard captain" not "Captain Marcus"
    - "the Temple" not "the Temple of Khor"
    - "the Syndicate" not "the Black Hand"
 
@@ -261,20 +285,36 @@ CRITICAL RULES:
         targets: dict,
         tracker: VarietyTracker,
         batch_number: int,
-        config: TableConfig
+        config: TableConfig,
+        generated_so_far: Optional[list[dict]] = None
     ) -> str:
         """Build prompt for generating a batch of encounters."""
-        
-        # Determine what this batch needs
-        batch_specs = self._calculate_batch_specs(batch_size, targets, batch_number, config)
-        
+
+        # Determine what this batch needs, derived from how much of each
+        # target has already been generated (not fixed ratios).
+        batch_specs = self._calculate_batch_specs(
+            batch_size, targets, batch_number, config, generated_so_far or []
+        )
+
+        focus_lines = []
+        if config.focus_district:
+            focus_lines.append(
+                f"- **District focus:** bias entries toward **{config.focus_district}** "
+                "more heavily than the default district spread; other districts may still appear."
+            )
+        if config.focus_time:
+            focus_lines.append(f"- **Time focus:** bias entries toward **{config.focus_time}**.")
+        if config.focus_type:
+            focus_lines.append(f"- **Type focus:** bias entries toward the **{config.focus_type}** type.")
+        focus_block = ("\n**FOCUS:**\n" + "\n".join(focus_lines) + "\n") if focus_lines else ""
+
         prompt = f"""Generate exactly {batch_size} dark fantasy urban encounters.
 
 **BATCH SPECIFICATIONS:**
 {self._format_specs(batch_specs)}
 
 **DISTRICTS TO USE:** {', '.join(config.districts)}
-
+{focus_block}
 **OUTPUT FORMAT:**
 Return a JSON array with exactly {batch_size} objects:
 ```json
@@ -313,42 +353,88 @@ Generate the encounters now. Return ONLY the JSON array."""
         batch_size: int,
         targets: dict,
         batch_number: int,
-        config: TableConfig
+        config: TableConfig,
+        generated_so_far: list[dict]
     ) -> dict:
-        """Calculate specifications for this batch."""
-        # Simplified: distribute evenly with some randomization
-        specs = {
-            "tier1": int(batch_size * 0.6),
-            "tier2": int(batch_size * 0.3),
-            "tier3": batch_size - int(batch_size * 0.6) - int(batch_size * 0.3),
-            "types": {},
-            "times": {},
-            "dangers": {}
+        """Calculate specifications for this batch.
+
+        Batch ratios are derived from each category's REMAINING target
+        (target count minus how many of that category have already been
+        generated across previous batches), not fixed percentages. Once a
+        category's target is met, this batch stops requesting more of it
+        and shifts weight to whatever is still short — this is what makes
+        `targets` (and the running `generated_so_far` tally) load-bearing
+        rather than decorative.
+        """
+        tier_so_far = {"tier1": 0, "tier2": 0, "tier3": 0}
+        type_so_far = {t: 0 for t in targets.get("types", {})}
+        time_so_far = {t: 0 for t in targets.get("times", {})}
+        danger_so_far = {d: 0 for d in targets.get("dangers", {})}
+
+        for enc in generated_so_far:
+            tier_key = f"tier{enc.get('tier')}"
+            if tier_key in tier_so_far:
+                tier_so_far[tier_key] += 1
+            enc_type = enc.get("type")
+            if enc_type in type_so_far:
+                type_so_far[enc_type] += 1
+            enc_time = enc.get("time")
+            if enc_time in time_so_far:
+                time_so_far[enc_time] += 1
+            enc_danger = enc.get("danger")
+            if enc_danger in danger_so_far:
+                danger_so_far[enc_danger] += 1
+
+        tier_alloc = self._allocate_by_remaining(batch_size, targets.get("tiers", {}), tier_so_far)
+        type_alloc = self._allocate_by_remaining(batch_size, targets.get("types", {}), type_so_far)
+        time_alloc = self._allocate_by_remaining(batch_size, targets.get("times", {}), time_so_far)
+        danger_alloc = self._allocate_by_remaining(batch_size, targets.get("dangers", {}), danger_so_far)
+
+        return {
+            "tier1": tier_alloc.get("tier1", 0),
+            "tier2": tier_alloc.get("tier2", 0),
+            "tier3": tier_alloc.get("tier3", 0),
+            "types": type_alloc,
+            "times": time_alloc,
+            "dangers": danger_alloc,
         }
-        
-        # Distribute types
-        type_count = batch_size // len(config.type_distribution)
-        for t in config.type_distribution:
-            specs["types"][t] = type_count
-        
-        # Distribute times
-        specs["times"] = {
-            "Day": int(batch_size * 0.4),
-            "Night": int(batch_size * 0.35),
-            "Dawn": int(batch_size * 0.1),
-            "Dusk": int(batch_size * 0.15)
-        }
-        
-        # Distribute dangers
-        specs["dangers"] = {
-            "None": int(batch_size * 0.4),
-            "Low": int(batch_size * 0.3),
-            "Medium": int(batch_size * 0.2),
-            "High": int(batch_size * 0.1)
-        }
-        
-        return specs
-    
+
+    @staticmethod
+    def _allocate_by_remaining(batch_size: int, target_counts: dict, counts_so_far: dict) -> dict:
+        """Split `batch_size` across the keys of `target_counts`,
+        proportional to each key's REMAINING need (target - so_far).
+
+        Falls back to proportional-to-target if every category's target
+        is already met or exceeded (avoids a divide-by-zero collapse to
+        an empty/uniform allocation once distribution targets are hit).
+        """
+        if not target_counts:
+            return {}
+
+        remaining = {k: max(0, target_counts.get(k, 0) - counts_so_far.get(k, 0)) for k in target_counts}
+        total_remaining = sum(remaining.values())
+
+        if total_remaining > 0:
+            weights = {k: remaining[k] / total_remaining for k in target_counts}
+        else:
+            total_target = sum(target_counts.values()) or 1
+            weights = {k: target_counts.get(k, 0) / total_target for k in target_counts}
+
+        allocation = {k: int(batch_size * w) for k, w in weights.items()}
+
+        # Distribute rounding leftover to the categories with the
+        # greatest remaining need first, so totals still sum to batch_size.
+        leftover = batch_size - sum(allocation.values())
+        if leftover > 0:
+            order = sorted(target_counts.keys(), key=lambda k: remaining.get(k, 0), reverse=True)
+            for k in order:
+                if leftover <= 0:
+                    break
+                allocation[k] += 1
+                leftover -= 1
+
+        return allocation
+
     def _format_specs(self, specs: dict) -> str:
         """Format specifications for prompt."""
         lines = []
@@ -392,8 +478,8 @@ class EncounterGenerator:
                 break
             
             print(f"\nBatch {batch_num + 1}/{num_batches} ({batch_size} encounters)...")
-            
-            batch = self._generate_batch(batch_size, targets, batch_num)
+
+            batch = self._generate_batch(batch_size, targets, batch_num, self.encounters)
             self.encounters.extend(batch)
             
             # Update tracker
@@ -404,17 +490,25 @@ class EncounterGenerator:
         
         return self.encounters
     
-    def _generate_batch(self, batch_size: int, targets: dict, batch_num: int) -> list[dict]:
+    def _generate_batch(
+        self, batch_size: int, targets: dict, batch_num: int, generated_so_far: list[dict]
+    ) -> list[dict]:
         """Generate a single batch of encounters."""
         prompt = self.prompt_builder.build_batch_prompt(
-            batch_size, targets, self.tracker, batch_num, self.config
+            batch_size, targets, self.tracker, batch_num, self.config, generated_so_far
         )
-        
+
         for attempt in range(self.config.max_retries):
             try:
+                # max_tokens=16000: batches can include Tier 3 mini-scenes
+                # (2-3 paragraphs each), so the previous 4096 ceiling could
+                # truncate a full batch's JSON mid-array. Batch size is
+                # left at its existing default (20); raising max_tokens
+                # was chosen over shrinking batch size to avoid doubling
+                # the number of API calls (and retries) for large tables.
                 response = self.client.messages.create(
                     model=self.config.model,
-                    max_tokens=4096,
+                    max_tokens=16000,
                     system=PromptBuilder.SYSTEM_PROMPT,
                     messages=[{"role": "user", "content": prompt}]
                 )
@@ -513,6 +607,63 @@ class OutputFormatter:
 
 
 # =============================================================================
+# Post-generation anti-tic checks (SKILL.md section 7.7)
+# =============================================================================
+
+def run_post_generation_checks(markdown: str) -> None:
+    """Run the section 7.7 anti-tic checks (check_injection.py,
+    check_sensory_match.py) against the generated Markdown.
+
+    This script's own output uses the legacy Roll/Type/District/Time/
+    Danger/Encounter table (section 10, "Known taxonomy gap"), not the
+    seven-field ►◈●→◆◇∞ format those checks parse (section 6). On
+    unconverted output this is a documented no-op: parse_entries()
+    finds zero entries and the function says so. It is wired in here
+    (rather than left as a manual step) so the checks run automatically
+    the moment output *is* reformatted into the seven-field spec —
+    nothing else needs to change to start getting real coverage.
+    Neither check's exit code affects this script's own exit code:
+    they are a post-generation report, not a gate on save.
+    """
+    import check_injection
+    import check_sensory_match
+
+    # Field symbols (►◈●→◆◇∞) and the ↔ separator below fall outside
+    # Windows' default console codepage (cp1252); reconfigure stdout to
+    # UTF-8 so this doesn't crash on a plain Windows terminal. Mirrors
+    # the same guard in check_injection.main() / check_sensory_match.main().
+    try:
+        sys.stdout.reconfigure(encoding="utf-8")
+    except (AttributeError, ValueError):
+        pass
+
+    entries = check_injection.parse_entries(markdown)
+    if not entries:
+        print(
+            "\nPost-generation anti-tic checks (section 7.7): 0 seven-field "
+            "entries found in the generated output (expected — this "
+            "script emits the legacy table format; see section 10). "
+            "Reformat into the seven-field spec (section 6) before "
+            "running these checks for real."
+        )
+        return
+
+    print(
+        f"\nRunning post-generation anti-tic checks on {len(entries)} "
+        "entries (SKILL.md section 7.7)..."
+    )
+
+    # Reuse each check module's own report formatter (rather than
+    # re-implementing the print layout here) so a format change only
+    # needs one edit, in the module, not a second copy in this script.
+    injection_violations = check_injection.find_gossip_injections(entries)
+    print(check_injection.format_violation_report(injection_violations, len(entries)))
+
+    sensory_mismatches = check_sensory_match.find_sensory_mismatches(entries)
+    print(check_sensory_match.format_mismatch_report(sensory_mismatches, len(entries)))
+
+
+# =============================================================================
 # CLI
 # =============================================================================
 
@@ -564,8 +715,11 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--model",
         type=str,
-        default="claude-sonnet-4-20250514",
-        help="Claude model to use"
+        required=True,
+        help="Claude model to use (required; no default — hard-coded "
+             "dated model defaults go stale as models are deprecated). "
+             "See https://docs.anthropic.com/en/docs/about-claude/models "
+             "for current model IDs."
     )
     
     parser.add_argument(
@@ -645,13 +799,15 @@ def main():
     output_path = Path(config.output)
     output_path.write_text(markdown, encoding="utf-8")
     print(f"\nMarkdown saved to: {output_path}")
-    
+
     if args.json:
         json_path = output_path.with_suffix(".json")
         json_path.write_text(formatter.format_json(encounters), encoding="utf-8")
         print(f"JSON saved to: {json_path}")
-    
+
     print(f"\nGeneration complete! {len(encounters)} encounters created.")
+
+    run_post_generation_checks(markdown)
 
 
 if __name__ == "__main__":

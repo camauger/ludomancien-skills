@@ -17,12 +17,11 @@ D&D 5e stat block frameworks at different complexity levels. Choose tier based o
 
 ```
 # Mira the Baker
-*Medium humanoid (human), neutral good*
+*Medium Humanoid, Neutral Good*
 
-**Skills** Insight +3, Persuasion +4
-**Languages** Common, Dwarvish
+**Skills** Insight +3, Persuasion +4 / **Languages** Common, Dwarvish
 
-### Traits
+**Traits**
 **Local Gossip.** Mira has advantage on Intelligence checks to recall 
 information about local events and residents.
 
@@ -37,44 +36,47 @@ has developed loyal customer base.
 **Use for:** Quest givers, allies, recurring characters, social encounters
 
 **Include:**
-- Full stat block header (AC, HP, Speed)
-- Ability scores
-- Relevant saving throws and skills
+- Full stat block header (AC, Initiative, HP, Speed)
+- Ability table with Mod and Save columns integrated (no separate
+  Saving Throws line)
 - 2-3 traits that support their role
 - 1-2 social abilities
 - Basic combat actions if needed
-- Proficiency bonus
+- CR line with integrated proficiency bonus
 
 **Example:**
 
 ```
 # Magistrate Vorn
-*Medium humanoid (human), lawful neutral*
+*Medium Humanoid, Lawful Neutral*
 
-**Armor Class** 12 (fine clothing)
-**Hit Points** 27 (6d8)
+**AC** 12 (fine clothing)  **Initiative** +1 (11)
+**HP** 27 (6d8)
 **Speed** 30 ft.
 
-| STR | DEX | CON | INT | WIS | CHA |
-|:---:|:---:|:---:|:---:|:---:|:---:|
-| 10 (+0) | 12 (+1) | 10 (+0) | 16 (+3) | 14 (+2) | 15 (+2) |
+| Ability | Score | Mod | Save |
+|---|---|---|---|
+| STR | 10 | +0 | +0 |
+| DEX | 12 | +1 | +1 |
+| CON | 10 | +0 | +0 |
+| INT | 16 | +3 | +5 |
+| WIS | 14 | +2 | +4 |
+| CHA | 15 | +2 | +2 |
 
-**Saving Throws** Int +5, Wis +4
-**Skills** Insight +6, Intimidation +4, Persuasion +6, History +5
-**Senses** Passive Perception 12
-**Languages** Common, Elvish, Draconic
-**Challenge** 1 (200 XP) - Proficiency Bonus +2
+**Skills** Insight +6, Intimidation +4, Persuasion +6, History +5 /
+**Senses** Passive Perception 12 / **Languages** Common, Elvish, Draconic /
+**CR** 1 (XP 200; PB +2)
 
-### Traits
+**Traits**
 **Legal Authority.** Magistrate Vorn can issue arrest warrants and has 
 advantage on Charisma checks when dealing with city officials.
 
 **Burden of Guilt.** Vorn takes bribes but suffers for it. He has 
 disadvantage on Wisdom saves against effects that exploit guilt or shame.
 
-### Actions
-**Rapier.** Melee Weapon Attack: +3 to hit, reach 5 ft., one target.
-Hit: 5 (1d8 + 1) piercing damage.
+**Actions**
+**Rapier.** *Melee Attack Roll:* +3, reach 5 ft. *Hit:* 5 (1d8 + 1)
+piercing damage.
 
 **Call for Guards.** Vorn summons 1d4 guards who arrive in 1d4 rounds.
 ```
@@ -87,58 +89,68 @@ Hit: 5 (1d8 + 1) piercing damage.
 
 **Include:**
 - Complete stat block with all defenses
-- Full ability array
-- Condition immunities/resistances where appropriate
+- Full ability table with Mod and Save columns integrated (no separate
+  Saving Throws line)
+- Resistances and a single merged Immunities line (damage types, then
+  conditions) where appropriate
 - 3-5 traits that define their capabilities
 - Multiple action options
 - Bonus actions
 - Reactions
-- Legendary actions if appropriate (CR 5+)
-- Equipment list
+- Legendary actions only if the NPC is built as a solo boss fight —
+  this is a narrative-role call, not a CR 5+ threshold
+- Gear line (merged into the stat block header) for notable equipment
 
 **Example Structure:**
 
 ```
 # [Name]
-*[Size] [type], [alignment]*
+*[Size] [Type] ([tags]), [Alignment]*
 
-**Armor Class** [number] ([armor type/explanation])
-**Hit Points** [number] ([hit dice calculation])
+**AC** [number] ([armor type/explanation])  **Initiative** +[X] ([10+X])
+**HP** [number] ([hit dice calculation])
 **Speed** [speed]
 
-| STR | DEX | CON | INT | WIS | CHA |
-|:---:|:---:|:---:|:---:|:---:|:---:|
-| X (+X) | X (+X) | X (+X) | X (+X) | X (+X) | X (+X) |
+| Ability | Score | Mod | Save |
+|---|---|---|---|
+| STR | XX | +X | +X |
+| DEX | XX | +X | +X |
+| CON | XX | +X | +X |
+| INT | XX | +X | +X |
+| WIS | XX | +X | +X |
+| CHA | XX | +X | +X |
 
-**Saving Throws** [list with bonuses]
-**Skills** [list with bonuses]
-**Damage Resistances** [if any]
-**Damage Immunities** [if any]
-**Condition Immunities** [if any]
-**Senses** [vision types], Passive Perception [number]
-**Languages** [list]
-**Challenge** [number] ([XP]) - Proficiency Bonus +[number]
+**Skills** [list with bonuses] / **Resistances** [damage types, if any] /
+**Immunities** [damage types, then conditions — one merged line, if any] /
+**Gear** [equipment carried, if any] / **Senses** [vision types],
+Passive Perception [number] / **Languages** [list] /
+**CR** [value] (XP [value]; PB +[value])
 
-### Traits
+**Traits**
 [3-5 defining mechanical traits]
 
-### Actions
+**Actions**
 **Multiattack.** [if appropriate]
-[2-4 combat actions]
+[2-4 combat actions, using *Melee/Ranged Attack Roll:* or a saving
+throw block — see monster-creator's Stat block layout section]
 
-### Bonus Actions
+**Bonus Actions** (if any)
 [1-2 bonus actions if appropriate]
 
-### Reactions
+**Reactions** (if any)
 [1-2 reactions if appropriate]
 
-### Legendary Actions (if CR 5+)
+**Legendary Actions** (only for NPCs built as solo boss fights)
 [Name] can take 3 legendary actions, choosing from below...
 [2-3 legendary action options]
-
-### Equipment
-[Relevant gear, magic items]
 ```
+
+Only include a field line (**Skills**, **Resistances**, **Immunities**,
+**Gear**) when the NPC actually has something for it — never emit an
+empty field line. Never use 2014-style attack-roll phrasing, a
+standalone Saving Throws line, or separate damage/condition immunity
+lines — see monster-creator's SKILL.md ("Stat block layout" section,
+"Forbidden 2014 syntax") for the full list.
 
 ---
 
@@ -150,7 +162,7 @@ Hit: 5 (1d8 + 1) piercing damage.
 
 ```
 **Spellcasting.** [Name] is a [level]th-level cleric. Their spellcasting 
-ability is Wisdom (spell save DC [number], +[number] to hit with spell attacks). 
+ability is Wisdom (spell save DC [number]). 
 They have the following cleric spells prepared:
 
 - Cantrips (at will): [list]
@@ -158,6 +170,13 @@ They have the following cleric spells prepared:
 - 2nd level ([slots] slots): [list]
 [etc.]
 ```
+
+2024 syntax: the trait states only the save DC, no "+[number] to hit
+with spell attacks" suffix (that's the 2014 form). A prepared spell
+that makes an attack roll (e.g. Sacred Flame is save-based, but
+Guiding Bolt or a cantrip attack spell is not) gets its own action
+entry with `Melee Attack Roll:` / `Ranged Attack Roll:` and its own
+`+[number]`, same as monster-creator's convention.
 
 **Choosing Spells:**
 - Match spells to character concept and role
@@ -206,7 +225,8 @@ Same format but note:
 - AC: 15-19
 - 3-5 special abilities
 - Multiattack likely
-- Legendary actions possible
+- Legendary actions if built as a solo boss fight (not a default at
+  this CR)
 
 **CR 11+:** Epic threats, major campaign villains
 - HP: 200+
@@ -215,7 +235,7 @@ Same format but note:
 - AC: 17-22
 - 4-6 special abilities
 - Multiattack standard
-- Legendary actions recommended
+- Legendary actions recommended when the NPC is a solo boss fight
 - Lair actions if appropriate
 
 ---
@@ -289,17 +309,12 @@ in a favor from a city official, gaining information or minor assistance.
 
 ## Balancing Guidelines
 
-**Offensive CR = (Average Damage per Round × 3) ÷ 2**
-- Round 1: Strongest attack
-- Round 2: Typical attack
-- Round 3: Weakest attack
-- Average these, multiply by 3, divide by 2
+Don't reverse-engineer CR from an ad hoc formula — for CR math, follow
+`monster-creator`'s cr-design-protocol; validate any table-facing stat
+block with `stat-block-validator`.
 
-**Defensive CR = Hit Points ÷ Expected Damage per Level**
-- Adjust for AC (higher AC = effectively more HP)
-- Adjust for resistances/immunities
-
-**Final CR = (Offensive CR + Defensive CR) ÷ 2**
+Qualitative adjustments still apply on top of that benchmark-driven
+process:
 
 Adjust up for:
 - Multiple powerful abilities
@@ -319,6 +334,7 @@ Adjust down for:
 **Just name-dropped once?** → Tier 1 (or just description)
 **Appears 2-3 times, social role?** → Tier 2
 **Central to quest/arc, combat likely?** → Tier 3
-**Campaign-level importance?** → Tier 3 + Legendary Actions
+**Campaign-level importance, built as a solo boss fight?** → Tier 3 +
+Legendary Actions
 
 **Time-saving tip:** Start with Tier 2 for most NPCs. Add Tier 3 details only when combat becomes likely. You can always upgrade an NPC between sessions.

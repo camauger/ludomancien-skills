@@ -3,8 +3,10 @@ name: ttrpg-publication-director
 description: >
   Run a complete TTRPG product through the publication pipeline from draft
   to launch-ready: triage, cliché audit, mechanical validation, style
-  polish, playtest, holistic editorial review, optional multi-system
-  conversion, and market-readiness evaluation. Orchestrates the Ludomancien
+  polish, playtest, holistic editorial review, publication compliance
+  (licensing, AI-content declaration, safety, accessibility), optional
+  multi-system conversion, and market-readiness evaluation. Orchestrates
+  the Ludomancien
   skills, synthesizes findings across stages, and delivers a unified
   prioritized report with a launch-readiness verdict. Use when taking a
   scenario, settlement toolkit, bestiary, magic item collection, dungeon,
@@ -92,12 +94,13 @@ proceed; don't quiz the user.
 | Stage 3 (Style) | Author has already done multi-pass revision |
 | Stage 4 (Playtest) | Pre-launch ≤ 48h AND product is a static reference (bestiary, item collection) — playtest is for scenarios and adventure modules primarily |
 | Stage 5 (Editorial) | Never skip — this is the holistic gate |
+| Stage 5b (Compliance) | **Never skip when publishing intent is commercial** (DriveThruRPG / itch.io / Ko-fi / Kickstarter pre-release). May run lighter (licensing + AI declaration only, deferring safety/accessibility detail) for personal GM use or community share, but is not skipped outright unless the product will never leave the author's table. |
 | Stage 6 (Conversion) | Single-system release |
 | Stage 7 (Market) | Personal GM use / community share without commercial intent |
 
 ---
 
-## The Seven-Stage Pipeline
+## The Pipeline (Stages 1–7, plus 5b)
 
 Use `TaskCreate` to plan stages upfront. Mark each task `in_progress`
 when you start it; `completed` when done. Stages run **sequentially**
@@ -115,10 +118,12 @@ investment.
    factions, plot hooks, monsters, beginnings/endings).
 2. Invoke `ttrpg-cliche-buster` via Skill tool with the relevant content
    excerpts.
-3. Capture findings: cliché density per category + proposed alternatives.
+3. Capture findings: the `cliche_density` metric (per
+   `../references/output-contract.md`) per category, each flagged cliché's
+   severity, and proposed alternatives.
 
-**Decision criteria:**
-- **Green** (cliché density < 30%): Continue to Stage 2.
+**Decision criteria** (against the skill's `cliche_density` metric):
+- **Green** (`cliche_density` < 30%): Continue to Stage 2.
 - **Amber** (30–60%): Continue but flag for author revision after the
   full report.
 - **Red** (> 60%): Halt the pipeline. Recommend rewriting the most-
@@ -190,14 +195,20 @@ personas. Catch design flaws that mechanics-and-style audits miss.
    - The target system (5e 2024 default).
    - 4–5 player personas (let the skill pick defaults; or specify if
      the author has a target audience in mind).
-2. Capture the four-pass output: mechanical audit, simulated play
-   transcript, per-persona feedback, cross-referenced synthesis.
+2. Capture the four-pass output: mechanical audit (severity-graded
+   findings, per `../references/output-contract.md`: Critical / High /
+   Medium / Low / Info), simulated play transcript, per-persona
+   feedback, cross-referenced synthesis (Pass 4 verdict — one of `Ready
+   to run` / `Ready with minor fixes` / `Needs targeted revision` /
+   `Needs structural revision` / `Not ready`).
 
-**Decision criteria:**
-- **No "blocking" findings:** Continue.
-- **1–3 blocking findings:** Continue but elevate them in the final
-  report as launch blockers.
-- **4+ blocking findings:** Halt. Recommend design revision. Playtest
+**Decision criteria** (against the Pass 1 severity counts and the Pass 4
+verdict):
+- **0 Critical findings:** Continue.
+- **1–3 High findings (no Critical):** Continue but elevate them in the
+  final report as launch blockers.
+- **1+ Critical findings, or a Pass 4 verdict of `Needs structural
+  revision` / `Not ready`:** Halt. Recommend design revision. Playtest
   found systemic issues that the editorial review won't fix.
 
 **Skip rules:**
@@ -210,8 +221,8 @@ personas. Catch design flaws that mechanics-and-style audits miss.
 
 ### Stage 5 — Holistic Editorial Review
 
-**Goal:** Six-axis editorial gate (writing, mechanics, table utility,
-structure, brand alignment, publication verdict).
+**Goal:** Seven-axis editorial gate (writing, mechanics, table utility,
+structure, brand alignment, publication compliance, publication verdict).
 
 **Skill:** `ttrpg-supplement-reviewer`
 
@@ -222,9 +233,67 @@ structure, brand alignment, publication verdict).
 2. Capture per-axis scores and findings.
 
 **Decision criteria:**
-This is the **gate stage** — never skip. The reviewer's verdict
-(Publish / Conditional / Major Revision / Reject) feeds directly into
-the director's final launch verdict.
+This is the **gate stage** — never skip. The reviewer's Axis 7 verdict
+(`Ready` / `Ready with Caveats` / `Conditional` / `Major Revision` — the
+skill-verdict vocabulary in `../references/output-contract.md`) feeds
+directly into the director's final launch verdict via that contract's
+mapping: Ready → Launch-Ready, Ready with Caveats → Launch-Ready with
+Caveats, Conditional → Conditional, Major Revision → Major Revision
+Required.
+
+### Stage 5b — Compliance
+
+**Goal:** Verify the product is legally and contractually clear to sell —
+licensing, AI-content declaration, safety content, accessibility. This
+is the gate the pipeline was missing: a product can pass every editorial
+and mechanical bar and still be a legal or platform-policy liability.
+
+**Skill:** `ttrpg-supplement-reviewer` (its Axis 6, Publication
+Compliance) — or invoke the reviewer's Axis 6 checklist standalone via
+`../references/compliance-checklist.md` if Stage 5 was skipped or already
+ran without the compliance axis (e.g., against an older manuscript
+snapshot).
+
+**Process:**
+1. If Stage 5 already ran the full reviewer (which now includes Axis 6
+   by default), reuse its Axis 6 findings — don't re-invoke the skill
+   for the same manuscript.
+2. If Stage 5 was skipped, or the compliance check needs to run against
+   updated listing/metadata the reviewer didn't see (e.g., the actual
+   DriveThruRPG listing draft, not just the manuscript), invoke
+   `ttrpg-supplement-reviewer`'s Axis 6 directly, or read
+   `../references/compliance-checklist.md` and apply it yourself against
+   the product and its listing.
+3. Capture per-block findings (Licensing / AI Declaration / Safety /
+   Accessibility), each item's Blocking/Non-blocking status translated
+   into the contract's severities.
+4. Cross-check with Stage 7 (Market Readiness) when both run: Stage 7's
+   `digital-product-evaluator` also audits AI declaration and licence
+   mentions on the storefront listing itself. A Stage 5b finding about
+   the *product* declaring AI use and a Stage 7 finding about the
+   *listing* declaring it are two views of the same requirement — don't
+   double-count them as separate blockers in the final synthesis.
+
+**Decision criteria:**
+- **All Blocking checklist items pass (or are explicitly confirmed by
+  the author against a live source):** Continue.
+- **Any Blocking item unresolved or unverified** (most commonly:
+  disclosable AI-generated content present with no confirmed listing
+  declaration, or an unverified/unconfirmed licence-compatibility
+  claim): Treat as a launch blocker in the final synthesis — this is a
+  **Critical** finding per `../references/output-contract.md`, on par with
+  a Critical stat-block-validator finding or a "Major Revision" reviewer
+  verdict. Do not launch until resolved.
+- **Only Non-blocking items outstanding** (safety-warning placement,
+  accessibility polish like bookmarks or a printer-friendly variant):
+  Continue. Note in the final report as high-impact polish, not a
+  blocker.
+
+**Skip rules:** Per the skip-rules table above — **never skipped when
+publishing intent is commercial.** For personal GM use or community
+share with no commercial intent, the stage may run lighter (licensing +
+AI declaration only) or be skipped with the skip explicitly documented
+in the final report, since there is no storefront exposure to gate.
 
 ### Stage 6 — System Conversion (optional)
 
@@ -289,15 +358,25 @@ Look for patterns across stages:
   Work" is the same problem manifesting at two scales.
 - **Name + cliché overlap:** Generic names ("Aldric the Brave") plus
   cliché traits often share root causes.
+- **Compliance + market overlap:** Stage 5b's AI-declaration finding
+  against the product and Stage 7's AI-declaration finding against the
+  storefront listing are the same underlying requirement viewed from
+  two angles — report as one blocker with both surfaces named, not two.
 
 ### Prioritize
 
 Rank findings by:
 
-1. **Launch blockers** — issues that prevent publishing (Critical stat
-   block errors, "Major Revision" or "Reject" from supplement
-   reviewer, "Blocking Issue" from market evaluator, blocking findings
-   from playtest).
+1. **Launch blockers** — issues that prevent publishing (Critical
+   stat-block-validator findings, "Conditional" or "Major Revision" from
+   the supplement reviewer, "Blocking Issue" from the market evaluator,
+   Critical playtest findings, a Pass 4 playtest verdict of `Needs
+   structural revision` / `Not ready` — this last category covers
+   systemic design flaws that surface in the transcript or persona
+   feedback with zero discrete Critical findings, per Stage 4's own halt
+   condition — or an unresolved Blocking item from Stage 5b's compliance
+   checklist (undeclared AI content, an unverified or failing licence
+   claim) — all named per `../references/output-contract.md`).
 2. **High-impact polish** — issues that significantly improve the
    product but don't block launch (multiple cliché flags, 10+ tics,
    "Needs Work" verdict on a market axis).
@@ -309,7 +388,9 @@ Rank findings by:
 
 ### Verdict
 
-Synthesize into one of four launch verdicts:
+Synthesize into one of four launch verdicts. These map 1:1 to the skill
+verdicts defined in `../references/output-contract.md` — the director never
+invents a fifth label or renames one of the four:
 
 - **Launch-Ready.** All gates passed. No blockers. Minor polish only.
   Recommend launching.
@@ -334,7 +415,7 @@ Deliver a single unified report:
 **Type:** [Scenario / Settlement Toolkit / Bestiary / etc.]
 **Target System:** [D&D 5e 2024 / PF2e / OSR / etc.]
 **Publishing Intent:** [DriveThruRPG / itch / personal / etc.]
-**Pipeline Stages Run:** [1, 2, 3, 5, 7 — skipped: 4, 6 (with reasons)]
+**Pipeline Stages Run:** [1, 2, 3, 5, 5b, 7 — skipped: 4, 6 (with reasons)]
 
 ---
 
@@ -386,7 +467,12 @@ launch.]
 [Or: "Skipped — non-scenario product type."]
 
 ### Stage 5 — Holistic Editorial Review
-[Supplement-reviewer 6-axis scores + verdict.]
+[Supplement-reviewer 7-axis scores + verdict.]
+
+### Stage 5b — Compliance
+[Licensing / AI declaration / safety / accessibility findings per block,
+each Blocking item named explicitly.]
+[Or: "Skipped — non-commercial intent, no storefront exposure."]
 
 ### Stage 6 — System Conversion
 [Conversion deliverables if multi-system; else "Skipped — single system."]
@@ -471,23 +557,30 @@ Don't try to run every stage on the full manuscript at once.
 - Stage 3 (style): Run per chapter.
 - Stage 4 (playtest): Skill handles large scope.
 - Stage 5 (editorial): Skill handles large scope.
+- Stage 5b (compliance): Doesn't scale with page count — licensing,
+  AI declaration, safety, and accessibility are checked once against
+  the whole product and its metadata, not per chapter.
 
 Document scope decisions in the final report.
 
 ### Manuscript is very small (< 5 pages)
 
 A 5-page product doesn't need the full pipeline. Consider whether
-running all seven stages is proportional to the product's scope.
-Often: Stage 1 + Stage 5 + Stage 7 is enough.
+running every stage is proportional to the product's scope.
+Often: Stage 1 + Stage 5 + Stage 7 is enough — plus Stage 5b whenever
+the intent is commercial, regardless of length (see skip rules).
 
 ### Multi-target system release
 
 User wants to launch on 5e 2024, PF2e, AND OSR simultaneously:
 
-- Run Stages 1–5 once on the source manuscript.
+- Run Stages 1–5 (and 5b) once on the source manuscript.
 - Run Stage 6 once per additional target system.
 - Run Stage 7 once per target marketplace (DriveThruRPG handles all
-  three, but tagging / positioning may differ per system).
+  three, but tagging / positioning may differ per system). Note: each
+  additional target system may carry its own licence (Stage 6's PF2e
+  or OSR conversion re-triggers the relevant Stage 5b licensing
+  sub-section for that system before that system's edition launches).
 
 ### Author requests in-place revisions
 
@@ -512,7 +605,9 @@ always a passing pass.
 ### Pure-reference product (bestiary, item collection)
 
 These don't need Stage 4 (playtest) but they DO need Stage 2 (every
-stat block / item validated) and Stage 5 (editorial gate). Adjust
+stat block / item validated), Stage 5 (editorial gate), and Stage 5b
+(compliance — a bestiary or item collection is just as exposed to
+licensing and AI-declaration requirements as a scenario). Adjust
 the pipeline accordingly.
 
 ### Pre-launch crunch
@@ -525,6 +620,10 @@ through any pipeline:
 - Stage 3: Run as polish; don't halt.
 - Stage 4: Skip if non-scenario; run light if scenario.
 - Stage 5: **Always run.** This is the gate.
+- Stage 5b: **Always run when intent is commercial — never skipped,
+  crunch or not.** An undeclared-AI or licence-violation listing can
+  get pulled post-launch, which costs far more than the time this
+  stage takes; do not compress it away under time pressure.
 - Stage 6: Skip if not multi-system.
 - Stage 7: **Always run.** Marketplace listing matters.
 
@@ -570,6 +669,7 @@ Examples:
 | 3b | `Skill(skill: name-revision, args: "Suggest replacements for these AI-generated names: ...")` |
 | 4 | `Skill(skill: ttrpg-playtest-orchestrator, args: "Playtest this 5e 2024 scenario with 4 standard personas: ...")` |
 | 5 | `Skill(skill: ttrpg-supplement-reviewer, args: "Review this scenario for publication readiness, Ludomancien brand: ...")` |
+| 5b | `Skill(skill: ttrpg-supplement-reviewer, args: "Run the Axis 6 compliance checklist against this product and its listing metadata: ...")` (reuse Stage 5's output if it already ran the full reviewer) |
 | 6 | `Skill(skill: adventure-converter, args: "Convert this 5e 2024 module to PF2e: ...")` |
 | 7 | `Skill(skill: digital-product-evaluator, args: "Pre-launch evaluation for DriveThruRPG: title='X', blurb='Y'...")` |
 

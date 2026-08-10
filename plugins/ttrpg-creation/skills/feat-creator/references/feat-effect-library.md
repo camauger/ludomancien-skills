@@ -6,6 +6,14 @@ maximum per feat, exactly one of them the signature**. A feat whose
 every brick exists elsewhere is bland; a feat whose every brick is novel
 is unreadable. One new thing, anchored by familiar ones.
 
+> **Shared definitions** (conditions, damage types, recharge/rest
+> semantics, the CR → XP → PB table, the MM 2024 stat block layout,
+> and the 2024 deltas): see
+> `../../../references/5e-2024-baseline.md` — do not redefine here.
+> The resource-pattern table below names the feat-specific *usage
+> vocabulary* built on top of the shared Long Rest / Short Rest /
+> recharge semantics — it does not redefine what a rest is.
+
 ## Resource Patterns (the 2024 engines)
 
 | Pattern | Expected usage | Official examples |

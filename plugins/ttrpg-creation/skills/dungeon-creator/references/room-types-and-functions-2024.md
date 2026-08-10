@@ -284,12 +284,18 @@ dungeon's premise pays off.
   destroy the relic, complete the counter-ritual, free the
   bound entity, survive until reinforcements arrive.
 
-**Lair-specific 5e 2024 features:**
+**Lair-specific features:**
 - **Lair actions** — environmental effects on initiative count 20
-  (lose initiative ties).
+  (lose initiative ties). *Legacy, opt-in only* — the 2024 Monster
+  Manual dropped lair actions entirely (see the plugin baseline,
+  `../../../references/5e-2024-baseline.md`, Section 6); use only if
+  the user explicitly asks for 2014-style flavor, per
+  `monster-creator/SKILL.md` Step 3.
 - **Regional effects** — narrative environmental changes (visible
-  *outside* the dungeon, signaling the boss's presence).
-- **Legendary actions** — for tougher solo bosses.
+  *outside* the dungeon, signaling the boss's presence). *Legacy,
+  opt-in only* — same 2024 MM caveat as above.
+- **Legendary actions** — for tougher solo bosses. Standard 2024
+  content (CR 11+), not Legacy.
 
 **Subtypes:**
 - **Throne / sanctum** — boss is enthroned; the encounter is

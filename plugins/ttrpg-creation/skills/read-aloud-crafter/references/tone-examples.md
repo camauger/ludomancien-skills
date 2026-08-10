@@ -20,8 +20,8 @@ Blood stains on floor (3 days old). Basement entrance hidden behind altar.
 - Metaphor and symbolism woven naturally
 - Rhythm and cadence matter (read aloud in your head)
 - Present tense, second person for immediacy
-- Questions probe emotional/philosophical angles
-- 3-5 paragraphs for major scenes
+- Closer probes emotional/philosophical angles (question by default, or an alternative — see transformation-workflow.md Step 8)
+- Standard by default; Set-piece (3-4 paragraphs, hard max) for major scenes — Literary gets no exception to that cap
 
 **Example:**
 
@@ -46,18 +46,14 @@ Blood stains on floor (3 days old). Basement entrance hidden behind altar.
 - Vivid verbs and strong nouns
 - Short, punchy sentences mixed with longer ones
 - Present tense creates urgency
-- Questions push toward action
-- 2-3 paragraphs, keep moving
+- Closer pushes toward action (question by default, or a threat-in-motion alternative)
+- Flash or Standard; keep moving
 
 **Example:**
 
-> The chapel's a corpse. You can smell it before you see it.
+> The chapel's a corpse—you smell it before you see it. Stained glass crunches under your boots, every window shattered, pews smashed to kindling. The altar's worse: gouged, defaced, carved with symbols that make your eyes water if you look too long. This wasn't vandalism. This was desecration with purpose.
 >
-> Stained glass crunches under your boots—someone shattered every window. The pews? Kindling. Overturned, broken, scattered like a giant's temper tantrum. The altar's worse: gouged, defaced, carved with symbols that make your eyes water when you look at them too long. This wasn't vandalism. This was desecration with purpose.
->
-> Blood on the floor. Old enough to turn black, fresh enough to still smell like copper and fear. Three days, maybe. The kind of stains that don't come from accidents. And everywhere—walls, floor, ceiling—those symbols. Crawling across every surface like infection. You don't need to be a scholar to know this place has been claimed by something that doesn't pray to any god you'd want to meet.
->
-> There's a gap behind the altar. Darkness leading down. Basement? Crypt? Either way, that's where they went.
+> Blood's dried black on the floor—three days old, maybe four—and those symbols crawl across every surface like infection. There's a gap behind the altar. Darkness leading down. Basement? Crypt? Either way, that's where they went.
 >
 > Question is: are you going after them, or getting the hell out while you still can?
 
@@ -70,8 +66,8 @@ Blood stains on floor (3 days old). Basement entrance hidden behind altar.
 - Archetypal imagery and universal themes
 - Elevated diction without being purple
 - Can use second or third person
-- Questions evoke destiny/fate/meaning
-- 3-4 paragraphs, each building on the last
+- Closer evokes destiny/fate/meaning
+- Standard to Set-piece (3-4 paragraphs), each paragraph building on the last
 
 **Example:**
 
@@ -94,20 +90,21 @@ Blood stains on floor (3 days old). Basement entrance hidden behind altar.
 - Focus on physical sensations and desires
 - Charged atmosphere, suggestive but not explicit
 - Present tense, second person for intimacy
-- Questions probe desire/temptation/taboo
-- 2-4 paragraphs, building tension
+- Closer probes desire/temptation/taboo — question by default, or silence / a final salient detail / a threat in motion (see transformation-workflow.md Step 8); vary or omit, twelve "What do you do?" per scenario is a tic
+- Standard by default; Set-piece (3-4 paragraphs, hard max) for the scene's climax, building tension
+- Describe the stimulus, never the player character's involuntary bodily reaction — the charged symbol, the sound, the warmth in the room, not the racing heartbeat or the flush it supposedly causes. That reaction belongs to the player, not the narration.
 
 **Example:**
 
 > The chapel welcomes you with the promise of sin in a place meant for salvation.
 >
-> You step through the doorway and feel it immediately—that electric charge in the air when something forbidden becomes possible. Stained glass lies shattered on the floor, colored light now replaced by shadows that seem to breathe against your skin. The pews are overturned, scattered, and you can almost see it: bodies pressed against wood, hands grasping, prayers becoming moans. The air is thick with lingering incense and something else—sweat, perhaps. The musk of bodies and abandon.
+> You step through the doorway into air that's gone charged—the particular hush that settles over a room when something forbidden becomes possible. Stained glass lies shattered on the floor, colored light now replaced by shadows that seem to breathe against your skin. The pews are overturned, scattered, and you can almost see it: bodies pressed against wood, hands grasping, prayers becoming moans. The air is thick with lingering incense and something else—sweat, perhaps. The musk of bodies and abandon.
 >
-> At the center: the altar. Once pristine white marble, now carved with symbols that make heat bloom in your chest. Someone took their time here, tracing each line with careful devotion, their fingers following curves and angles that suggest things the Church never taught. Blood stains the stone—dark, intimate, the kind that comes from willing sacrifice. You can imagine it: the blade, the gasp, the offering given in ecstasy.
+> At the center: the altar. Once pristine white marble, now carved with symbols that spiral outward from a single point, each line deepened by a hand that lingered rather than hurried. Blood stains the stone—dark, intimate, the kind that comes from willing sacrifice. You can imagine it: the blade, the gasp, the offering given in ecstasy.
 >
 > Behind the altar, darkness beckons. A passage leading down. Into what? A crypt? A ritual chamber? Some secret place where pleasure and devotion become indistinguishable?
 >
-> Your pulse quickens. Do you descend into that intimate darkness? Or do you turn away, leaving these mysteries untouched—at least for now?
+> Do you descend into that intimate darkness? Or do you turn away, leaving these mysteries untouched—at least for now?
 
 ---
 
@@ -116,20 +113,16 @@ Blood stains on floor (3 days old). Basement entrance hidden behind altar.
 **Characteristics:**
 - Suggestive, never fully explaining
 - Emphasis on the unknown and unknowable
-- Questions without answers
+- Closer poses questions without answers, or trails into silence
 - Can be sparse or rich, but always elusive
 - Present or past tense, maintain distance
-- 2-3 paragraphs, withhold information
+- Flash to Standard, withhold information
 
 **Example:**
 
-> The chapel keeps its secrets beneath a veneer of abandonment.
+> The chapel keeps its secrets beneath a veneer of abandonment. You stand in the doorway, and something keeps you from entering immediately—not fear, exactly, more the sense that stepping inside would mean acknowledging something you're not ready to acknowledge. The stained glass is gone; you're not certain when it shattered, or why the shards lie scattered across the floor in patterns that almost suggest intention.
 >
-> You stand in the doorway, and something keeps you from entering immediately. Not fear. Not exactly. More like the sense that stepping inside would be acknowledging something you're not ready to acknowledge. The stained glass is gone—you notice this—but you're not certain when it shattered or why the shards remain scattered across the floor in patterns that almost suggest intention. The pews lie overturned. Perhaps there was violence. Perhaps there was ecstasy. Perhaps there was simply inevitability.
->
-> The altar draws your eye despite—or because of—the marks carved into its surface. You don't recognize the symbols. That might be ignorance, or it might be wisdom. The dark stains on the floor could be three days old. Could be three years. Could be something that exists outside time as you understand it. Questions form and dissolve before you can voice them.
->
-> Behind the altar: a gap in the shadows that might be a passage. Leading where? Down, certainly. Into what? That's a different question entirely. The darkness there isn't just absence of light—it's presence of something else.
+> The altar draws your eye despite—or because of—the marks carved into its surface. You don't recognize the symbols. The dark stains on the floor could be three days old. Could be three years. Behind it: a gap in the shadows that might be a passage, leading somewhere you can't yet name.
 >
 > Do you enter? Or do you leave, understanding that some mysteries are meant to remain unsolved?
 
@@ -142,8 +135,8 @@ Blood stains on floor (3 days old). Basement entrance hidden behind altar.
 - Every word earns its place
 - Strong images, no embellishment
 - Present tense, second person
-- Single sharp question at end
-- 1-2 short paragraphs maximum
+- Single sharp closer at end — a question, or nothing at all
+- Standard by default; Flash for pure transitions; never Set-piece
 
 **Example:**
 

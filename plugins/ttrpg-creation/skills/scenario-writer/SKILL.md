@@ -1,6 +1,6 @@
 ---
 name: scenario-writer
-description: Create complete, publication-ready TTRPG scenarios for D&D 5e (2024 rules) following professional magazine standards (Casus Belli style). Generates structured adventures with dynamic timelines, node-based structure, three-clue redundancy, standardized scene formatting, read-aloud text, flash-method NPCs, maps with numbered legends, handouts, and GM guidance boxes. Produces 4-6 hour sessions with clear victory/failure conditions and sequel hooks. Use when creating one-shots, adventure modules, or scenario outlines for campaigns. Integrates with npc-creator, faction-creator, and settlement-toolkit-creator skills.
+description: Create complete, publication-ready TTRPG scenarios for D&D 5e (2024 rules) following professional magazine standards (Casus Belli style). Generates structured adventures with dynamic timelines, three-clue redundancy, standardized scene formatting, read-aloud text, flash-method NPCs, maps with numbered legends, handouts, and GM guidance boxes. Supports three structural templates — node-based exploration, Heist (Casing/Plan/Execution/Escape), and Time-pressure (visible clocks, scene time costs). Directly consumes a Scenario Design Brief from the `scenario-architect` agent (see "Consuming a Scenario Design Brief"), or a concept pitch, bullet points, or detailed outline. Produces 4-6 hour sessions with clear victory/failure conditions and sequel hooks. Use when creating one-shots, adventure modules, or scenario outlines for campaigns. Integrates with npc-creator, faction-creator, and settlement-toolkit-creator skills.
 ---
 
 # Scenario Writer
@@ -19,10 +19,10 @@ A complete scenario contains:
 ## En Bref (GM-only 10-line summary)
 ## Synopsis (atmospheric overview)
 ## Dynamic Timeline (J-3 to J+3)
-## Three-Act Structure
-   ### Act 1: Setup (~25%)
-   ### Act 2: Confrontation (~50%)
-   ### Act 3: Resolution (~25%)
+## Structure (phase names depend on the chosen pattern — see below)
+   ### Node-based: Act 1 Setup (~25%) / Act 2 Confrontation (~50%) / Act 3 Resolution (~25%)
+   ### Heist: Casing / Plan / Execution (mandatory complication) / Escape
+   ### Time-pressure: global clock + three visible sub-clocks, scenes as a costed menu
 ## Key NPCs (flash profiles)
 ## Key Locations (reference table)
 ## Major Encounters (encounter table)
@@ -44,12 +44,19 @@ For every crucial piece of information needed to advance the plot, provide **thr
 
 This prevents game-blocking failed rolls.
 
+When a scene's read-aloud is drafted or polished with `read-aloud-crafter`, hand along each clue as a load-bearing element (see that skill's Workflow Step 2 and its clue-preservation check, Workflow Step 5). The three-clue rule guarantees three independent paths to the information; the clue-preservation check guards the one path that runs through prose, so tone doesn't quietly narrate a clue into invisibility after this skill already guaranteed it a way through.
+
 ### Node Structure (Not Railroad)
 
-Avoid linear scene progression (A → B → C). Instead:
+The default structure pattern. Avoid linear scene progression (A → B →
+C). Instead:
 - Starting situation + 3 possible leads/locations
 - All paths eventually converge on the finale
 - Player choice determines order, not outcome
+
+Two non-nodal alternatives — **Heist** and **Time-pressure** — are
+available for scenarios that call for them; see "Choose the Structure
+Pattern" under Workflow Step 2.
 
 ### Dynamic Timeline
 
@@ -85,11 +92,48 @@ conspiracy deepens. Velnaris's balance shifts toward chaos.
 
 This creates urgency and allows consequences for inaction.
 
+## Consuming a Scenario Design Brief
+
+If the input is a **Scenario Design Brief** produced by the
+`scenario-architect` agent — Markdown with `## Technical Card`, `##
+Content Boundaries`, `## Premise`, `## Antagonist & Faction Pressure`,
+`## Stakes & Clock`, `## Structure Pattern`, `## Key NPCs`, `## Key
+Locations`, `## Encounter Shortlist`, `## Design Tradeoffs Locked In`,
+`## Open Questions for scenario-writer` — every section of that brief
+has a named landing spot in this workflow. Do not re-derive decisions
+the brief already made; consume them.
+
+| Brief section | Lands in |
+|---|---|
+| **Technical Card** | Step 1 parameters (system, level, duration, tone) → Adventure Card header |
+| **Content Boundaries** (lines/veils, mature content, safety tools) | Step 1's content-boundaries clarification and the GM Prep Checklist's safety-tools line; calibrates read-aloud intensity everywhere |
+| **Premise** | Opening beat of the Dynamic Timeline (J+0) and the En Bref's first paragraph |
+| **Antagonist & Faction Pressure** | Antagonist's flash profile plus the actors driving Dynamic Timeline entries J-3…J+3 |
+| **Stakes & Clock** | Dynamic Timeline's "if PCs don't intervene" beats (J+1…J+3); the tick rate sets the timeline's granularity (hours vs. days vs. scene-beats) |
+| **Structure Pattern** | Step 2 template choice — Node-based, Heist, or Time-pressure (below). If the brief names a pattern this skill has no template for (siege, chase, hybrid), adapt the closest template and flag the gap to the user rather than silently forcing node-based structure |
+| **Key NPCs** | Flash-method profiles (Step 6) — reuse the given name/role/motive/stat-note as-is; only add the missing Appearance/Manner line, don't re-invent motive or role |
+| **Key Locations** | Key Location Table (Step 10) |
+| **Encounter Shortlist** | Major Encounters table (Step 10) plus the load-bearing scenes themselves (Step 5) — each shortlisted encounter becomes one full scene, keeping the brief's difficulty target and alternative-resolution path |
+| **Design Tradeoffs Locked In** | Treated as closed decisions, not defaults — see the hard rule below |
+| **Open Questions for scenario-writer** | Exactly what this skill resolves during prose: exact read-aloud wording, specific DCs, handout text |
+
+**Hard rule: never silently re-decide a locked tradeoff.** If a scene
+you're drafting seems to call for something the brief already closed
+off — a different antagonist motive, a pillar-mix shift, a structure
+pattern swap — do not quietly override it. Surface the conflict back
+to the user in one sentence and let them decide. The brief represents
+choices already made in dialogue with `scenario-architect`; overriding
+them without asking breaks the handoff.
+
+If the input is **not** a Scenario Design Brief — a concept pitch,
+bullet points, or a detailed outline — proceed with Step 1 below.
+
 ## Workflow
 
 ### 1. Receive Scenario Brief
 
 Accept input in any format:
+- **Scenario Design Brief**: from `scenario-architect` — see "Consuming a Scenario Design Brief" above; every field maps to a step in this workflow
 - **Concept pitch**: "Investigation into disappearing children in a mining town"
 - **Bullet points**: "Underwater temple / Sahuagin cult / Stolen artifact / Ticking clock"
 - **Detailed outline**: Full plot with specific requirements
@@ -119,13 +163,97 @@ Map events from backstory through potential futures:
 - What's happening now (inciting incident)
 - What will happen without intervention (stakes)
 
-#### Design the Node Map
+#### Choose the Structure Pattern
+
+Default to node-based structure (below) unless the brief's **Structure
+Pattern** field — or the user's request — names Heist or Time-pressure.
+Each pattern below is a complete alternative to the node map, not a
+variant of it: pick one.
+
+#### Design the Node Map (default: node-based structure)
 
 Create 3-5 major nodes (locations/scenes) with:
 - Multiple entry points
 - Internal objectives
 - Connections to other nodes
 - Information available at each
+
+#### Heist Structure
+
+Four phases, in order: **Casing → Plan → Execution (mandatory
+complication) → Escape.** The core discipline: **players plan, the GM
+does not.** Pre-write the target's obstacles (guards, locks, wards,
+schedules) and the mandatory complication — never a scripted "correct"
+plan. Whatever the players devise, run it against the obstacles you
+prepared.
+
+**Scene skeleton:**
+- **Casing** (1-2 scenes) — PCs gather intel on the target: layout,
+  guard schedule, security measures, who else wants in. This is where
+  the three-clue rule lives for heists (below). Ends when the PCs feel
+  ready to plan, or run out of casing time on the clock.
+- **Plan** — no GM-authored scene. This is table time, not prep time:
+  the players describe their approach aloud. Take notes; don't script
+  outcomes for it.
+- **Execution** (2-4 scenes) — the plan runs against the prepared
+  obstacles. Partway through, trigger the **mandatory complication** —
+  something goes wrong regardless of planning quality (a shift change
+  moves early, a guard recognizes someone, a rival crew is already
+  inside). This is not a punishment for a bad plan; it's the heist
+  genre's contract with the table.
+- **Escape** (1 scene) — getting out with (or without) the target.
+  Consider a pursuit or a closing window (gates locking, guards
+  converging).
+
+**Where the three clues live:** the crucial information is the
+target's security profile. Provide three independent ways to learn it
+— an inside contact or fence who knows the layout, a physical clue
+(blueprints, a schedule obtained by theft or bribery), and an
+alternative method (scrying, disguise-and-recon, a favor traded with a
+rival crew).
+
+**End conditions:**
+- **Full success** — target obtained, clean escape.
+- **Partial success** — target obtained, escape compromised (chase,
+  PCs marked, a contact burned).
+- **Failure** — caught during Execution or Escape; target lost, and
+  the complication's consequence sticks.
+
+#### Time-pressure Structure
+
+A tight global timeline with **three visible clocks**, and every scene
+costs displayed time. Players choose scenes knowing exactly what each
+one costs — tension comes from spending a scarce, ticking resource,
+not from hidden pacing.
+
+**Scene skeleton:**
+- Establish one global countdown (e.g. "6 hours until the ritual") and
+  post it to the players.
+- Track **three sub-clocks** in parallel — typically the antagonist's
+  progress, a rival faction's own approach, and a PC-facing resource or
+  reputation clock. All three are visible to the players, not
+  GM-secret.
+- Offer each available scene with a stated time cost ("The morgue: 1
+  hour. The archive: 3 hours, but thorough."). Picking a scene always
+  means advancing the clocks by that cost, plus whatever a complication
+  adds.
+- There is no fixed act structure — scenes are a menu, not a sequence.
+  The menu shrinks as options are used or expire.
+
+**Where the three clues live:** because time is the scarce resource,
+offer each crucial clue via a **fast** method (low time cost, less
+complete), a **thorough** method (higher time cost, best information),
+and a **wildcard** (bypasses time cost entirely at a resource or risk
+cost — a favor spent, a magic item charge, a relationship burned). PCs
+are never blocked; they trade time or risk for certainty.
+
+**End conditions:**
+- **Full success** — objective completed with clock time to spare.
+- **Partial success** — objective completed but one or more sub-clocks
+  filled, triggering that clock's complication.
+- **Failure** — the global clock (or a critical sub-clock) fills first;
+  resolve using the brief's Stakes & Clock "if PCs don't intervene"
+  consequence.
 
 ### 3. Write the Technical Header
 
@@ -196,7 +324,7 @@ Each scene follows a standardized micro-structure (see `references/scene-templat
 ## Scene [N]: [Evocative Title]
 ```
 
-**Read-Aloud Box** (3-5 lines, sensory, not factual):
+**Read-Aloud Box** (Standard format — see `read-aloud-crafter` for the format definitions; sensory, not factual):
 ```markdown
 > *The tavern's low ceiling traps pipe smoke in lazy spirals above 
 > scarred wooden tables. Firelight catches the foam of half-empty 
@@ -223,7 +351,7 @@ Each scene follows a standardized micro-structure (see `references/scene-templat
 
 **Rewards**: What PCs gain, which scenes become available
 
-### 5. Create NPCs with Flash Method
+### 6. Create NPCs with Flash Method
 
 For scenario NPCs, use condensed profiles (see `references/npc-flash-method.md`):
 
@@ -237,7 +365,7 @@ For scenario NPCs, use condensed profiles (see `references/npc-flash-method.md`)
 
 For major NPCs requiring full development, invoke the **npc-creator** skill.
 
-### 6. Design Maps and Handouts
+### 7. Design Maps and Handouts
 
 **Maps:**
 - Provide numbered legend (1, 2, 3...)
@@ -260,7 +388,7 @@ For major NPCs requiring full development, invoke the **npc-creator** skill.
 > — V.
 ```
 
-### 7. Add GM Guidance Boxes
+### 8. Add GM Guidance Boxes
 
 Include "Casus Belli markers" (see `references/casus-markers.md`):
 
@@ -434,7 +562,7 @@ Before delivering, verify:
 - [ ] Three-clue rule applied to all crucial information
 - [ ] Timeline exists showing events without PC intervention
 - [ ] Node structure allows non-linear progression
-- [ ] Every scene has read-aloud text (3-5 lines, sensory)
+- [ ] Every scene has read-aloud text (Standard format per `read-aloud-crafter`; sensory)
 - [ ] All NPCs have flash profiles or full npc-creator treatment
 - [ ] Map legend matches scene numbering
 - [ ] Handouts are written and formatted

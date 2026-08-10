@@ -81,7 +81,11 @@ Five things to settle before designing:
 
    Load `references/feat-categories-2024.md` for the full anatomy of
    each category, official examples dissected, and the routing decision
-   tree when a concept straddles two categories.
+   tree when a concept straddles two categories. For the shared 2024
+   baseline (conditions, damage types, recharge/rest semantics, the
+   CR → XP → PB table, the 2024 deltas), load
+   `../../references/5e-2024-baseline.md` — the resource-pattern bricks
+   below build on it, they don't redefine it.
 
 3. **Prerequisites.** Only for General feats (level, ability score 13+,
    class feature, or training) and the fixed gates of Fighting Style /

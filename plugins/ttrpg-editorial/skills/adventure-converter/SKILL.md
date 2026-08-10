@@ -173,7 +173,7 @@ The matrix specifies, for each source element:
 | Hide action vs Stealth check | New: explicit Hide action with DC 15 default | Use 2024 Hide rules — clearer trigger |
 | Disengage as Action | Same | No change |
 | `bonus action` (lowercase legacy) | `Bonus Action` (capitalized 2024) | Format-level change |
-| Cleric Channel Divinity 2/short rest | Cleric Channel Divinity 3/short rest (lvl 2+) | Mechanical buff in 2024 |
+| Cleric Channel Divinity 2/short rest | 2 uses at level 2, 3 at level 6; one use regain per Short Rest (all on Long Rest) | Mechanical buff in 2024 |
 
 | Source (5e) | Target (PF2e) | Notes |
 |---|---|---|
@@ -346,8 +346,11 @@ documents:
 
 ## Output Format
 
-Convert the source document section by section. Use this overall
-structure for the deliverable:
+Any delegated `stat-block-validator` findings on converted stat blocks
+(see Phase 3 and the Publication Checklist) follow the severity scale in
+`../../references/output-contract.md`, reported unmodified in the
+Appendix C errata / open questions section. Convert the source document
+section by section. Use this overall structure for the deliverable:
 
 ```markdown
 # [Original Title] — [Target System] Conversion
@@ -552,6 +555,7 @@ Before considering a conversion complete:
       items, encounters) complete.
 - [ ] Conversion matrix produced and referenced.
 - [ ] Every stat block converted to target-system math.
+- [ ] For →2024 conversions: every converted stat block passed `stat-block-validator`.
 - [ ] DCs recalibrated per target-system table.
 - [ ] Encounters rebalanced per target-system budget.
 - [ ] Structural deltas addressed (action economy, save semantics,

@@ -14,18 +14,28 @@ LLMs have predictable name preferences. The same names appear constantly across 
 ## Revision Workflow
 
 1. **Scan** the text for all proper nouns (character names, place names, faction names)
-2. **Check** each name against the banned list in `references/banned-names.md`
-3. **Flag** names that appear on the list or match banned patterns
+2. **Check** each name against `references/banned-names.md` — note which of
+   the three levels it falls under (Interdit / À justifier / Fréquence
+   surveillée; see that file's intro) and whether it's exempt as
+   published canon
+3. **Flag** accordingly: Interdit names always get replaced; À justifier
+   names get flagged with a note asking for or stating the justification;
+   Fréquence surveillée names are only flagged if a pattern emerges
+   (repeats within the document, or several Level 3 names clustering
+   together) — a single occurrence is not itself a problem
 4. **Generate** replacements using techniques from `references/naming-patterns.md`
 5. **Replace** consistently throughout the document
-6. **Verify** no banned names remain
+6. **Verify** no Interdit-level names remain and every À justifier name kept has a stated reason
 
 ## Replacement Rules
 
 When generating replacement names:
 
-- **Never** use any name from the banned list, even as a base
-- **Never** use names ending in -ine, -ina, -ara, -yra, -iel, -ius for protagonists (overused suffixes)
+- **Never** use a Level 1 — Interdit name from `references/banned-names.md`, even as a base
+- Level 2 — À justifier names may be used, but state the justification when you do
+- Level 3 — Fréquence surveillée names are fine individually; only avoid one if it would create a repetition pattern within the same document
+- **Never** flag a name confirmed as published canon (see `references/banned-names.md`'s intro) — it is exempt from all three levels regardless of which one it would otherwise match
+- **Never** use names ending in -ine, -ina, -ara, -yra, -iel, -ius for protagonists (overused suffixes), unless the name is an attested real-world name sourced via Technique 1 in `references/naming-patterns.md` (see that file's Nolwenn note for the worked example)
 - **Avoid** names that "sound fantasy" in the generic sense (elvish-adjacent, soft consonants, excessive vowels)
 - **Prefer** names with harder consonants, unexpected combinations, real-world etymological roots
 - **Match** the cultural/linguistic feel of the setting if established
@@ -51,6 +61,13 @@ Shadowmere → Kaltvass (Germanic compound, "cold-water")
 ```
 
 Then provide the revised text with all replacements applied.
+
+## Output Contract
+
+This skill does not grade findings by severity or produce an overall
+verdict — see `../../references/output-contract.md` for the plugin-wide
+contract those skills follow. Each replacement is reported with its own
+rationale instead.
 
 ## Reference Files
 

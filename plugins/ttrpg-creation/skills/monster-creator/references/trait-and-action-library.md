@@ -5,6 +5,13 @@ reactions, legendary actions, and lair action patterns. Use as
 building blocks when designing a stat block — don't reinvent what
 already works.
 
+> **Shared definitions** (conditions, damage types, recharge
+> semantics, the CR → XP → PB table, the MM 2024 stat block layout,
+> and the 2024 deltas): see
+> `../../../references/5e-2024-baseline.md` — do not redefine here.
+> This file covers monster-specific traits, action patterns, and
+> design guidance built on top of those shared definitions.
+
 ---
 
 ## 1. Recurring Traits
@@ -67,8 +74,8 @@ adjust the listed HP downward accordingly OR keep HP and bump CR.
 
 ### Innate Spellcasting
 > The [creature]'s spellcasting ability is [Cha/Wis/Int] (spell save
-> DC [X], +[Y] to hit with spell attacks). It can innately cast the
-> following spells, requiring no material components:
+> DC [X]). It can innately cast the following spells, requiring no
+> material components:
 > At will: [spells]
 > 3/day each: [spells]
 > 1/day each: [spells]
@@ -77,11 +84,16 @@ adjust the listed HP downward accordingly OR keep HP and bump CR.
 than learned (dragons, fiends, fey, celestials).
 **Power cost:** Each spell tier contributes to offensive CR; calculate
 the most-used effective spell as base damage.
+**2024 note:** the trait itself states only the save DC — no "+[Y] to
+hit with spell attacks" suffix (that's 2014 phrasing). If a listed
+spell makes an attack roll (e.g. Fire Bolt), give it its own action
+entry using the unified `Melee Attack Roll:` / `Ranged Attack Roll:`
+syntax with its own `+[Y]` bonus, same as a weapon attack.
 
 ### Spellcasting
 > The [creature] is an [Nth]-level spellcaster. Its spellcasting
-> ability is [Cha/Wis/Int] (spell save DC [X], +[Y] to hit with spell
-> attacks). It has the following [class] spells prepared:
+> ability is [Cha/Wis/Int] (spell save DC [X]). It has the following
+> [class] spells prepared:
 > Cantrips (at will): [spells]
 > 1st level (Nslots): [spells]
 > ...
@@ -91,6 +103,10 @@ monsters). Distinct from Innate Spellcasting in that components are
 required and slots are tracked.
 **Power cost:** Use the highest-impact prepared spell as the
 offensive anchor.
+**2024 note:** same as Innate Spellcasting above — no "+[Y] to hit
+with spell attacks" in the trait text. Attack-roll cantrips/spells
+(Fire Bolt, Toll the Dead as an attack, etc.) get their own
+`Melee/Ranged Attack Roll: +[Y]` action entry.
 
 ### Shapechanger
 > The [creature] can use its action to polymorph into a Small or
@@ -261,14 +277,14 @@ Heavy-control on a successful double-hit. Tactical pressure.
 
 ## 3. Recharge Abilities
 
-Recharge X–Y means the ability is usable, then unavailable, then
-recharges on a roll of X–Y on a d6 at the start of each turn.
+Recharge mechanics (Recharge X–Y, Short Rest, Long Rest) are defined
+in the shared baseline — see the pointer above. This section covers
+monster-specific usage guidance only: which tier of recharge to pick
+and how to budget its damage.
 
-### Recharge 5–6 (33% chance per turn)
+### Recharge 5–6 — the "signature spike attack" pattern
 
-The standard "signature spike attack" pattern. Statistically fires
-~once per 3 rounds (and almost always at least once in a 6-round
-combat).
+Statistically fires at least once in most combats.
 
 **Examples:**
 - Dragon breath weapon
@@ -281,9 +297,9 @@ combat).
 **Damage budget:** Treat the recharge attack as ~1.5× the creature's
 single-attack damage. It's the "big move" of the stat block.
 
-### Recharge 6 (17% chance per turn)
+### Recharge 6 — rare, high-impact effects
 
-Rarer, for very powerful effects (single-target instant-kill,
+Reserved for very powerful effects (single-target instant-kill,
 massive AoE, transformation).
 
 **Examples:**
@@ -470,6 +486,11 @@ or disrupts party tactics.
 
 ## 7. Lair Action Templates
 
+> **2024 delta:** the 2024 Monster Manual dropped lair actions
+> entirely (see baseline Section 6). These templates are Legacy,
+> opt-in content only — use per `monster-creator/SKILL.md` Step 3,
+> never as default CR 5+ content.
+
 Lair actions occur at initiative count 20 (losing initiative ties).
 Three options is the standard count. The creature can't use the same
 option two rounds in a row.
@@ -520,6 +541,11 @@ On initiative count 20:
 
 ## 8. Regional Effects Templates
 
+> **2024 delta:** the 2024 Monster Manual dropped regional effects
+> entirely (see baseline Section 6). These templates are Legacy,
+> opt-in content only — use per `monster-creator/SKILL.md` Step 3,
+> never as default CR 5+ content.
+
 Regional effects extend the creature's presence beyond its lair into
 the surrounding 1–6 miles. They're environmental flavor that signals
 the creature's existence to traveling parties.
@@ -551,7 +577,12 @@ When the creature dies, regional effects fade over 1d10 days.
 
 ---
 
-## 9. Mythic Actions (CR 21+)
+## 9. Legacy: Mythic Actions (CR 21+, opt-in only)
+
+**Legacy note:** Mythic actions are 2020 Theros Beyond Death design,
+not 2024 Monster Manual standard — no 2024 corpus entry uses them.
+Offer this pattern only as an opt-in extra when the user explicitly
+wants a "second phase" boss; don't include it by default at CR 21+.
 
 Mythic actions trigger when a creature reaches a specified HP
 threshold (often 50% HP). The creature gains a second wind of

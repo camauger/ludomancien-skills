@@ -1,6 +1,6 @@
 # Item Categories — D&D 5e 2024
 
-The eight standard magic-item categories with their format conventions,
+The nine standard magic-item categories with their format conventions,
 sub-types, naming patterns, balance considerations, common pitfalls,
 and FR vocabulary for stat-block labels.
 
@@ -155,8 +155,9 @@ Weapon (any [type] or specific weapon name), [Rarity] (Requires Attunement)
 
 ## 3. Potions
 
-Potions are single-use consumables. They occupy no slot and don't
-require attunement. They are typically the lowest-rarity magic items.
+Potions are single-use consumables. They don't require attunement,
+and 5e has no body-slot rules to worry about for a carried
+consumable anyway. They are typically the lowest-rarity magic items.
 
 ### Format
 
@@ -165,6 +166,27 @@ Potion, [Rarity]
 ```
 
 (Potions never require attunement.)
+
+### 2024 rule change: drinking a potion is a Bonus Action
+
+In 2024 rules, a character can drink a potion (or administer one to
+a willing creature within 5 feet) as a **Bonus Action**, not an
+Action as in 2014. This is a meaningful shift for design and
+balance:
+
+- A potion no longer costs a character their whole turn — they can
+  drink it *and* still Attack, cast a spell, or take another action
+  the same round. This makes potions strictly more valuable in
+  combat than their 2014 equivalents at the same rarity.
+- Healing potions in particular are now a viable in-combat action
+  economy tool (drink + attack in the same turn) rather than a
+  "spend your turn to not die" panic button.
+- When calibrating a custom potion's power against its rarity, weigh
+  this in: an effect that would have been balanced as an Action-cost
+  potion in 2014 may be slightly over-budget at the same rarity now
+  that it's "free" relative to the rest of the turn. Don't
+  compensate by inflating rarity reflexively — but do factor the
+  Bonus Action cost into the identity test and budget check.
 
 ### Sub-types
 
@@ -231,9 +253,12 @@ Potion, [Rarity]
 
 ## 4. Rings
 
-Rings occupy a slot (max 2 rings per character) and almost always
-require attunement. They are typically Uncommon to Legendary; rare
-to find a Common ring.
+Rings almost always require attunement — 5e has no body-slot rules,
+so a character isn't capped at wearing two rings by any written rule;
+the attunement limit (max 3 items, see
+`rarity-and-attunement-guide.md` Section 4) is what actually rations
+how many magic rings a character can use at once. They are typically
+Uncommon to Legendary; rare to find a Common ring.
 
 ### Format
 
@@ -260,9 +285,10 @@ Ring, [Rarity] (Requires Attunement)
 
 ### Balance considerations
 
-- **Ring slot is contested.** A character has max 2 ring slots and
-  many Rare+ items want this slot. Be sparing with rings; each one
-  must earn its slot.
+- **Ring attunement is contested.** There's no ring-specific cap, but
+  rings compete with every other attunement-requiring item for the
+  character's 3 total slots. Be sparing with rings; each one must
+  earn a place in that budget.
 - **Ring of Protection** (+1 AC + saves) is a benchmark — anything
   more powerful is jumping a rarity tier.
 - **Spell-storing rings** are powerful because the stored spell can
@@ -273,7 +299,8 @@ Ring, [Rarity] (Requires Attunement)
 
 - Making rings too easy to wear simultaneously — players often double
   up on rings for stacked bonuses.
-- Forgetting that ring slot scarcity is its own design challenge.
+- Forgetting that ring attunement scarcity is its own design
+  challenge, even without a formal slot rule.
 
 ### FR vocabulary
 
@@ -330,15 +357,20 @@ spell once, then the scroll is destroyed (consumed). No attunement.
 Scroll of [Spell Name], [Rarity]
 ```
 
-Rarity tracks the spell level:
+Rarity tracks the spell level (DMG 2024):
 
 | Spell level | Scroll rarity |
 |---|---|
-| Cantrip / 1st | Common / Uncommon |
-| 2nd / 3rd | Uncommon / Rare |
-| 4th / 5th | Rare |
-| 6th / 7th | Very Rare |
-| 8th / 9th | Very Rare / Legendary |
+| Cantrip | Common |
+| 1st | Common |
+| 2nd | Uncommon |
+| 3rd | Uncommon |
+| 4th | Rare |
+| 5th | Rare |
+| 6th | Very Rare |
+| 7th | Very Rare |
+| 8th | Very Rare |
+| 9th | Legendary |
 
 ### Property patterns
 
@@ -482,8 +514,11 @@ Wondrous Item, [Rarity] (Requires Attunement [optional])
 
 ### Property patterns (huge variety)
 
-- **Body-slot items** (boots, gloves, cloaks, helms) — see
-  `rarity-and-attunement-guide.md` Section 5 for slot conventions
+- **Worn items** (boots, gloves, cloaks, helms) — flavor only; 5e has
+  no body-slot rules, so nothing mechanically stops a character from
+  wearing several at once. See `rarity-and-attunement-guide.md`
+  Section 5 for why attunement (not a slot system) is the real
+  constraint.
 - **Pocket items** (Bag of Holding, Wind Fan, Folding Boat)
 - **Tools / utilities** (Marvelous Pigments paint real objects)
 - **Sense-grants** (Goggles of Night, Hat of Disguise, Stone of
@@ -506,7 +541,8 @@ Wondrous Item, [Rarity] (Requires Attunement [optional])
 - Wondrous items vary wildly in power. A Common Wondrous Item might
   be a candle that doesn't go out; a Legendary one (Ioun Stones,
   Robe of the Archmagi) is identity-defining.
-- Body-slot rules (informal) constrain stacking — design accordingly.
+- No body-slot rules constrain stacking (5e doesn't have them) — the
+  attunement cap (max 3) is the actual design constraint to lean on.
 - Some Wondrous Items grant *spell-like abilities* (the Cloak of the
   Bat lets the wearer cast polymorph as a bat); these are
   significant.
@@ -515,8 +551,10 @@ Wondrous Item, [Rarity] (Requires Attunement [optional])
 
 - Wondrous Items are easy to make *too utility-focused* and lose
   combat presence. Mix combat and utility per rarity tier.
-- Forgetting slot conventions when designing multiple Wondrous Items
-  for a campaign — players can't wear 4 Cloaks.
+- Assuming a slot system exists when designing multiple Wondrous
+  Items for a campaign — there's no rule stopping a player from
+  wearing 4 Cloaks; attunement (max 3) and table-level common sense
+  are what actually keep that in check.
 
 ### FR vocabulary
 

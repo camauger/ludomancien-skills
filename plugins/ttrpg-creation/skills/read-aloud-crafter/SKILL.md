@@ -1,6 +1,6 @@
 ---
 name: read-aloud-crafter
-description: Transform TTRPG game text (location descriptions, situations, encounters) into polished read-aloud narration for table delivery. Removes mechanics (DCs, stat blocks), adds sensory detail, creates atmospheric prose in chosen tone (literary, pulpy, epic, erotica, mysterious, terse), and ends with player engagement prompts. Use when GM needs to convert raw notes, module text, or database entries into immersive narrative for oral delivery during sessions.
+description: Transform TTRPG game text (location descriptions, situations, encounters) into polished read-aloud narration for table delivery. Removes mechanics (DCs, stat blocks), adds sensory detail, creates atmospheric prose in chosen tone (literary, pulpy, epic, erotica, mysterious, terse) at a named length format (Flash, Standard, Set-piece), verifies load-bearing clues survive by ear, and closes with a player engagement prompt or an approved alternative. Use when GM needs to convert raw notes, module text, or database entries into immersive narrative for oral delivery during sessions.
 ---
 
 # Read-Aloud Crafter
@@ -14,7 +14,8 @@ Convert source material of any polish level (bullet points, module text, databas
 2. Adding appropriate sensory details for immersion
 3. Applying chosen tone consistently
 4. Structuring for oral delivery with natural pacing
-5. Ending with engagement question to prompt player action
+5. Verifying every load-bearing element (clue, exit, danger) still lands by ear
+6. Closing with an engagement question or an approved alternative
 
 ## Available Tones
 
@@ -26,6 +27,16 @@ Convert source material of any polish level (bullet points, module text, databas
 - **Terse**: Minimalist, sharp, efficient—for OSR, combat-focused, experienced players
 
 See `references/tone-examples.md` for detailed examples of each tone applied to the same source material.
+
+## Read-Aloud Formats
+
+Three named formats set the length ceiling for any read-aloud. Pick one during Step 2 of the Workflow below — it's a table-delivery decision, not an afterthought, and no tone is exempt from its cap:
+
+- **Flash** (1-2 sentences): Transitions and revisiting a known place — "you're back in the tavern, same crowd, same smoke." Communicates only what changed.
+- **Standard** (1-2 paragraphs): The default scene entrance — arriving somewhere new, opening a scene. Most read-alouds are this format.
+- **Set-piece** (3-4 paragraphs, hard max): Major reveals and a scene's climax. This is where the Literary tone's full sensory range lives — Set-piece is Literary's ceiling too, not a licence to run longer.
+
+`scenario-writer`'s boxed texts are Standard by default; see that skill for how it points back here.
 
 ## Workflow
 
@@ -42,7 +53,8 @@ Accept any format:
 Ask user (if not specified):
 - **Tone**: Which of the six tones to apply
 - **Reveal Level**: Full (exploration), Partial (investigation), or Minimal (action)
-- **Length Preference**: Standard (3-4 paragraphs) or Brief (1-2 paragraphs)
+- **Format**: Flash, Standard, or Set-piece (see Read-Aloud Formats above)
+- **Load-Bearing Elements**: The clues, exits, and visible dangers this text must preserve. The caller supplies this list — it isn't derived from the source material, and nothing on it is optional to drop during transformation. If nothing is supplied, treat the text as atmosphere-only and say so before delivering.
 
 ### 3. Extract Core Information
 
@@ -65,19 +77,28 @@ Follow detailed transformation workflow in `references/transformation-workflow.m
 - Structure for oral delivery (varied sentence length, paragraph breaks)
 - Apply point-of-view alignment (second person present)
 - Maintain consistent tone throughout
-- End with engagement question
+- Close with an engagement question or an approved alternative
 
-### 5. Deliver Read-Aloud
+### 5. Verify Clue Preservation
+
+Check the draft against the load-bearing elements list from Step 2:
+- Would a player who only *hears* this text read aloud once — not reading it, not seeing a map — still perceive each clue, exit, and visible danger?
+- A load-bearing element buried in a subordinate clause or dissolved into pure atmosphere fails this check. Restore it plainly enough to register on a single listen; tone can surround it, never replace it.
+- This is the read-aloud-side half of `scenario-writer`'s three-clue rule: that skill guarantees three independent paths to crucial information; this step guards the one path that runs through prose, so a clue that survived the writer's redundancy doesn't get narrated into invisibility here.
+
+Skip this step only if Step 2 declared no load-bearing elements.
+
+### 6. Deliver Read-Aloud
 
 Present transformed text in clean format:
 - No mechanical elements visible
 - Structured for easy reading aloud
 - Clear paragraph breaks for pacing
-- Engagement question prominent at end
+- Engagement closer (question or chosen alternative) prominent at end
 
 ## Key Principles
 
-**Conciseness**: Read-alouds over 3-4 paragraphs cause player attention drift. Hit highlights, trust player imagination.
+**Conciseness**: Set-piece (3-4 paragraphs) is the hard ceiling — most read-alouds should be Standard (1-2 paragraphs) or Flash (1-2 sentences). Read-alouds that overrun their format cause player attention drift. Hit highlights, trust player imagination.
 
 **Sensory Foundation**: Every read-aloud needs at least visual + one other sense (sound, smell, touch, taste).
 
@@ -85,7 +106,9 @@ Present transformed text in clean format:
 
 **Tone Consistency**: Once chosen, maintain tone throughout the read-aloud. Shifts happen between scenes, not during.
 
-**Player Agency**: Always end with prompt that invites response and returns control to players.
+**Clue Preservation**: Load-bearing elements supplied by the caller must remain perceivable by ear, not just present on the page — see Workflow Step 5.
+
+**Player Agency**: Always close with something that returns control to players — a question by default, or an approved alternative (silence, a final salient detail, a threat in motion; see `references/transformation-workflow.md`). Vary the closer: repeating the same question scenario after scenario is a tic, not a technique.
 
 ## Usage Examples
 
@@ -122,7 +145,7 @@ What draws your attention first?
 
 ## Common Requests
 
-**"Make it shorter"**: Reduce to 1-2 paragraphs, focus on essential details only
+**"Make it shorter"**: Drop to Standard (1-2 paragraphs) or Flash (1-2 sentences) if it's a transition; focus on essential details only
 **"Make it more atmospheric"**: Add additional sensory layer, lean into tone's characteristics
 **"Less purple prose"**: Simplify language, reduce metaphor, move toward terse
 **"Add specific detail"**: Incorporate user-provided element (NPC appearance, specific object)
@@ -133,7 +156,7 @@ What draws your attention first?
 ### References
 
 - `references/tone-examples.md`: Complete examples of all six tones applied to same source material, plus tone mixing guidance
-- `references/transformation-workflow.md`: Step-by-step process for transformation, including sensory expansion, oral delivery structuring, and common pitfalls
+- `references/transformation-workflow.md`: Step-by-step process for transformation, including sensory expansion, oral delivery structuring, clue preservation, and common pitfalls
 
 Load these references when:
 - User requests specific tone unfamiliar to you

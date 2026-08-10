@@ -1,0 +1,14 @@
+name: validate
+on: [push, pull_request]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python scripts/validate.py
+      - run: python -m unittest discover -s scripts -p "test_*.py"
+      - run: python -m unittest discover -s plugins/ttrpg-tables/skills/urban-d100-encounters/scripts -p "test_*.py"
+      - run: pip install anthropic
+      - run: python -m unittest discover -s plugins/ttrpg-editorial/skills/ttrpg-playtest-orchestrator/scripts -p "test_*.py"

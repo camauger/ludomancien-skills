@@ -2,12 +2,14 @@
 name: monster-creator
 description: >
   Create complete monsters for D&D 5e 2024, Monster Manual format. Produces a
-  full stat block (type, size, alignment, AC, HP, speeds, abilities, saves,
-  skills, resistances, senses, languages, CR, traits, multiattack, actions,
-  bonus actions, reactions) plus lair actions + regional effects + variants
-  for CR 5+, legendary and mythic actions for CR 11+, ecology and habitat,
-  signs of presence, GM tactics, and 3–5 plot hooks per creature. Single-
-  monster mode, publication-ready. Use on "crée un monstre", "create a
+  full stat block (type, size, alignment, AC, Initiative, HP, speeds,
+  abilities with saves folded into the ability table, skills, resistances,
+  senses, languages, CR, traits, multiattack, actions, bonus actions,
+  reactions) plus variants for CR 5+ (with optional Legacy lair actions and
+  regional effects), legendary actions for CR 11+ (optional Legacy mythic
+  actions for CR 21+), ecology and habitat, signs of presence, GM tactics,
+  and 3–5 plot hooks per creature. Single-monster mode, publication-ready.
+  Use on "crée un monstre", "create a
   monster", "stat block 5e 2024", "custom monster", "design a creature",
   "monstre custom", "bestiaire D&D", "fabrique-moi un monstre", "stat block
   CR 7", "monster manual style", "boss for my campaign", "mini-boss level 5",
@@ -84,11 +86,14 @@ skills and stitch the outputs.
 
 5. **Decide on tier features.**
    - **CR 0–4:** Stat block + brief lore + 1–2 hooks. No lair actions.
-   - **CR 5–10:** + Lair actions + regional effects + 1–2 variants +
-     full tactics section.
+   - **CR 5–10:** + 1–2 variants + full tactics section. Legacy lair
+     actions and regional effects are opt-in only — 2014-style flavor
+     the 2024 MM dropped — include them only if the user asks.
    - **CR 11–20:** + Legendary actions + signature traits + multi-phase
      if narratively appropriate.
-   - **CR 21+:** + Mythic actions + cosmic-scale ecology.
+   - **CR 21+:** + cosmic-scale ecology. Legacy mythic actions are an
+     opt-in extra from Theros (2020), absent from the 2024 corpus —
+     include only if the user asks.
 
 If the brief is ambiguous on any of these, ask before designing. Do
 not invent CR or role — these are the load-bearing choices.
@@ -115,53 +120,88 @@ them into a Monster Manual-style entry.
 
 ### Step 2 — Stat Block (5e 2024 Format)
 
-Build the stat block using the 2024 Monster Manual format. Load
-`references/cr-design-protocol-2024.md` for HP/AC/damage benchmarks
-by CR. Load `references/trait-and-action-library.md` for trait and
-action patterns.
+Build the stat block using the **actual 2024 Monster Manual layout**
+— a structurally different format from 2014, not a renamed version of
+it. Load `references/cr-design-protocol-2024.md` for HP/AC/damage
+benchmarks by CR. Load `references/trait-and-action-library.md` for
+trait and action patterns.
 
-The stat block sections, in order:
+The 2024 format differs from 2014 in four structural ways: saving
+throws are folded into the ability table (no separate "Saving Throws"
+line), damage and condition immunities merge into a single
+**Immunities** line, an **Initiative** line and an optional **Gear**
+line are new, and the CR line always carries the integrated
+proficiency bonus. The stat block sections, in order:
 
-```
-[Name]
-[Size] [Type] ([Tags]), [Alignment]
+```markdown
+**[Name]**
+*[Size] [Type] ([tags]), [Alignment]*
 
-AC      [value]
-HP      [average] ([dice formula])
-Speed   [walk] ft., [other modes as relevant]
+**AC** [X]  **Initiative** +[X] ([10+X])
+**HP** [X] ([formula])
+**Speed** [X ft., other modes as relevant]
 
-         STR     DEX     CON     INT     WIS     CHA
-        XX (+X) XX (+X) XX (+X) XX (+X) XX (+X) XX (+X)
+| Ability | Score | Mod | Save |
+|---|---|---|---|
+| STR | XX | +X | +X |
+| DEX | XX | +X | +X |
+| CON | XX | +X | +X |
+| INT | XX | +X | +X |
+| WIS | XX | +X | +X |
+| CHA | XX | +X | +X |
 
-Saving Throws   [list]
-Skills          [list with bonuses]
-Damage Resistances/Immunities/Vulnerabilities    [as relevant]
-Condition Immunities                              [as relevant]
-Senses          [special senses] passive Perception [value]
-Languages       [list, or —]
-CR              [value] (XP [value]); PB +[value]
+**Skills** [list with bonuses] / **Vulnerabilities** [damage types] /
+**Resistances** [damage types] /
+**Immunities** [damage types, then conditions — one merged line] /
+**Gear** [equipment carried, if any] / **Senses** [special senses,]
+Passive Perception [value] / **Languages** [list, or "—"] /
+**CR** [value] (XP [value]; PB +[value])
 
-Traits
-[Trait Name]. [Description]
+**Traits**
+**[Trait Name].** [Description]
 ...
 
-Actions
-Multiattack. [Description]
-[Action Name]. [Attack roll or save, range/reach, target, damage, effect]
+**Actions**
+**Multiattack.** [Description]
+**[Action Name].** *Melee Attack Roll:* +[X], reach [X] ft. *Hit:*
+[Y] ([dice] + [mod]) [damage type] damage.
 ...
 
-Bonus Actions (if any)
-[Action Name]. [Description]
+**Bonus Actions** (if any)
+**[Action Name].** [Description]
 
-Reactions (if any)
-[Reaction Name]. [Description]
+**Reactions** (if any)
+**[Reaction Name].** [Description]
 
-Legendary Actions (CR 11+ if applicable)
+**Legendary Actions** (CR 11+ if applicable)
 [Costs X actions per turn description]
-[Action 1] (Cost X)
-[Action 2] (Cost X)
+**[Action 1] (Costs X Actions).** [Description]
+**[Action 2] (Costs X Actions).** [Description]
 ...
 ```
+
+Only include a field line (**Skills**, **Vulnerabilities**,
+**Resistances**, **Immunities**, **Gear**) when the creature actually
+has something for it — never emit an empty field line.
+
+**Save-based actions** use this syntax instead of an attack roll:
+
+> **[Action Name].** *Constitution Saving Throw:* DC [X], [target].
+> *Failure:* [effect]. *Success:* [effect, or "Half damage."]
+
+**Forbidden 2014 syntax.** Never emit the following outside a section
+explicitly labeled *Legacy* (see Step 3):
+- `Melee Weapon Attack:` — the 2024 phrase is `Melee Attack Roll:`
+- `, +X to hit with spell attacks` in a Spellcasting/Innate
+  Spellcasting trait — 2024 states only `(spell save DC X)`; a spell
+  that makes an attack roll gets its own `Melee/Ranged Attack Roll:`
+  action entry instead
+- `Saving Throws` as a separate stat block line — 2024 folds saves
+  into the ability table's **Save** column
+- `Condition Immunities` as a line separate from damage immunities —
+  2024 merges both into a single **Immunities** line
+- `Challenge X (Y XP)` without an integrated proficiency bonus — 2024
+  always appends `; PB +X` to the **CR** line
 
 **Balance discipline:**
 - Use the CR benchmarks (see references) as anchors, not as rigid
@@ -179,13 +219,24 @@ Legendary Actions (CR 11+ if applicable)
   signature spike damage; use them for the creature's defining
   attack.
 
-### Step 3 — Lair Actions, Regional Effects, Variants (CR 5+)
+### Step 3 — Variants (CR 5+) + Legacy Lair Actions / Regional Effects
 
-For creatures CR 5+ with a permanent dwelling, include:
+The 2024 Monster Manual dropped lair actions and regional effects
+entirely — no CR 5+ entry in the 2024 corpus has either. Offer them
+only as an **opt-in, 2014-style flavor add-on**, clearly labeled
+*Legacy*, and only when the user explicitly asks for them or the
+creature is a dedicated lair-holding boss. Variants are unaffected —
+they stay standard, non-Legacy content for CR 5+ creatures.
 
-**Lair Actions.** Up to 3 actions the lair takes on initiative count
-20 (losing initiative ties). Pick from a recurring menu thematically
-linked to the creature. Example for a swamp hag:
+**Variants.** 1–2 sub-types of the creature that share the base
+stat block with tweaks (e.g., Coastal Swamp Hag with swim speed +
+amphibious; Crone-Stage Swamp Hag with extra legendary action).
+Each variant has a 1-paragraph description and a stat delta.
+
+**Legacy: Lair Actions.** *(2014-style flavor, opt-in only.)* Up to
+3 actions the lair takes on initiative count 20 (losing initiative
+ties). Pick from a recurring menu thematically linked to the
+creature. Example for a swamp hag:
 
 > On initiative count 20 (losing initiative ties), the hag takes a
 > lair action to cause one of the following effects; the hag can't
@@ -196,15 +247,10 @@ linked to the creature. Example for a swamp hag:
 > - *The hag whispers a victim's secret aloud, audible everywhere in
 >   the lair...*
 
-**Regional Effects.** 2–4 environmental phenomena within ~1 mile of
-the lair that signal the creature's presence and warp the world
-around it. Effects persist while the creature lives and fade 1d10
-days after its death.
-
-**Variants.** 1–2 sub-types of the creature that share the base
-stat block with tweaks (e.g., Coastal Swamp Hag with swim speed +
-amphibious; Crone-Stage Swamp Hag with extra legendary action).
-Each variant has a 1-paragraph description and a stat delta.
+**Legacy: Regional Effects.** *(2014-style flavor, opt-in only.)*
+2–4 environmental phenomena within ~1 mile of the lair that signal
+the creature's presence and warp the world around it. Effects
+persist while the creature lives and fade 1d10 days after its death.
 
 ### Step 4 — Lore and Ecology
 
@@ -291,18 +337,22 @@ Monster Manual 2024 entry. Use this structure:
 [The full stat block in the format shown in Step 2. Use a code block
 or table for readability.]
 
-## Lair Actions, Regional Effects, and Variants
-*(CR 5+ only; omit for lower CRs)*
-
-### Lair Actions
-[3 actions, formatted as above.]
-
-### Regional Effects
-[2–4 effects with persistence note.]
+## Variants and Legacy Options
+*(CR 5+ only; omit for lower CRs. Lair Actions and Regional Effects
+are 2014-style opt-in extras — the 2024 MM dropped both — include
+them only on request, under the Legacy heading.)*
 
 ### Variants
 
 **[Variant Name].** [Description and stat delta.]
+
+### Legacy: Lair Actions
+*(2014-style flavor, opt-in only.)*
+[3 actions, formatted as above.]
+
+### Legacy: Regional Effects
+*(2014-style flavor, opt-in only.)*
+[2–4 effects with persistence note.]
 
 ## Ecology
 
@@ -368,7 +418,9 @@ purple prose; favor concrete sensory detail.
 ### CR 5–10 (Mid-tier threats, mini-bosses)
 
 - Include all six steps
-- Lair Actions if the creature has a permanent dwelling
+- Legacy lair actions only if the user explicitly wants 2014-style
+  flavor and the creature has a permanent dwelling — not default
+  2024 MM content
 - Variants: 1 alternative form
 - Legendary actions: rarely; only if creature is a tier-defining
   threat
@@ -386,14 +438,18 @@ purple prose; favor concrete sensory detail.
 ### CR 18–20 (Tier 4 capstones)
 
 - All of the above, polished
-- Mythic actions (a second "phase" of legendary actions triggered
-  by HP threshold) become available
-- Cosmic-scale ecology and regional effects
+- Legacy mythic actions (a second "phase" of legendary actions
+  triggered by HP threshold) are available as an opt-in extra — this
+  is 2020 Theros design, absent from the 2024 MM corpus; use only on
+  request
+- Cosmic-scale ecology; Legacy regional effects are opt-in only
 
 ### CR 21+ (Demigod-tier, cosmic threats)
 
-- Mythic actions standard
-- Cosmic regional effects (extending 10+ miles, planar bleed-through)
+- Legacy mythic actions available as an opt-in extra (Theros 2020
+  design, absent from the 2024 corpus — not 2024 MM standard)
+- Legacy cosmic regional effects (extending 10+ miles, planar
+  bleed-through) as an opt-in extra
 - The creature *changes the world* by existing; ecology section
   becomes a small worldbuilding piece
 - Plot hooks become campaign-scale, not session-scale
@@ -473,6 +529,13 @@ content.
 
 Load these as needed — not all at once.
 
+- `../../references/5e-2024-baseline.md` — Plugin-wide shared
+  baseline: 2024 conditions, damage types, recharge/rest semantics,
+  the CR → XP → PB table, the MM 2024 stat block layout, and the
+  2024 deltas (surprise, potion timing, no lair actions/regional
+  effects, merged Immunities, additive encounter budgets, social
+  attitudes). Load first for any of these — the skill's own
+  references below build on it, they don't redefine it.
 - `references/cr-design-protocol-2024.md` — D&D 5e 2024 Challenge
   Rating design protocol. HP / AC / DPR / attack bonus / save DC
   benchmarks by CR. Adjustment guidance for resistances, immunities,
@@ -489,7 +552,8 @@ Load these as needed — not all at once.
 - `references/trait-and-action-library.md` — Recurring 5e trait and
   action patterns: Pack Tactics, Magic Resistance, Charge, Recharge
   X-X, Multiattack templates, Reaction patterns (Parry, Riposte,
-  Mage Slayer), Legendary Action menus, Lair Action templates.
+  Mage Slayer), Legendary Action menus, and (Legacy, opt-in only)
+  Lair Action / Regional Effect / Mythic Action templates.
 - `references/lore-templates.md` — Category-specific ecology
   templates: apex predator, ambush hunter, swarm, scavenger,
   parasite, sentient collective, undead echo, fiendish bargain,
