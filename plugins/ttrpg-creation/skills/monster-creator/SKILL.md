@@ -192,6 +192,10 @@ has something for it — never emit an empty field line.
 **Forbidden 2014 syntax.** Never emit the following outside a section
 explicitly labeled *Legacy* (see Step 3):
 - `Melee Weapon Attack:` — the 2024 phrase is `Melee Attack Roll:`
+- `, +X to hit with spell attacks` in a Spellcasting/Innate
+  Spellcasting trait — 2024 states only `(spell save DC X)`; a spell
+  that makes an attack roll gets its own `Melee/Ranged Attack Roll:`
+  action entry instead
 - `Saving Throws` as a separate stat block line — 2024 folds saves
   into the ability table's **Save** column
 - `Condition Immunities` as a line separate from damage immunities —

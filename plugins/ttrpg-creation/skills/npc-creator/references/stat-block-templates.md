@@ -162,7 +162,7 @@ lines — see monster-creator's SKILL.md ("Stat block layout" section,
 
 ```
 **Spellcasting.** [Name] is a [level]th-level cleric. Their spellcasting 
-ability is Wisdom (spell save DC [number], +[number] to hit with spell attacks). 
+ability is Wisdom (spell save DC [number]). 
 They have the following cleric spells prepared:
 
 - Cantrips (at will): [list]
@@ -170,6 +170,13 @@ They have the following cleric spells prepared:
 - 2nd level ([slots] slots): [list]
 [etc.]
 ```
+
+2024 syntax: the trait states only the save DC, no "+[number] to hit
+with spell attacks" suffix (that's the 2014 form). A prepared spell
+that makes an attack roll (e.g. Sacred Flame is save-based, but
+Guiding Bolt or a cantrip attack spell is not) gets its own action
+entry with `Melee Attack Roll:` / `Ranged Attack Roll:` and its own
+`+[number]`, same as monster-creator's convention.
 
 **Choosing Spells:**
 - Match spells to character concept and role

@@ -401,7 +401,24 @@ Or:
 ***Multiattack.*** The wizard makes three attacks with its staff.
 ```
 
-**Spellcasting (innate spellcasting) format:**
+**Spellcasting (innate spellcasting) format — 2024:**
+```
+***Spellcasting.*** The creature casts the following spells, using
+Intelligence as the spellcasting ability (spell save DC 14):
+
+At will: prestidigitation, fire bolt, mage hand
+1/day each: invisibility, hold person
+1/week each: fly, scorching ray
+```
+
+The trait states only the save DC. If one of the listed spells makes
+an attack roll (here, *fire bolt*), it gets its own action entry with
+`Ranged Attack Roll: +6` — the same unified attack-roll syntax a
+weapon uses — rather than baking a "to hit" bonus into the
+Spellcasting trait text.
+
+**2014 pattern — flag as legacy.** Older stat blocks fold the attack
+bonus into the trait itself:
 ```
 ***Spellcasting.*** The wizard casts one of the following spells,
 using Intelligence as the spellcasting ability (spell save DC 14,
@@ -411,16 +428,8 @@ At will: detect magic, light, mage hand
 3/day: misty step, scorching ray
 1/day: animate objects, lightning bolt
 ```
-
-Or in the more recent unified 2024 syntax:
-```
-***Spellcasting.*** The creature casts the following spells, using
-Intelligence as the spellcasting ability (spell save DC 14):
-
-At will: prestidigitation, fire bolt, mage hand
-1/day each: invisibility, hold person
-1/week each: fly, scorching ray
-```
+The `, +X to hit with spell attacks` clause is a 2014 tell — flag it
+on sight, same as `Melee Weapon Attack:`.
 
 ---
 

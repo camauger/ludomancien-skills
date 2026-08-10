@@ -74,8 +74,8 @@ adjust the listed HP downward accordingly OR keep HP and bump CR.
 
 ### Innate Spellcasting
 > The [creature]'s spellcasting ability is [Cha/Wis/Int] (spell save
-> DC [X], +[Y] to hit with spell attacks). It can innately cast the
-> following spells, requiring no material components:
+> DC [X]). It can innately cast the following spells, requiring no
+> material components:
 > At will: [spells]
 > 3/day each: [spells]
 > 1/day each: [spells]
@@ -84,11 +84,16 @@ adjust the listed HP downward accordingly OR keep HP and bump CR.
 than learned (dragons, fiends, fey, celestials).
 **Power cost:** Each spell tier contributes to offensive CR; calculate
 the most-used effective spell as base damage.
+**2024 note:** the trait itself states only the save DC — no "+[Y] to
+hit with spell attacks" suffix (that's 2014 phrasing). If a listed
+spell makes an attack roll (e.g. Fire Bolt), give it its own action
+entry using the unified `Melee Attack Roll:` / `Ranged Attack Roll:`
+syntax with its own `+[Y]` bonus, same as a weapon attack.
 
 ### Spellcasting
 > The [creature] is an [Nth]-level spellcaster. Its spellcasting
-> ability is [Cha/Wis/Int] (spell save DC [X], +[Y] to hit with spell
-> attacks). It has the following [class] spells prepared:
+> ability is [Cha/Wis/Int] (spell save DC [X]). It has the following
+> [class] spells prepared:
 > Cantrips (at will): [spells]
 > 1st level (Nslots): [spells]
 > ...
@@ -98,6 +103,10 @@ monsters). Distinct from Innate Spellcasting in that components are
 required and slots are tracked.
 **Power cost:** Use the highest-impact prepared spell as the
 offensive anchor.
+**2024 note:** same as Innate Spellcasting above — no "+[Y] to hit
+with spell attacks" in the trait text. Attack-roll cantrips/spells
+(Fire Bolt, Toll the Dead as an attack, etc.) get their own
+`Melee/Ranged Attack Roll: +[Y]` action entry.
 
 ### Shapechanger
 > The [creature] can use its action to polymorph into a Small or

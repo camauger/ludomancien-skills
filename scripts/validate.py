@@ -379,6 +379,8 @@ def validate_agent(
         return
     text = agent_file.read_text(encoding="utf-8")
 
+    check_referenced_files(agent_file.parent, text, report.errors)
+
     before = len(report.warnings)
     check_cross_skill_refs(all_skill_names, text, report.warnings)
     for i in range(before, len(report.warnings)):

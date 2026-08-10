@@ -290,14 +290,20 @@ At will: [spell 1], [spell 2]
 
 ```
 ***Spellcasting.*** The [creature] is a Xth-level spellcaster. Its
-spellcasting ability is [Ability] (spell save DC X, +X to hit with
-spell attacks). The [creature] has the following spells prepared:
+spellcasting ability is [Ability] (spell save DC X). The [creature]
+has the following spells prepared:
 
 Cantrips (at will): [list]
 1st level (X slots): [list]
 2nd level (X slots): [list]
 ...
 ```
+
+Same rule as Innate/Spell-like Abilities above: no "+X to hit with
+spell attacks" in the trait text — that clause is a 2014 tell (see
+Attack Syntax). A prepared spell that makes an attack roll gets its
+own `Melee Attack Roll:` / `Ranged Attack Roll:` action entry with its
+own `+X`.
 
 ---
 
@@ -353,6 +359,10 @@ Cantrips (at will): [list]
 | Recharge | Recharge |
 | Recharge after a Long Rest | Recharge après un Repos long |
 | Saving Throw | Jet de sauvegarde |
+| Melee Attack Roll: | Jet d'attaque au corps à corps : |
+| Ranged Attack Roll: | Jet d'attaque à distance : |
+| Melee or Ranged Attack Roll: | Jet d'attaque au corps à corps ou à distance : |
+| Hit: | Touché : |
 | Damage | Dégâts |
 | Damage Resistance | Résistance aux dégâts |
 | Damage Immunity | Immunité aux dégâts |
@@ -397,11 +407,25 @@ Cantrips (at will): [list]
 | Slashing damage | Dégâts tranchants |
 | Thunder damage | Dégâts de tonnerre |
 
-### Attack syntax in French
+### Attack syntax in French — 2024
 
+```
+[Nom de l'arme]. Jet d'attaque au corps à corps : +X, allonge 1,5 m.
+Touché : Y (Zd6+W) dégâts tranchants.
+```
+
+(Allonge = reach; touché = hit.) Like the English form, 2024 drops the
+"au toucher" ("to hit") suffix and the explicit "une cible" ("one
+target") clause — the attack-bonus number stands alone, and single-
+target is implied.
+
+**2014 pattern — flag as legacy.** The pre-2024 French form keeps both
+of those:
 ```
 [Nom de l'arme]. Attaque d'arme au corps à corps : +X au toucher,
 allonge 1,5 m, une cible. Touché : Y (Zd6+W) dégâts tranchants.
 ```
-
-(Allonge = reach; au toucher = to hit; touché = hit)
+`Attaque d'arme au corps à corps :` (and its ranged counterpart
+`Attaque d'arme à distance :`) is the French equivalent of the
+`Melee Weapon Attack:` 2014 tell — flag it on sight, same as the
+English form.

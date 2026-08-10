@@ -94,6 +94,8 @@ structural choices that the playtest validated.
 
 Grouped by severity. Each finding has location and fix proposal.
 
+**Critical: {n} | High: {n} | Medium: {n} | Low: {n} | Info: {n}**
+
 ### Critical
 
 - **{Location}** — {Description.} **Fix:** {Concrete change.}
@@ -106,7 +108,11 @@ Grouped by severity. Each finding has location and fix proposal.
 
 - ...
 
-### Low / Notes
+### Low
+
+- ...
+
+### Info
 
 - ...
 

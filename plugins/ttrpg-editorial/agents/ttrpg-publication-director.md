@@ -119,7 +119,7 @@ investment.
 2. Invoke `ttrpg-cliche-buster` via Skill tool with the relevant content
    excerpts.
 3. Capture findings: the `cliche_density` metric (per
-   `references/output-contract.md`) per category, each flagged cliché's
+   `../references/output-contract.md`) per category, each flagged cliché's
    severity, and proposed alternatives.
 
 **Decision criteria** (against the skill's `cliche_density` metric):
@@ -196,7 +196,7 @@ personas. Catch design flaws that mechanics-and-style audits miss.
    - 4–5 player personas (let the skill pick defaults; or specify if
      the author has a target audience in mind).
 2. Capture the four-pass output: mechanical audit (severity-graded
-   findings, per `references/output-contract.md`: Critical / High /
+   findings, per `../references/output-contract.md`: Critical / High /
    Medium / Low / Info), simulated play transcript, per-persona
    feedback, cross-referenced synthesis (Pass 4 verdict — one of `Ready
    to run` / `Ready with minor fixes` / `Needs targeted revision` /
@@ -235,7 +235,7 @@ structure, brand alignment, publication compliance, publication verdict).
 **Decision criteria:**
 This is the **gate stage** — never skip. The reviewer's Axis 7 verdict
 (`Ready` / `Ready with Caveats` / `Conditional` / `Major Revision` — the
-skill-verdict vocabulary in `references/output-contract.md`) feeds
+skill-verdict vocabulary in `../references/output-contract.md`) feeds
 directly into the director's final launch verdict via that contract's
 mapping: Ready → Launch-Ready, Ready with Caveats → Launch-Ready with
 Caveats, Conditional → Conditional, Major Revision → Major Revision
@@ -250,7 +250,7 @@ and mechanical bar and still be a legal or platform-policy liability.
 
 **Skill:** `ttrpg-supplement-reviewer` (its Axis 6, Publication
 Compliance) — or invoke the reviewer's Axis 6 checklist standalone via
-`references/compliance-checklist.md` if Stage 5 was skipped or already
+`../references/compliance-checklist.md` if Stage 5 was skipped or already
 ran without the compliance axis (e.g., against an older manuscript
 snapshot).
 
@@ -262,7 +262,7 @@ snapshot).
    updated listing/metadata the reviewer didn't see (e.g., the actual
    DriveThruRPG listing draft, not just the manuscript), invoke
    `ttrpg-supplement-reviewer`'s Axis 6 directly, or read
-   `references/compliance-checklist.md` and apply it yourself against
+   `../references/compliance-checklist.md` and apply it yourself against
    the product and its listing.
 3. Capture per-block findings (Licensing / AI Declaration / Safety /
    Accessibility), each item's Blocking/Non-blocking status translated
@@ -281,7 +281,7 @@ snapshot).
   disclosable AI-generated content present with no confirmed listing
   declaration, or an unverified/unconfirmed licence-compatibility
   claim): Treat as a launch blocker in the final synthesis — this is a
-  **Critical** finding per `references/output-contract.md`, on par with
+  **Critical** finding per `../references/output-contract.md`, on par with
   a Critical stat-block-validator finding or a "Major Revision" reviewer
   verdict. Do not launch until resolved.
 - **Only Non-blocking items outstanding** (safety-warning placement,
@@ -376,7 +376,7 @@ Rank findings by:
    feedback with zero discrete Critical findings, per Stage 4's own halt
    condition — or an unresolved Blocking item from Stage 5b's compliance
    checklist (undeclared AI content, an unverified or failing licence
-   claim) — all named per `references/output-contract.md`).
+   claim) — all named per `../references/output-contract.md`).
 2. **High-impact polish** — issues that significantly improve the
    product but don't block launch (multiple cliché flags, 10+ tics,
    "Needs Work" verdict on a market axis).
@@ -389,7 +389,7 @@ Rank findings by:
 ### Verdict
 
 Synthesize into one of four launch verdicts. These map 1:1 to the skill
-verdicts defined in `references/output-contract.md` — the director never
+verdicts defined in `../references/output-contract.md` — the director never
 invents a fifth label or renames one of the four:
 
 - **Launch-Ready.** All gates passed. No blockers. Minor polish only.

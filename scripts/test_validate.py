@@ -23,6 +23,7 @@ import tempfile
 import unittest
 from datetime import date
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -98,6 +99,53 @@ class CheckReferencedFilesTests(unittest.TestCase):
             errors: list[str] = []
             validate.check_referenced_files(skill_dir, skill_md_text, errors)
             self.assertEqual(errors, [])
+
+
+class ValidateAgentReferencedFilesTests(unittest.TestCase):
+    """validate_agent must run check_referenced_files, not just
+    check_cross_skill_refs — an agent citing a references/*.md that
+    doesn't exist on disk (e.g. a wrong relative-path depth) is exactly
+    the phantom-reference failure mode the check exists to catch, and it
+    must surface as an ERROR, not pass silently."""
+
+    def test_agent_citing_missing_reference_is_an_error(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            plugin_dir = Path(tmp) / "plugin"
+            agents_dir = plugin_dir / "agents"
+            agents_dir.mkdir(parents=True)
+            agent_file = agents_dir / "fake-agent.md"
+            agent_file.write_text(
+                "---\nname: fake-agent\ndescription: "
+                + "x" * 40
+                + "\n---\n\nSee `../references/absent.md` for details.\n",
+                encoding="utf-8",
+            )
+            report = validate.Report()
+            with patch.object(validate, "ROOT", Path(tmp)):
+                validate.validate_agent(agent_file, report, {"fake-agent"})
+            self.assertEqual(len(report.errors), 1)
+            self.assertIn("references/absent.md", report.errors[0])
+
+    def test_agent_citing_existing_reference_is_not_an_error(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            plugin_dir = Path(tmp) / "plugin"
+            agents_dir = plugin_dir / "agents"
+            agents_dir.mkdir(parents=True)
+            (plugin_dir / "references").mkdir()
+            (plugin_dir / "references" / "present.md").write_text(
+                "hi", encoding="utf-8"
+            )
+            agent_file = agents_dir / "fake-agent.md"
+            agent_file.write_text(
+                "---\nname: fake-agent\ndescription: "
+                + "x" * 40
+                + "\n---\n\nSee `../references/present.md` for details.\n",
+                encoding="utf-8",
+            )
+            report = validate.Report()
+            with patch.object(validate, "ROOT", Path(tmp)):
+                validate.validate_agent(agent_file, report, {"fake-agent"})
+            self.assertEqual(report.errors, [])
 
 
 class CheckScriptsCompileTests(unittest.TestCase):

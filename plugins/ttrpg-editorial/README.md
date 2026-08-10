@@ -10,7 +10,7 @@ Audit éditorial, playtest, mise en marché et orchestration de pipeline pour su
 | `ttrpg-cliche-buster` | Détection des clichés et alternatives créatives (FR/EN) |
 | `name-revision` | Remplacement des noms fantasy génériques générés par IA |
 | `editorial-tic-auditor` | Audit des tics récurrents dans la fiction long-form |
-| `ttrpg-playtest-orchestrator` | Playtest multi-passes (audit mécanique, simulation 4-5 personas, retours en voix, synthèse) — 5e 2024, OSR, PbtA, FitD |
+| `ttrpg-playtest-orchestrator` | Playtest multi-passes (audit mécanique, simulation 5 personas + Chaos en option, retours en voix, synthèse) — 5e 2024, OSR, PbtA, FitD |
 | `digital-product-evaluator` | Évaluation commerciale DriveThruRPG 4 axes (listing, pricing, visuels, positionnement) — modes pre-launch et post-launch |
 | `adventure-converter` | Conversion d'aventures et suppléments entre systèmes : 5e 2014 → 5e 2024, 5e → PF2e, 5e → OSR (B/X, OSE, Shadowdark), 5e → narratif. Audit source + matrice de conversion + livrable converti + notes GM |
 | `stat-block-validator` | Audit mécanique de stat blocks D&D 5e 2024 (format MM 2024, arithmétique, math CR offensive/défensive, action economy, vocabulaire 2024). Pure validation, non-éditorial |

@@ -62,14 +62,14 @@ except ImportError:
 
 System = Literal["5e2024", "5e2014", "osr", "pbta", "fitd", "generic"]
 Mode = Literal["full", "quick", "narrative"]
-Severity = Literal["critical", "high", "medium", "low", "note"]
+Severity = Literal["critical", "high", "medium", "low", "info"]
 
 SEVERITY_ORDER: dict[Severity, int] = {
     "critical": 0,
     "high": 1,
     "medium": 2,
     "low": 3,
-    "note": 4,
+    "info": 4,
 }
 
 DEFAULT_MODEL = "claude-sonnet-4-6"
@@ -420,7 +420,7 @@ def pass_mechanical_audit(
         "before publication or before a session.\n\n"
         f"System context: {SYSTEM_DESCRIPTIONS[config.system]}\n\n"
         "Output format: a Markdown report with one section per severity (Critical, High, Medium, "
-        "Low, Notes), followed by a final required '## GM Usability Check' section (see below). "
+        "Low, Info), followed by a final required '## GM Usability Check' section (see below). "
         "Each finding is a bullet with three required parts:\n"
         "- **{Location}** — {What is mechanically wrong, specific, with numbers or fictional "
         "facts.} **Fix:** {Concrete change. Not 'rebalance' — actual numerical or structural "
@@ -704,9 +704,7 @@ def _parse_findings_from_markdown(text: str) -> list[Finding]:
         "high": "high",
         "medium": "medium",
         "low": "low",
-        "low / notes": "low",
-        "notes": "note",
-        "note": "note",
+        "info": "info",
     }
 
     for raw_line in text.splitlines():
@@ -940,32 +938,48 @@ def render_report(report: PlaytestReport) -> str:
     return "\n".join(parts)
 
 
+SEVERITY_LABELS: dict[Severity, str] = {
+    "critical": "Critical",
+    "high": "High",
+    "medium": "Medium",
+    "low": "Low",
+    "info": "Info",
+}
+
+
+def _severity_count_line(findings: list[Finding]) -> str:
+    """Render the per-severity count summary promised by SKILL.md
+    ("Output: list of `Finding` objects, plus a per-severity count summary
+    `Critical: n | High: n | Medium: n | Low: n | Info: n`") and required
+    by the director's Stage 4 gate, which reads these counts directly."""
+    counts: dict[Severity, int] = {sev: 0 for sev in SEVERITY_ORDER}
+    for f in findings:
+        counts[f.severity] += 1
+    return " | ".join(
+        f"{SEVERITY_LABELS[sev]}: {counts[sev]}"
+        for sev in ("critical", "high", "medium", "low", "info")
+    )
+
+
 def _render_findings_by_severity(findings: list[Finding]) -> str:
-    """Group findings by severity into Markdown sections."""
+    """Group findings by severity into Markdown sections, preceded by the
+    per-severity count summary line."""
     groups: dict[Severity, list[Finding]] = {
         "critical": [],
         "high": [],
         "medium": [],
         "low": [],
-        "note": [],
+        "info": [],
     }
     for f in findings:
         groups[f.severity].append(f)
 
-    labels: dict[Severity, str] = {
-        "critical": "Critical",
-        "high": "High",
-        "medium": "Medium",
-        "low": "Low",
-        "note": "Notes",
-    }
-
-    parts: list[str] = []
-    for severity in ("critical", "high", "medium", "low", "note"):
+    parts: list[str] = [f"\n**{_severity_count_line(findings)}**\n"]
+    for severity in ("critical", "high", "medium", "low", "info"):
         items = groups[severity]
         if not items:
             continue
-        parts.append(f"\n### {labels[severity]}\n")
+        parts.append(f"\n### {SEVERITY_LABELS[severity]}\n")
         for f in items:
             parts.append(f.as_markdown())
     return "\n".join(parts) + "\n"
