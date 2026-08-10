@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Revue de designer JDR — ludomancien-skills (2026-08-07)</title>
+<style>
+:root{
+  --accent:#475569; --accent-dark:#334155; --soft:#eef1f5;
+  --text:#1e293b; --muted:#64748b; --border:#d7dde5; --bg:#f8fafc;
+  --amber-bg:#fdf6ec; --amber-bd:#e3c48a; --blue-bg:#eef2f7; --blue-bd:#b8c4d4;
+  --ok:#3f6212; --bad:#9a3412;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:16px;line-height:1.65}
+h1,h2,h3,h4{font-family:"Iowan Old Style",Palatino,"Palatino Linotype",Georgia,serif;color:var(--accent-dark);line-height:1.25}
+code{background:var(--soft);border:1px solid var(--border);border-radius:4px;padding:.08em .35em;font-size:.88em;font-family:Consolas,"Cascadia Mono",Menlo,monospace}
+a{color:var(--accent)}
+/* ---------- header ---------- */
+header.page{background:#fff;border-bottom:1px solid var(--border);padding:1.6rem 2rem 1.2rem}
+header.page h1{margin:0 0 .35rem;font-size:1.9rem}
+.meta{color:var(--muted);font-size:.92rem}
+.progress-wrap{margin-top:1rem}
+.progress-label{font-size:.85rem;color:var(--muted);margin-bottom:.3rem}
+.progress-bar{height:10px;background:var(--soft);border:1px solid var(--border);border-radius:6px;overflow:hidden}
+.progress-fill{height:100%;width:0;background:var(--accent);transition:width .25s ease}
+.toolbar{margin-top:.9rem;display:flex;gap:.5rem;flex-wrap:wrap}
+.toolbar button{background:#fff;border:1px solid var(--border);border-radius:6px;padding:.4rem .8rem;
+  font:inherit;font-size:.85rem;color:var(--accent-dark);cursor:pointer}
+.toolbar button:hover{background:var(--soft)}
+.toolbar button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* ---------- layout ---------- */
+.layout{display:flex;gap:2rem;align-items:flex-start;padding:1.5rem 2rem}
+nav.toc{position:sticky;top:1rem;flex:0 0 250px;background:#fff;border:1px solid var(--border);
+  border-radius:8px;padding:1rem;max-height:calc(100vh - 2rem);overflow:auto}
+nav.toc h2{margin:0 0 .6rem;font-size:1rem}
+nav.toc ul{list-style:none;margin:0;padding:0}
+nav.toc li{margin:.15rem 0}
+nav.toc a{display:block;padding:.3rem .5rem;border-radius:5px;text-decoration:none;font-size:.88rem;color:var(--text)}
+nav.toc a:hover{background:var(--soft)}
+nav.toc a.active{background:var(--soft);color:var(--accent-dark);font-weight:600}
+main{flex:1;min-width:0}
+/* ---------- sections ---------- */
+details.sec{background:#fff;border:1px solid var(--border);border-radius:8px;margin:0 0 1rem}
+details.sec>summary{list-style:none;cursor:pointer;padding:.9rem 1.2rem;display:flex;align-items:center;gap:.6rem;
+  font-family:"Iowan Old Style",Palatino,Georgia,serif;font-size:1.25rem;font-weight:700;color:var(--accent-dark)}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:8px}
+.chev{display:inline-block;transition:transform .18s ease;color:var(--muted);font-size:.85em}
+details[open]>summary .chev{transform:rotate(90deg)}
+.badge{margin-left:auto;font-family:inherit;font-size:.78rem;font-weight:600;color:var(--accent-dark);
+  background:var(--soft);border:1px solid var(--border);border-radius:999px;padding:.15rem .6rem;font-family:-apple-system,"Segoe UI",sans-serif}
+.sec-body{padding:.2rem 1.4rem 1.2rem;border-top:1px solid var(--soft)}
+.sec-body h3{margin:1.4rem 0 .5rem;font-size:1.08rem}
+.sec-body h4{margin:1.1rem 0 .4rem;font-size:.98rem}
+/* ---------- tables ---------- */
+.tbl{overflow-x:auto;margin:.8rem 0;border:1px solid var(--border);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{border-bottom:1px solid var(--border);padding:.5rem .7rem;text-align:left;vertical-align:top}
+th{background:var(--soft);color:var(--accent-dark);white-space:nowrap}
+tr:last-child td{border-bottom:none}
+/* ---------- callouts ---------- */
+.note{border-left:4px solid var(--blue-bd);background:var(--blue-bg);padding:.7rem 1rem;border-radius:0 8px 8px 0;margin:.9rem 0}
+.warn{border-left:4px solid var(--amber-bd);background:var(--amber-bg);padding:.7rem 1rem;border-radius:0 8px 8px 0;margin:.9rem 0}
+/* ---------- checklists ---------- */
+ul.checks{list-style:none;margin:.4rem 0 1rem;padding:0}
+ul.checks li{margin:.25rem 0}
+ul.checks label{display:flex;gap:.6rem;align-items:flex-start;padding:.42rem .6rem;border-radius:6px;cursor:pointer}
+ul.checks label:hover{background:var(--soft)}
+ul.checks input{margin-top:.3rem;flex:0 0 auto;width:1rem;height:1rem;accent-color:var(--accent)}
+ul.checks input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+ul.checks li.done label{text-decoration:line-through;color:var(--muted)}
+.star{color:var(--accent-dark);font-weight:700}
+.sev{font-size:.78rem;font-weight:600;border-radius:999px;padding:.05rem .55rem;border:1px solid;white-space:nowrap}
+.sev.b{color:var(--bad);border-color:#e7c1ac;background:#fdf1ea}
+.sev.h{color:#92400e;border-color:#e3c48a;background:var(--amber-bg)}
+.sev.m{color:var(--accent-dark);border-color:var(--border);background:var(--soft)}
+footer.page{padding:1rem 2rem 2.5rem;color:var(--muted);font-size:.85rem}
+/* ---------- mobile ---------- */
+@media (max-width:900px){
+  .layout{flex-direction:column;padding:1rem}
+  nav.toc{position:static;flex:none;width:100%;max-height:none}
+  header.page{padding:1.2rem 1rem}
+}
+/* ---------- print ---------- */
+@media print{
+  nav.toc,.toolbar,.progress-wrap{display:none}
+  details.sec{border:none}
+  details.sec>summary{padding-left:0}
+  .chev{display:none}
+  body{background:#fff}
+  details.sec:not([open])>.sec-body{display:block!important}
+}
+</style>
+</head>
+<body>
+<header class="page">
+  <h1>Revue de designer JDR — marketplace <code>ludomancien-skills</code></h1>
+  <p class="meta"><strong>Date :</strong> 2026-08-07 · <strong>Périmètre :</strong> 28 skills + 3 agents + infrastructure (v1.4.0) · <strong>Méthode :</strong> lecture intégrale (SKILL.md, references/, agents, scripts, infra) par quatre passes parallèles, puis synthèse croisée. Jumeau de <code>docs/revue-designer-2026-08-07.md</code>.</p>
+  <div class="progress-wrap">
+    <div class="progress-label" id="prog-label">Plan d'action : 0 / 0 tâches (0 %)</div>
+    <div class="progress-bar" role="progressbar" aria-labelledby="prog-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="prog-bar">
+      <div class="progress-fill" id="prog-fill"></div>
+    </div>
+  </div>
+  <div class="toolbar">
+    <button type="button" id="btn-expand">Tout déplier</button>
+    <button type="button" id="btn-collapse">Tout replier</button>
+    <button type="button" id="btn-reset">Réinitialiser les cases</button>
+  </div>
+</header>
+
+<div class="layout">
+<nav class="toc" aria-label="Table des matières">
+  <h2>Sommaire</h2>
+  <ul>
+    <li><a href="#verdict">Verdict d'ensemble</a></li>
+    <li><a href="#forces">Ce qui est réellement bon</a></li>
+    <li><a href="#maladies">Les sept maladies transversales</a></li>
+    <li><a href="#plugins">Revue condensée par plugin</a></li>
+    <li><a href="#plan">Plan d'action priorisé</a></li>
+    <li><a href="#brainstorm">Brainstorm — nouveaux skills &amp; outils</a></li>
+    <li><a href="#premier">Ce que je ferais en premier</a></li>
+  </ul>
+</nav>
+
+<main>
+
+<details class="sec" id="verdict" open>
+<summary><span class="chev">▶</span>Verdict d'ensemble</summary>
+<div class="sec-body">
+<p>Le marketplace est <strong>structurellement au-dessus des standards du genre</strong> : workflows homogènes en six étapes, frontières inter-skills déclarées, progressive disclosure via <code>references/</code>, CHANGELOG qui documente le <em>pourquoi</em> des décisions, boucle galerie → références déjà éprouvée (dons Zarathar → feat-creator v1.4.0). Trois agents aux patterns réellement distincts. C'est un vrai système de production, pas une collection de prompts.</p>
+<p>Mais la revue révèle <strong>trois maladies systémiques</strong> qui minent la promesse centrale (« publication-ready, 2024 rules ») :</p>
+<ol>
+<li><strong>La conformité 2024 est inégale et parfois factice.</strong> <code>feat-creator</code> est du vrai 2024 vérifié ; <code>encounter-builder</code> du 2024 avec régressions ; <code>monster-creator</code>, <code>npc-creator</code>, <code>backgrounds</code> et — ironie maximale — <code>stat-block-validator</code> sont du 2014 remaquillé. Le validateur de conformité 2024 recalerait un vrai stat block du MM 2024.</li>
+<li><strong>Des promesses documentaires non tenues</strong> : quatre fichiers <code>references/</code> chargés par les skills éditoriaux <strong>n'existent pas</strong>, deux scripts Python de QA promis n'existent pas, la fusion des deux skills de tables d100 est annoncée mais n'a jamais eu lieu.</li>
+<li><strong>Pas de contrat de sortie commun</strong> : le <code>ttrpg-publication-director</code> attend des métriques et nomenclatures que 4 de ses 7 stages ne produisent pas ; <code>scenario-architect</code> produit un brief que <code>scenario-writer</code> ne sait pas consommer.</li>
+</ol>
+<div class="note">💡 Rien de fatal — l'ossature est saine, les corrections sont localisées et le niveau d'exactitude visé est atteignable (feat-creator le prouve). Mais tant que ces chantiers ne sont pas faits, chaque output « publication-ready » exige la vérification manuelle que les skills prétendent épargner.</div>
+</div>
+</details>
+
+<details class="sec" id="forces">
+<summary><span class="chev">▶</span>Ce qui est réellement bon (à préserver et propager)</summary>
+<div class="sec-body">
+<ul>
+<li><span class="star">★</span> <strong>urban-d100-encounters §7.6 (règles anti-tic P1–P7)</strong> — la meilleure section du repo : modes de défaillance LLM réels, quantifiés, issus de six cycles éditoriaux. Personne d'autre ne documente ça.</li>
+<li><span class="star">★</span> <strong>feat-creator</strong> — le standard de rigueur du marketplace : anatomie 2024 exacte, monnaie de calibrage falsifiable (« +1 ASI ≈ ½ feat »), verdict d'une ligne obligatoire, audit de stacking sur les sets.</li>
+<li><strong>editorial-tic-auditor</strong> — taxonomie S/P/V/D/M/A/R/F/O/G remarquable ; l'insistance que les tics fréquentiels exigent un comptage (pas une lecture) est rare et juste.</li>
+<li><strong>ttrpg-supplement-reviewer, axe Table Utility</strong> — « scène jouable » définie opérationnellement, « info trouvable en 10 secondes », le « DC 15 problem » comme signature IA.</li>
+<li><strong>ttrpg-playtest-orchestrator, persona-coverage map</strong> — « un scénario qui perd un archétype perd 20 % de la table » : artefact d'audit réellement innovant.</li>
+<li><span class="star">★</span> <strong>midjourney-prompt-auditor</strong> — 7 checks opérationnels PASS/FAIL, distinction « tension productive vs conflit » de niveau expert.</li>
+<li><strong>dungeon-creator, triade disable/bypass/suffer</strong> + télégraphie inversement proportionnelle à la létalité — du design de pièges moderne.</li>
+<li><strong>scenario-writer, cœur théorique</strong> — three-clue rule, structure nodale, Dynamic Timeline : la synthèse Alexandrian appliquée proprement.</li>
+<li><strong>digital-product-evaluator</strong> — le seul skill qui <em>date</em> ses chiffres périssables : cette pratique devrait devenir une convention du repo.</li>
+<li><strong>bestiary-builder</strong> — framework de cohérence avant génération, roster pré-validé, audits par batch : l'architecture orchestrale de référence.</li>
+<li><strong>Le CHANGELOG lui-même</strong> — mémoire de design, pas un log.</li>
+</ul>
+</div>
+</details>
+
+<details class="sec" id="maladies">
+<summary><span class="chev">▶</span>Les sept maladies transversales</summary>
+<div class="sec-body">
+
+<h3>1. Références fantômes et promesses vides <span class="sev b">bloquant</span></h3>
+<ul>
+<li><code>ttrpg-supplement-reviewer</code> charge <code>system-mechanics.md</code>, <code>brand-profiles.md</code>, <code>stat-block-validation.md</code> — <strong>aucun n'existe</strong> (le dossier <code>references/</code> du skill n'existe même pas). L'axe Brand Alignment repose sur du vide.</li>
+<li><code>editorial-tic-auditor</code> exige un cross-check contre <code>references/tic-library.md</code> — <strong>inexistant</strong>.</li>
+<li><code>urban-d100-encounters</code> prescrit <code>check_injection.py</code> et <code>check_sensory_match.py</code> — <strong>inexistants</strong> ; et affirme que <code>generate_encounters.py</code> exécute le scan anti-tic — le script réel (dans le dossier de <em>l'autre</em> skill) ne le fait pas.</li>
+<li>Pointeurs morts : <code>settlement-toolkit-creator</code> → « general TTRPG skill » inexistante ; <code>scenario-architect</code> → <code>campaign-architect</code> qui n'existe pas.</li>
+</ul>
+<div class="warn">⚠️ Le modèle improvisera silencieusement à chaque trou — exactement le comportement que ces skills prétendent éradiquer.</div>
+
+<h3>2. Conformité 2024 factice <span class="sev b">bloquant pour la promesse commerciale</span></h3>
+<p>Erreurs factuelles vérifiables, par skill :</p>
+<div class="tbl"><table>
+<thead><tr><th>Skill</th><th>Erreur</th><th>Réalité</th></tr></thead>
+<tbody>
+<tr><td><code>stat-block-validator</code></td><td>Exige « Saves » séparés, « Condition Immunities » séparées, pas de ligne Initiative ni Gear</td><td>Le MM 2024 intègre les saves au tableau (MOD/SAVE), fusionne « Immunities », ajoute Initiative et Gear</td></tr>
+<tr><td><code>stat-block-validator</code></td><td>Table CR étiquetée « 2024 »</td><td>Table de construction du DMG <strong>2014</strong> relabellisée</td></tr>
+<tr><td><code>monster-creator</code></td><td>Template 2014 ; lair actions + effets régionaux « obligatoires CR 5+ » présentés comme 2024</td><td>Le MM 2024 a supprimé lair actions et effets régionaux</td></tr>
+<tr><td><code>monster-creator</code></td><td>Exemples de CR massivement faux dans <code>combat-roles.md</code> (Roper « CR 15 » — réel : 5 ; Ogre « CR 1 » — réel : 2…)</td><td>Document de calibration : dérive d'un à huit crans</td></tr>
+<tr><td><code>monster-creator</code></td><td>Table HP = table DMG (CR 1 = 71–85 PV)</td><td>Les CR 1 publiés tournent à 15–35 PV : les outputs seront des éponges molles</td></tr>
+<tr><td><code>magic-item-creator</code></td><td>Armure +1 = Uncommon, +2 = Rare, +3 = Very Rare</td><td>Officiel : Rare / Very Rare / <strong>Legendary</strong> — sur-récompense d'un tier entier</td></tr>
+<tr><td><code>magic-item-creator</code></td><td>Système de slots corporels + « max 2 rings »</td><td>Aucune règle de slots en 5e (c'est du 3.5/PF)</td></tr>
+<tr><td><code>magic-item-creator</code></td><td>« Eight standard categories »… qui en liste neuf</td><td>Le DMG en compte neuf</td></tr>
+<tr><td><code>spell-creator</code></td><td>Magic Missile « 4d6 piercing », Meteor Swarm « 40d6 split », « 13 classes PHB 2024 »</td><td>3×(1d4+1) force ; 20d6+20d6 par créature ; 12 classes</td></tr>
+<tr><td><code>feat-creator</code></td><td>Boon of Fate « d10 »</td><td>2d4 (seule erreur trouvée — le standard de référence)</td></tr>
+<tr><td><code>encounter-builder</code></td><td>Budgets 2024 <strong>plus</strong> multiplicateur de groupe ×1,25–×2,5</td><td>Double comptage : les budgets 2024 sont additifs précisément parce qu'ils remplacent le multiplicateur — combats un cran sous la difficulté annoncée</td></tr>
+<tr><td><code>encounter-builder</code></td><td>Budget journalier « preserved in 2024 » ; échelle sociale 5 états attribuée au DMG 2024</td><td>Table 2014 abandonnée ; 3 attitudes réelles</td></tr>
+<tr><td><code>backgrounds</code></td><td>Impose Background Feature + tables traits/idéaux/liens/défauts comme « structure 2024 exacte »</td><td>Structure <strong>2014</strong>, supprimée en 2024 (le 2024 : 3 caractéristiques, Origin feat, 2 compétences fixes, outil, équipement/50 po)</td></tr>
+<tr><td><code>npc-creator</code></td><td>Gabarits 2014 (« Melee Weapon Attack », alignement 2014) + formules de CR inventées</td><td>Échoueraient au propre <code>stat-block-validator</code> du marketplace</td></tr>
+<tr><td><code>adventure-converter</code></td><td>Channel Divinity : deltas contradictoires, aucun conforme 2024</td><td>2 emplois niv. 2, 3 au niv. 6, +1/repos court</td></tr>
+<tr><td><code>ttrpg-print-design</code></td><td>Saddle-stitch « divisible par 2 »</td><td>Divisible par <strong>4</strong> (une feuille pliée = 4 pages) — refus d'imprimeur garanti</td></tr>
+</tbody>
+</table></div>
+<p><strong>Aussi</strong> : la surprise 2024 (avantage à l'initiative) n'apparaît nulle part ; la potion en Bonus Action (2024) non plus — deux changements qui affectent directement encounter-builder, dungeon-creator et magic-item-creator.</p>
+
+<h3>3. Contrats d'interface rompus <span class="sev h">élevée</span></h3>
+<ul>
+<li><code>ttrpg-publication-director</code> : cite « cliché density % » (que <code>ttrpg-cliche-buster</code> ne produit pas), « Critical/High » (le validator émet Major/Medium/Minor), « blocking findings » (le playtest émet critical/high/…), « Publish/Conditional/… » (le reviewer émet Ready/Almost/Not Yet/Rethink). <strong>4 stages sur 7 orchestrent des sorties mal nommées ou inexistantes.</strong></li>
+<li><code>scenario-architect</code> → <code>scenario-writer</code> : le brief est spécifié côté architecte, jamais consommé côté writer. Pire : l'architecte propose 8 patterns structurels, le writer n'en sait construire qu'un (nodal). Un brief « heist » ou « siege » arrive sans gabarit.</li>
+<li>Seuils contradictoires : DC clustering flaggé à &gt;40 % (tic-auditor) vs &gt;60 % (supplement-reviewer) — deux verdicts opposés possibles sur le même manuscrit.</li>
+</ul>
+
+<h3>4. La fusion ttrpg-tables jamais exécutée <span class="sev h">élevée</span></h3>
+<p><code>urban-d100-encounters</code> porte « <em>Fused from urban-d100-encounters + random-encounter-creator</em> » — mais <code>random-encounter-creator</code> existe toujours : triggers en collision, taxonomies divergentes (11 thèmes vs 6 types), doctrine des noms propres contradictoire. Le script et les meilleures références vivent dans le skill « zombie ». Rien n'est tracé au CHANGELOG.</p>
+
+<h3>5. Doctrines internes contradictoires <span class="sev m">moyenne</span></h3>
+<ul>
+<li><strong>Trois standards de read-aloud</strong> : scenario-writer impose 3–5 <em>lignes</em> ; read-aloud-crafter fixe 3–4 <em>paragraphes</em> (Literary : 5) ; aucun n'arbitre.</li>
+<li><strong>Le triangle Midjourney</strong> : générateur et tarot produisent des prompts poétiques verbeux que <code>midjourney-prompt-auditor</code> — même plugin — fait réécrire. Trois doctrines de navigation de filtres dupliquées. Aucun producteur ne prescrit l'audit en QA.</li>
+<li><strong>Maren</strong> : nom banni Tier 3 par <code>name-revision</code>… et utilisé comme exemple maison par <code>ttrpg-supplement-reviewer</code>. Symptôme : aucune source de vérité du canon de marque.</li>
+<li>read-aloud-crafter viole ses propres règles (l'exemple Erotica scripte les réactions corporelles du joueur, pitfall proscrit trois pages plus loin).</li>
+</ul>
+
+<h3>6. Angle mort conformité, légal et sécurité <span class="sev h">élevée (intent commercial)</span></h3>
+<p>Aucun stage, aucun skill ne couvre : licences (SRD 5.1 CC-BY vs SRD 5.2, ORC, licence Shadowdark), <strong>déclaration de contenu IA obligatoire sur DriveThruRPG</strong> (risque de retrait de fiche — critique pour cette maison), content warnings structurés et safety tools, accessibilité (PDF taggés, contrastes). Le verdict « Launch-Ready » du director est optimiste au sens juridique. Le playtest simulé ne se déclare jamais comme simulation — « playtested! » sur une fiche produit sur cette seule foi serait mensonger.</p>
+
+<h3>7. Le DPR comme monnaie unique + gravité Velnaris <span class="sev m">moyenne, de fond</span></h3>
+<ul>
+<li>Monster, spell et item calibrent en dégâts ; contrôle, mobilité, déni d'action et information sont des suppléments qualitatifs. Une monnaie secondaire partagée (« action ennemie déniée × probabilité d'échec au save ») rendrait les trois calibrages cohérents — feat-creator a ouvert la voie (« questions fermées par repos »).</li>
+<li>Le même exemplaire Velnaris (Cirelle, Morvaine, Maison des Vœux Rouges) traverse npc-creator, scenario-writer, faction-creator et read-aloud-crafter : tout output générique est tiré vers le noir-érotique urbain. Les registres Sensuel/Suggestif du tarot + la checklist Fantasy Vixens de l'auditeur trouent la frontière « contenu adulte → fantasy-vixens-skills » du README.</li>
+</ul>
+</div>
+</details>
+
+<details class="sec" id="plugins">
+<summary><span class="chev">▶</span>Revue condensée par plugin</summary>
+<div class="sec-body">
+
+<h3>ttrpg-creation</h3>
+<div class="tbl"><table>
+<thead><tr><th>Skill</th><th>État</th><th>Le point clé</th></tr></thead>
+<tbody>
+<tr><td><code>feat-creator</code></td><td><span class="star">★</span> Référence</td><td>Corriger Boon of Fate (2d4) ; ajouter courbe DPR du rider PB par palier</td></tr>
+<tr><td><code>scenario-writer</code></td><td>Solide, 3 failles structurelles</td><td>Aucun budget de pacing (risque de scénario de 15 000 mots injouable en 4 h) ; ses exemples violent le fail-forward qu'il prêche ; pas d'intake du brief de l'architecte</td></tr>
+<tr><td><code>dungeon-creator</code></td><td>Solide</td><td>DCs de pièges plats sous-calibrés en tier 3–4 ; pas de lien au budget journalier ; fonction « puzzle » sans bibliothèque</td></tr>
+<tr><td><code>encounter-builder</code></td><td>Bon cœur, math à trancher</td><td>Double comptage budget 2024 × multiplicateur ; frameworks maison (chase, social 5 états) à ré-étiqueter comme tels</td></tr>
+<tr><td><code>monster-creator</code></td><td>Refonte nécessaire</td><td>Table HP et exemples de CR faux, format 2014, lair actions présentées comme 2024</td></tr>
+<tr><td><code>magic-item-creator</code></td><td>Refonte des tables</td><td>Raretés d'armures décalées d'un tier, slots inventés, prix 2014</td></tr>
+<tr><td><code>spell-creator</code></td><td>Bon, benchmarks à vérifier</td><td>Dés de sorts nommés faux ; aucun benchmark de soins (manque le plus criant)</td></tr>
+<tr><td><code>npc-creator</code></td><td>Bon design, stats fausses</td><td>Tiers + portrayal excellents ; stat blocks 2014 + formules CR inventées</td></tr>
+<tr><td><code>faction-creator</code></td><td>Bon, statique</td><td>Manque un « tour de faction » (objectif + horloge + action par downtime) ; secrets des templates eux-mêmes clichés</td></tr>
+<tr><td><code>settlement-toolkit-creator</code></td><td>Le plus maigre</td><td>Zéro références pour le livrable le plus long ; zéro intégration déclarée ; settlement statique</td></tr>
+<tr><td><code>backgrounds</code></td><td>Erreur factuelle majeure</td><td>La structure produite est du 2014 (Feature + traits) vendue comme du 2024</td></tr>
+<tr><td><code>read-aloud-crafter</code></td><td>Bon, contradictoire</td><td>Trois standards de longueur en conflit ; « What do you do? » systématique = tic ; aucune règle de préservation des indices</td></tr>
+<tr><td><code>scenario-architect</code> (agent)</td><td>Excellent dialogue</td><td>Pas de question lignes/voiles au stage tonal ; stages 4 et 7 redondants ; renvoi vers agent inexistant</td></tr>
+<tr><td><code>bestiary-builder</code> (agent)</td><td>Excellente architecture</td><td>Budget tokens sous-estimé ×2–4 ; validator opt-in alors qu'il devrait être opt-out pour intent publication ; hérite des maths de monster-creator × N créatures</td></tr>
+</tbody>
+</table></div>
+
+<h3>ttrpg-editorial</h3>
+<div class="tbl"><table>
+<thead><tr><th>Skill</th><th>État</th><th>Le point clé</th></tr></thead>
+<tbody>
+<tr><td><code>ttrpg-supplement-reviewer</code></td><td>Meilleure grille, fondations vides</td><td>3 références fantômes ; manque axe conformité (licence, warnings, accessibilité)</td></tr>
+<tr><td><code>editorial-tic-auditor</code></td><td>Le plus sophistiqué</td><td>tic-library.md fantôme ; calibré pour anthologies érotiques, faux positifs garantis sur du vocabulaire mécanique JDR</td></tr>
+<tr><td><code>ttrpg-cliche-buster</code></td><td>Mûr</td><td>Ne produit pas la « cliché density » que le director attend ; bibliothèque 100 % med-fan (rien horreur/urbain/romance)</td></tr>
+<tr><td><code>name-revision</code></td><td>Utile, sur-bannit</td><td>Interdit Astrid/Edmund/Marcus (le problème est la fréquence, pas le nom) ; anglocentrique ; contradictions internes</td></tr>
+<tr><td><code>ttrpg-playtest-orchestrator</code></td><td>Excellent concept</td><td>Ne dit jamais que c'est une <em>simulation</em> ; personas tous engagés et compétents (manquent le casual et le disruptif)</td></tr>
+<tr><td><code>digital-product-evaluator</code></td><td>Le plus « métier »</td><td>Omission de la politique IA de DTRPG (le trou le plus grave) ; licences absentes ; itch.io survendu</td></tr>
+<tr><td><code>adventure-converter</code></td><td>Cadrage exemplaire</td><td>Erreur Channel Divinity dans son propre exemple canonique ; licences des systèmes cibles absentes</td></tr>
+<tr><td><code>stat-block-validator</code></td><td>Utile, promesse inversée</td><td>Son « format MM 2024 canonique » est du 2014 ; nomenclatures de sévérité incohérentes</td></tr>
+<tr><td><code>ttrpg-publication-director</code> (agent)</td><td>Bonne architecture</td><td>4 stages sur 7 avec contrats d'interface rompus ; aucun stage conformité</td></tr>
+</tbody>
+</table></div>
+
+<h3>ttrpg-tables · ttrpg-print · jdr-fr</h3>
+<div class="tbl"><table>
+<thead><tr><th>Skill</th><th>État</th><th>Le point clé</th></tr></thead>
+<tbody>
+<tr><td><code>urban-d100-encounters</code></td><td><span class="star">★</span> (règles anti-tic)</td><td>Fusion à exécuter ; scripts QA fantômes ; aucune spec d'usabilité table (mise en page d100, budgets de mots, export VTT)</td></tr>
+<tr><td><code>random-encounter-creator</code></td><td>Zombie</td><td>À déprécier/fusionner ; script daté (modèle codé en dur, code mort, tracker qui matche « man » dans « woman »)</td></tr>
+<tr><td><code>ttrpg-print-design</code></td><td>Bons fondamentaux</td><td>Saddle-stitch ÷4 ; specs encre ≠ POD DTRPG ; angle mort majeur : le PDF <em>numérique</em> (signets, hyperliens, printer-friendly) — là où se font les ventes</td></tr>
+<tr><td><code>midjourney-prompt-generator</code></td><td>Riche, figé</td><td>Pinné avril 2025 sans mécanisme de fraîcheur ; contredit son propre auditeur ; 983 lignes en monolithe</td></tr>
+<tr><td><code>midjourney-prompt-auditor</code></td><td><span class="star">★</span></td><td>Rendre les house styles pluggables ; pondérer la sévérité des 7 checks ; dater les connaissances de version</td></tr>
+<tr><td><code>tarot-card-portrait</code></td><td>Dense</td><td>Le dernier kilomètre manque (bordure/typo en post-prod, format carte imprimée) ; arcanes mineurs absents ; scope adulte non documenté</td></tr>
+<tr><td><code>mots-rares-jdr</code></td><td>Bien conçu</td><td><strong>Risque d'hallucination étymologique non traité</strong> (vérification CNRTL/Littré à rendre bloquante) ; zéro SEO/maillage interne</td></tr>
+<tr><td><code>fanzine-advice</code></td><td>Bon contenu, mal rangé</td><td>Skill 100 % anglophone dans le plugin francophone ; anecdotes de table fabriquées sans règle d'authenticité</td></tr>
+</tbody>
+</table></div>
+
+<h3>Infrastructure</h3>
+<ul>
+<li><code>validate.py</code> : propre mais purement structurel — ne vérifie ni l'existence des fichiers référencés (les références fantômes passent), ni la compilation des scripts, ni les collisions de triggers, ni la politique de langue. Le dépassement des 1536 caractères de description (troncature silencieuse de la découverte) n'est qu'un warning.</li>
+<li>Aucune CI (un workflow de 10 lignes rendrait la validation contractuelle).</li>
+<li>Aucun mécanisme de dépréciation (dont <code>random-encounter-creator</code> a besoin aujourd'hui).</li>
+<li>Galerie d'exemples : excellent mécanisme, couverture quasi nulle (1 exemple pour 28 skills) ; le frontmatter ne capture pas la version du plugin — impossible de s'en servir comme baseline de régression.</li>
+<li>Versioning : bon contrat, mais la refonte « v3.0 » d'urban-d100 est hors système et non tracée.</li>
+</ul>
+</div>
+</details>
+
+<details class="sec" id="plan" data-checklist>
+<summary><span class="chev">▶</span>Plan d'action priorisé<span class="badge" data-badge>0/0</span></summary>
+<div class="sec-body">
+
+<h3>P0 — Restaurer la crédibilité de la promesse (avant tout usage commercial)</h3>
+<ul class="checks">
+<li><label><input type="checkbox" data-key="p0-1"><span>Écrire les 4 références fantômes (<code>brand-profiles.md</code>, <code>system-mechanics.md</code>, <code>tic-library.md</code>) ou supprimer les injonctions — et déléguer l'axe 2 du reviewer à <code>stat-block-validator</code></span></label></li>
+<li><label><input type="checkbox" data-key="p0-2"><span>Passe de fact-checking règles 2024 sur toutes les tables de référence mécaniques (liste en §2 des maladies — ce sont ces tables que le modèle citera mot pour mot)</span></label></li>
+<li><label><input type="checkbox" data-key="p0-3"><span>Corriger <code>stat-block-validator</code> contre un vrai stat block MM 2024 (Initiative, MOD/SAVE, Immunities fusionnées, Gear) et assumer la provenance DMG 2014 du CR-math</span></label></li>
+<li><label><input type="checkbox" data-key="p0-4"><span>Refondre <code>backgrounds</code> sur la vraie structure PHB 2024 (Feature et tables de traits → option « Legacy 2014 » étiquetée)</span></label></li>
+<li><label><input type="checkbox" data-key="p0-5"><span>Exécuter la fusion ttrpg-tables : déprécier <code>random-encounter-creator</code>, rapatrier script + références, unifier la taxonomie, tracer au CHANGELOG</span></label></li>
+<li><label><input type="checkbox" data-key="p0-6"><span>Corriger saddle-stitch (÷4) et les limites d'encre POD dans <code>ttrpg-print-design</code></span></label></li>
+</ul>
+
+<h3>P1 — Fiabiliser le système (contrats et cohérence)</h3>
+<ul class="checks">
+<li><label><input type="checkbox" data-key="p1-1"><span>Définir un <strong>contrat de sortie normalisé</strong> (schéma commun de sévérité + verdicts) imposé aux 8 skills éditoriaux, et réécrire les decision criteria du director dessus — la correction au plus fort levier du repo</span></label></li>
+<li><label><input type="checkbox" data-key="p1-2"><span>Documenter l'intake du Scenario Design Brief côté <code>scenario-writer</code> + ajouter 2–3 gabarits structurels non-nodaux (heist, time-pressure) alignés sur les 8 patterns de l'architecte</span></label></li>
+<li><label><input type="checkbox" data-key="p1-3"><span>Créer <code>references/shared/5e-2024-baseline.md</code> : conditions, types de dégâts, recharges, table CR/XP unique, layout de stat block, deltas 2024 — source de vérité pour les 4 bibliothèques d'effets parallèles</span></label></li>
+<li><label><input type="checkbox" data-key="p1-4"><span>Unifier la doctrine read-aloud (formats nommés : Flash / Standard / Set-piece) entre scenario-writer et read-aloud-crafter</span></label></li>
+<li><label><input type="checkbox" data-key="p1-5"><span>Réconcilier le triangle Midjourney : exemples conformes aux 7 checks, audit prescrit en QA, une seule référence filter-navigation partagée, notes de péremption de version</span></label></li>
+<li><label><input type="checkbox" data-key="p1-6"><span>Ajouter un stage/axe <strong>Conformité</strong> au pipeline éditorial : licences (SRD 5.2/ORC/Shadowdark), déclaration IA DTRPG, content warnings + safety tools, accessibilité minimale</span></label></li>
+<li><label><input type="checkbox" data-key="p1-7"><span>Ajouter la clause « Limites de la simulation » au playtest-orchestrator + persona « Chaos » + mini-pass GM usability</span></label></li>
+<li><label><input type="checkbox" data-key="p1-8"><span>Trancher le double comptage XP d'encounter-builder (budgets additifs 2024 purs)</span></label></li>
+<li><label><input type="checkbox" data-key="p1-9"><span>Vérification étymologique bloquante (CNRTL/Littré) + bloc SEO dans <code>mots-rares-jdr</code> ; franciser ou reloger <code>fanzine-advice</code> + règle d'authenticité des anecdotes</span></label></li>
+</ul>
+
+<h3>P2 — Outillage et durcissement</h3>
+<ul class="checks">
+<li><label><input type="checkbox" data-key="p2-1"><span>CI GitHub Actions exécutant <code>validate.py</code> enrichi : existence des fichiers référencés, <code>py_compile</code> des scripts, renvois inter-skills valides, collisions de triggers, langue par plugin, 1536 caractères en erreur</span></label></li>
+<li><label><input type="checkbox" data-key="p2-2"><span>Écrire les scripts anti-tic promis (<code>check_injection.py</code>, <code>check_sensory_match.py</code>) — une fois écrits, ils <em>sont</em> le premier eval automatisé du repo</span></label></li>
+<li><label><input type="checkbox" data-key="p2-3"><span>Statut <code>deprecated</code> (frontmatter + plugin.json) et convention de retrait</span></label></li>
+<li><label><input type="checkbox" data-key="p2-4"><span>Convention <code>last-verified: YYYY-MM</code> pour les skills adossés à des plateformes mouvantes (Midjourney, DTRPG) + warning de validate.py</span></label></li>
+<li><label><input type="checkbox" data-key="p2-5"><span>Version du plugin dans le frontmatter des exemples curés ; viser 1 exemple curé par skill (8 prioritaires : tables, tarot, monster, scenario)</span></label></li>
+<li><label><input type="checkbox" data-key="p2-6"><span>Purger les pointeurs morts (« general TTRPG skill », « campaign-architect ») ; retirer « Maren » de la liste bannie ou du canon maison</span></label></li>
+</ul>
+</div>
+</details>
+
+<details class="sec" id="brainstorm">
+<summary><span class="chev">▶</span>Brainstorm — nouveaux skills, agents et outils</summary>
+<div class="sec-body">
+
+<h3>Combler les trous du pipeline draft → launch</h3>
+<ol>
+<li><strong><code>listing-writer</code></strong> <em>(ttrpg-editorial)</em> — le gap béant : <code>digital-product-evaluator</code> <em>juge</em> un listing que personne n'écrit. Génère blurb, tags, keywords, catégorie, plan de preview PDF curé — puis s'auto-évalue via l'evaluator. Fermerait la boucle Stage 7 du director.</li>
+<li><strong><code>compliance-gate</code></strong> <em>(ttrpg-editorial)</em> — le stage manquant : licence par système cible, déclaration IA DTRPG, content warnings structurés, crédits d'art et polices, accessibilité minimale. Verdict bloquant/non-bloquant. Petit skill, gros risque couvert.</li>
+<li><strong><code>copyedit-fr</code></strong> <em>(jdr-fr ou ttrpg-editorial)</em> — personne ne traque coquilles, accords, orthotypographie française (espaces insécables, guillemets « ») entre « manuscrit validé » et « PDF ». Complément naturel du tic-auditor (pattern vs ligne à ligne).</li>
+<li><strong><code>playtest-kit</code></strong> <em>(ttrpg-editorial)</em> — le pont simulation → réel : kit de playtest humain (formulaire de feedback ciblé sur les findings du playtest simulé, protocole de session, grille de dépouillement). Rend honnête la mention « playtested ».</li>
+<li><strong><code>errata-manager</code></strong> <em>(ttrpg-editorial)</em> — post-launch : mise à jour de fichiers DTRPG, changelog produit, gestion des retours clients.</li>
+</ol>
+
+<h3>Créer ce que les frontières excluent aujourd'hui</h3>
+<ol start="6">
+<li><strong><code>subclass-creator</code></strong> <em>(ttrpg-creation)</em> — l'exclusion la plus répétée du repo (« class features are out of scope » dans feat-creator, spell-creator, backgrounds…). La demande homebrew n°1 après les monstres. Le squelette éprouvé (workflow 6 étapes, calibration nommée, anti-patterns) est prêt à être répliqué.</li>
+<li><strong><code>species-creator</code></strong> <em>(ttrpg-creation)</em> — les espèces 2024 (plus d'ASI raciaux, traits repensés) sont un terrain de homebrew massif et mal calibré. Même moule.</li>
+<li><strong><code>trap-and-puzzle-creator</code></strong> <em>(ttrpg-creation)</em> — monster-creator avoue qu'aucun skill ne couvre les pièges… alors que dungeon-creator a une bibliothèque. Extraire, enrichir (puzzles — la fonction de salle existe sans contenu), scaler par tier avec les bandes de sévérité DMG 2024.</li>
+<li><strong><code>wilderness-encounter-tables</code></strong> ou extension d'urban-d100 — aucun équivalent non-urbain (voyage, hex crawl, mer, Underdark). La machinerie anti-tic est réutilisable telle quelle.</li>
+<li><strong><code>treasure-budgeter</code></strong> <em>(ttrpg-creation)</em> — dungeon-creator promet des Treasure Summaries sans ancres chiffrées ; magic-item-creator a une cadence par tier jamais croisée. Un petit skill « budget de récompenses par niveau/site/campagne » relierait les deux.</li>
+</ol>
+
+<h3>Agents et outillage de campagne</h3>
+<ol start="11">
+<li><strong><code>campaign-prep-agent</code></strong> — déjà pressenti au CHANGELOG (pattern « mémoire persistante », non exploré) : prep hebdomadaire de session avec mémoire cross-sessions (état des factions, horloges, PNJ vivants/morts, fils ouverts). Répond aussi au constat « scenario-architect conçoit toujours ex nihilo alors que le cas réel du MJ est l'insertion dans un existant ».</li>
+<li><strong><code>campaign-bible</code></strong> <em>(équivalent JDR de series-continuity)</em> — source de vérité du canon : noms publiés (le problème Maren), lieux, factions, timeline. Modes BUILD/GUARD/AUDIT déjà éprouvés côté fiction ; le porter au canon Ludomancien/Zarathar/Velnaris résoudrait la friction name-revision ↔ catalogue.</li>
+<li><strong><code>gm-screen-extractor</code></strong> — transforme un produit fini en aides de table condensées : fiche PNJ 6 lignes, cheat sheet de rencontre, écran une page. Répond au constat récurrent « le dossier complet n'est pas ce que le MJ a sous les yeux en session ».</li>
+<li><strong><code>vtt-exporter</code></strong> — export Foundry/JSON structuré des tables d100, stat blocks et rencontres. Trivial techniquement, grosse valeur produit.</li>
+<li><strong><code>session-formats</code></strong> — adapter les outputs aux séances réelles de 2–3 h (le défaut 4–6 h de scenario-writer ignore la pratique dominante) : one-page dungeon, one-shot express, formats courts de fanzine.</li>
+</ol>
+
+<h3>Infrastructure</h3>
+<ol start="16">
+<li><strong>Harnais d'evals de skills</strong> — le chaînon manquant : fixtures + verdicts attendus par skill (une d20 passée au scan anti-tic, un jeu de prompts MJ avec verdicts de l'auditeur, un stat block 2024 officiel que le validator doit déclarer conforme — test qui échouerait aujourd'hui, et c'est tout l'intérêt).</li>
+<li><strong><code>FEEDBACK.md</code> par skill</strong> — la boucle mémoire per-skill existe côté utilisateur (MEMORY.md) mais rien dans le repo ; les déclenchements ratés (le problème n°1 : collisions de triggers) ne sont mesurés nulle part.</li>
+</ol>
+</div>
+</details>
+
+<details class="sec" id="premier">
+<summary><span class="chev">▶</span>Ce que je ferais en premier</summary>
+<div class="sec-body">
+<p>Si une seule journée : la <strong>passe de fact-checking des tables mécaniques</strong> + les <strong>4 références fantômes</strong>. Ce sont les deux chantiers qui séparent « outil impressionnant » de « outil digne de confiance » — et tout le reste du système (director, bestiary-builder, conversions) hérite silencieusement de ces fondations. <code>feat-creator</code> prouve que le niveau d'exactitude visé est atteignable ; il faut juste l'appliquer aux six skills qui ne l'atteignent pas encore.</p>
+</div>
+</details>
+
+</main>
+</div>
+
+<footer class="page">Revue générée le 2026-08-07 · jumeau HTML de <code>docs/revue-designer-2026-08-07.md</code> · les cases cochées sont sauvegardées localement dans ce navigateur.</footer>
+
+<script>
+(function(){
+  var NS='revue-designer-2026-08-07:';
+  var boxes=Array.prototype.slice.call(document.querySelectorAll('ul.checks input[type=checkbox]'));
+  var fill=document.getElementById('prog-fill'),bar=document.getElementById('prog-bar'),label=document.getElementById('prog-label');
+
+  function refresh(){
+    var done=0;
+    boxes.forEach(function(b){
+      b.closest('li').classList.toggle('done',b.checked);
+      if(b.checked)done++;
+    });
+    var total=boxes.length,pct=total?Math.round(done/total*100):0;
+    fill.style.width=pct+'%';
+    bar.setAttribute('aria-valuenow',pct);
+    label.textContent='Plan d’action : '+done+' / '+total+' tâches ('+pct+' %)';
+    document.querySelectorAll('details[data-checklist]').forEach(function(sec){
+      var sb=sec.querySelectorAll('ul.checks input'),sd=0;
+      sb.forEach(function(b){if(b.checked)sd++});
+      var badge=sec.querySelector('[data-badge]');
+      if(badge)badge.textContent=sd+'/'+sb.length;
+    });
+  }
+
+  boxes.forEach(function(b){
+    var k=NS+b.dataset.key;
+    b.checked=localStorage.getItem(k)==='1';
+    b.addEventListener('change',function(){
+      try{localStorage.setItem(k,b.checked?'1':'0')}catch(e){}
+      refresh();
+    });
+  });
+
+  document.getElementById('btn-expand').addEventListener('click',function(){
+    document.querySelectorAll('details.sec').forEach(function(d){d.open=true});
+  });
+  document.getElementById('btn-collapse').addEventListener('click',function(){
+    document.querySelectorAll('details.sec').forEach(function(d){d.open=false});
+  });
+  document.getElementById('btn-reset').addEventListener('click',function(){
+    if(!confirm('Réinitialiser toutes les cases cochées ?'))return;
+    boxes.forEach(function(b){b.checked=false;try{localStorage.removeItem(NS+b.dataset.key)}catch(e){}});
+    refresh();
+  });
+
+  // TOC : ouvre la section ciblée
+  document.querySelectorAll('nav.toc a').forEach(function(a){
+    a.addEventListener('click',function(){
+      var t=document.querySelector(a.getAttribute('href'));
+      if(t&&t.tagName==='DETAILS')t.open=true;
+    });
+  });
+
+  // Scroll-spy
+  var links={};
+  document.querySelectorAll('nav.toc a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a});
+  if('IntersectionObserver' in window){
+    var obs=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          Object.keys(links).forEach(function(k){links[k].classList.remove('active')});
+          var l=links[e.target.id];if(l)l.classList.add('active');
+        }
+      });
+    },{rootMargin:'0px 0px -70% 0px'});
+    document.querySelectorAll('details.sec').forEach(function(d){obs.observe(d)});
+  }
+
+  window.addEventListener('beforeprint',function(){
+    document.querySelectorAll('details.sec').forEach(function(d){d.open=true});
+  });
+
+  refresh();
+})();
+</script>
+</body>
+</html>
