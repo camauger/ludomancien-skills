@@ -652,7 +652,8 @@ A needs-revision = at least one Critical.
 - **Bestiary review** → run validator on each stat block, then run
   `ttrpg-supplement-reviewer` for editorial/flavor review.
 - **Cross-bestiary cohesion** → not in scope; would need a dedicated
-  `bestiary-cohesion-auditor` skill once warranted.
+  bestiary-cohesion-auditor skill once warranted (no such skill exists
+  yet — this is a note on scope, not a reference to invoke).
 - **Encounter calibration** → after validation passes, encounter
   design uses `encounter-builder`.
 - **Cliché audit** → not mechanical; use `ttrpg-cliche-buster` on

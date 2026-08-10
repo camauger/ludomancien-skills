@@ -19,8 +19,11 @@ Exit code 0 si tout est OK, 1 sinon.
 from __future__ import annotations
 
 import json
+import os
+import py_compile
 import re
 import sys
+import tempfile
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -32,6 +35,44 @@ REQUIRED_MARKETPLACE_FIELDS = {"name", "owner", "plugins"}
 REQUIRED_PLUGIN_FIELDS = {"name", "version", "description"}
 REQUIRED_SKILL_FRONTMATTER = {"name", "description"}
 REQUIRED_AGENT_FRONTMATTER = {"name", "description"}
+
+# references/<name>.md or scripts/<name>.py cited from a SKILL.md, with
+# whatever relative path prefix precedes it: "../../" (the convention for
+# pointing at a plugin's shared references/, e.g. `../../references/x.md`)
+# or a sibling skill's directory name (e.g.
+# `urban-d100-encounters/references/x.md`, used by a deprecated skill
+# pointing at the one that superseded it). The leading class covers both,
+# since it's a superset of path characters (letters, digits, `-_./`).
+FILE_REF_PATTERN = re.compile(
+    r"[A-Za-z0-9_\-./]*(?:references|scripts)/[A-Za-z0-9_\-./]+\.(?:md|py)"
+)
+
+# A backticked token that looks like it could be a skill/agent name:
+# lowercase alnum segments joined by at least one hyphen (`foo-bar`,
+# `foo-bar-baz`...). Single words (`python`, `json`) never match.
+SKILL_LIKE_BACKTICK_PATTERN = re.compile(r"`([a-z0-9]+(?:-[a-z0-9]+){1,})`")
+
+# Skill names that are real but live in a *different* marketplace/repo, and
+# are cited here deliberately (each SKILL.md that mentions one says so in
+# prose: "shipped from the fantasy-vixens-skills marketplace", "a different
+# repository from this plugin"). check_cross_skill_refs only knows about
+# this marketplace, so without this allowlist these would warn forever.
+EXTERNAL_SKILL_ALLOWLIST = {
+    "erotica-fantasy-en",
+    "erotica-fantasy-feminine",
+    "erotica-fantasy-fr",
+    "intimate-noir-prose",
+    "midjourney-sensual-art",
+}
+
+
+def _display_path(path: Path) -> str:
+    """Path relative to ROOT when possible, else the raw path (for tests
+    that use a tempdir outside ROOT)."""
+    try:
+        return str(path.relative_to(ROOT))
+    except ValueError:
+        return str(path)
 
 
 @dataclass
@@ -96,6 +137,87 @@ def parse_yaml_frontmatter(text: str) -> dict[str, str] | None:
     return result
 
 
+def check_referenced_files(
+    skill_dir: Path, skill_md_text: str, errors: list[str]
+) -> None:
+    """Every references/<name>.md or scripts/<name>.py cited in the
+    SKILL.md text must actually exist, resolved either against skill_dir
+    (the normal case, and also covers a leading ../.. pointing at the
+    plugin's shared references/) or against skill_dir's parent (the
+    skills/ directory) for a bare sibling-skill reference like
+    `other-skill/references/x.md` — used by deprecated skills pointing at
+    the skill that superseded them. A phantom citation matching neither
+    is exactly the failure mode this check exists to make impossible."""
+    for match in FILE_REF_PATTERN.finditer(skill_md_text):
+        ref = match.group(0)
+        candidates = (
+            Path(os.path.normpath(str(skill_dir / ref))),
+            Path(os.path.normpath(str(skill_dir.parent / ref))),
+        )
+        if not any(c.exists() for c in candidates):
+            errors.append(
+                f"{_display_path(skill_dir)}/SKILL.md: cites missing file "
+                f"'{ref}'"
+            )
+
+
+def check_scripts_compile(plugin_dir: Path, errors: list[str]) -> None:
+    """Every *.py shipped anywhere under a plugin must at least compile.
+    Compiles to a throwaway temp file so this never leaves __pycache__
+    droppings in the working tree."""
+    with tempfile.TemporaryDirectory() as tmp_dir:
+        for i, py_file in enumerate(sorted(plugin_dir.rglob("*.py"))):
+            cfile = str(Path(tmp_dir) / f"{i}.pyc")
+            try:
+                py_compile.compile(str(py_file), cfile=cfile, doraise=True)
+            except py_compile.PyCompileError as exc:
+                errors.append(
+                    f"{_display_path(py_file)}: fails to compile: {exc.msg}"
+                )
+
+
+def check_description_length(
+    desc: str, errors: list[str], warnings: list[str], location: str
+) -> None:
+    """<30 chars is suspiciously short (warning, unchanged). >1536 chars
+    used to be a warning, but Claude Code's discovery mechanism silently
+    truncates at that length, so a description this long is functionally
+    broken, not merely a style nit — it's now an error."""
+    length = len(desc)
+    if length < 30:
+        warnings.append(f"{location}: description suspiciously short")
+    if length > 1536:
+        errors.append(
+            f"{location}: description >1536 chars ({length}), exceeds "
+            f"Claude Code's truncation limit"
+        )
+
+
+def check_cross_skill_refs(
+    all_skill_names: set[str], skill_md_text: str, warnings: list[str]
+) -> None:
+    """A backticked, skill-shaped token (`foo-bar`) that matches no known
+    skill/agent/plugin name is suspicious — likely a phantom reference to
+    a skill that was renamed, never built, or only aspirational.
+
+    Two deliberate exclusions to avoid false positives without weakening
+    detection:
+      - the token itself is a known name -> fine, real reference.
+      - the token is a strict prefix of a known name (e.g. `mots-rares`
+        next to the real skill `mots-rares-jdr`) -> it's a tag/fragment,
+        not a broken reference to a skill that should exist standalone.
+    """
+    seen: set[str] = set()
+    for match in SKILL_LIKE_BACKTICK_PATTERN.finditer(skill_md_text):
+        token = match.group(1)
+        if token in all_skill_names or token in seen:
+            continue
+        if any(name.startswith(token + "-") for name in all_skill_names):
+            continue
+        seen.add(token)
+        warnings.append(f"possible unknown skill/agent reference: `{token}`")
+
+
 def validate_marketplace(report: Report) -> dict | None:
     if not MARKETPLACE_FILE.exists():
         report.err(f"missing: {MARKETPLACE_FILE.relative_to(ROOT)}")
@@ -135,13 +257,22 @@ def validate_plugin(plugin_dir: Path, report: Report) -> dict | None:
     return data
 
 
-def validate_skill(skill_dir: Path, report: Report) -> None:
+def validate_skill(
+    skill_dir: Path, report: Report, all_skill_names: set[str]
+) -> None:
     skill_md = skill_dir / "SKILL.md"
     rel = skill_dir.relative_to(ROOT)
     if not skill_md.exists():
         report.err(f"missing SKILL.md: {rel}")
         return
     text = skill_md.read_text(encoding="utf-8")
+
+    check_referenced_files(skill_dir, text, report.errors)
+    before = len(report.warnings)
+    check_cross_skill_refs(all_skill_names, text, report.warnings)
+    for i in range(before, len(report.warnings)):
+        report.warnings[i] = f"{rel}/SKILL.md: {report.warnings[i]}"
+
     fm = parse_yaml_frontmatter(text)
     if fm is None:
         report.err(f"{rel}/SKILL.md: no valid YAML frontmatter")
@@ -155,16 +286,17 @@ def validate_skill(skill_dir: Path, report: Report) -> None:
             f"{rel}/SKILL.md: frontmatter name '{fm['name']}' "
             f"doesn't match folder name '{skill_dir.name}'"
         )
-    if len(fm.get("description", "")) < 30:
-        report.warn(f"{rel}/SKILL.md: description suspiciously short")
-    if len(fm.get("description", "")) > 1536:
-        report.warn(
-            f"{rel}/SKILL.md: description >1536 chars, "
-            f"will be truncated by Claude Code"
-        )
+    check_description_length(
+        fm.get("description", ""),
+        report.errors,
+        report.warnings,
+        f"{rel}/SKILL.md",
+    )
 
 
-def validate_agent(agent_file: Path, report: Report) -> None:
+def validate_agent(
+    agent_file: Path, report: Report, all_skill_names: set[str]
+) -> None:
     """Valide un fichier d'agent (markdown avec frontmatter YAML).
 
     Les agents sont des fichiers .md plats dans <plugin>/agents/, pas
@@ -176,6 +308,12 @@ def validate_agent(agent_file: Path, report: Report) -> None:
         report.warn(f"{rel}: agent file is not markdown")
         return
     text = agent_file.read_text(encoding="utf-8")
+
+    before = len(report.warnings)
+    check_cross_skill_refs(all_skill_names, text, report.warnings)
+    for i in range(before, len(report.warnings)):
+        report.warnings[i] = f"{rel}: {report.warnings[i]}"
+
     fm = parse_yaml_frontmatter(text)
     if fm is None:
         report.err(f"{rel}: no valid YAML frontmatter")
@@ -190,13 +328,9 @@ def validate_agent(agent_file: Path, report: Report) -> None:
             f"{rel}: frontmatter name '{fm['name']}' "
             f"doesn't match file name '{expected_name}'"
         )
-    if len(fm.get("description", "")) < 30:
-        report.warn(f"{rel}: description suspiciously short")
-    if len(fm.get("description", "")) > 1536:
-        report.warn(
-            f"{rel}: description >1536 chars, "
-            f"will be truncated by Claude Code"
-        )
+    check_description_length(
+        fm.get("description", ""), report.errors, report.warnings, str(rel)
+    )
 
 
 def main() -> int:
@@ -216,22 +350,42 @@ def main() -> int:
     for name in sorted(only_found):
         report.warn(f"plugin on disk but not declared in marketplace.json: {name}")
 
+    # Collected up front so check_cross_skill_refs can tell a real
+    # cross-skill/agent/plugin reference from a phantom one, no matter
+    # which plugin the citing SKILL.md lives in.
+    all_skill_names: set[str] = set(declared_plugins) | set(found_plugins)
+    all_skill_names |= EXTERNAL_SKILL_ALLOWLIST
+    for plugin_dir in sorted(PLUGINS_DIR.iterdir()):
+        if not plugin_dir.is_dir():
+            continue
+        skills_root = plugin_dir / "skills"
+        if skills_root.exists():
+            all_skill_names |= {
+                d.name for d in skills_root.iterdir() if d.is_dir()
+            }
+        agents_root = plugin_dir / "agents"
+        if agents_root.exists():
+            all_skill_names |= {
+                f.stem for f in agents_root.iterdir() if f.is_file()
+            }
+
     for plugin_dir in sorted(PLUGINS_DIR.iterdir()):
         if not plugin_dir.is_dir():
             continue
         validate_plugin(plugin_dir, report)
+        check_scripts_compile(plugin_dir, report.errors)
         skills_root = plugin_dir / "skills"
         if not skills_root.exists():
             report.warn(f"{plugin_dir.relative_to(ROOT)}: no skills/ folder")
         else:
             for skill_dir in sorted(skills_root.iterdir()):
                 if skill_dir.is_dir():
-                    validate_skill(skill_dir, report)
+                    validate_skill(skill_dir, report, all_skill_names)
         agents_root = plugin_dir / "agents"
         if agents_root.exists():
             for agent_file in sorted(agents_root.iterdir()):
                 if agent_file.is_file():
-                    validate_agent(agent_file, report)
+                    validate_agent(agent_file, report, all_skill_names)
 
     _print_report(report)
     return 0 if report.ok else 1
