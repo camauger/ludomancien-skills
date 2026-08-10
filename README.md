@@ -49,14 +49,14 @@ Une fois installés, les skills se déclenchent automatiquement quand tu décris
 
 | Agent | Rôle |
 |---|---|
-| `scenario-architect` | Dialogue itératif pour concevoir un scénario *avant* de l'écrire. Sept stages (seed, tone & genre, antagonist & stakes, pillar mix & set pieces, structure pattern, key NPCs & locations, encounter shortlist), 2-4 questions par stage, détection de tensions cross-stage (genre vs antagonist, length vs scope, party level vs encounter). Produit un *Scenario Design Brief* Markdown prêt à passer à `scenario-writer` pour exécution |
+| `scenario-architect` | Dialogue itératif pour concevoir un scénario *avant* de l'écrire. Six stages (seed ; tone, genre & content boundaries ; antagonist & stakes ; structure pattern & pillar mix ; key NPCs & locations ; set pieces & encounter shortlist), 2-4 questions par stage, détection de tensions cross-stage (genre vs antagonist, length vs scope, party level vs encounter). Produit un *Scenario Design Brief* Markdown prêt à passer à `scenario-writer` pour exécution |
 | `bestiary-builder` | Orchestrateur de bestiaire cohérent (5-30 créatures). Designe un framework écologique (origine partagée, prédateurs-proies, niches non-redondantes, traits récurrents, tone keywords, anti-theme), planifie un roster validé avant génération, orchestre `monster-creator` par entrée avec framework + créatures voisines en contexte, audite cross-créature par batch (niche duplication, framework drift, CR distribution, trait conflict, encounter mix feasibility), optionnellement valide chaque stat block via `stat-block-validator`, assemble un bestiaire publication-ready (intro + créatures + diagramme prédateurs-proies + encounter tables tiered + appendix de traits récurrents) |
 
 ### `ttrpg-editorial` — Audit éditorial, playtest et mise en marché
 
 | Skill | Rôle |
 |---|---|
-| `ttrpg-supplement-reviewer` | Revue éditoriale 6 axes (writing, mechanics, table utility, structure, brand, verdict) |
+| `ttrpg-supplement-reviewer` | Revue éditoriale 7 axes (writing, mechanics, table utility, structure, brand, compliance, verdict) |
 | `ttrpg-cliche-buster` | Détection des clichés et alternatives créatives (FR/EN) |
 | `name-revision` | Remplacement des noms fantasy génériques générés par IA |
 | `editorial-tic-auditor` | Audit des tics récurrents dans la fiction long-form |
@@ -69,7 +69,7 @@ Une fois installés, les skills se déclenchent automatiquement quand tu décris
 
 | Agent | Rôle |
 |---|---|
-| `ttrpg-publication-director` | Orchestrateur full-pipeline draft → launch en 7 stages (Cliché → Mécanique → Style → Playtest → Éditorial → Conversion → Marché). Triage les skills à invoquer selon le type de produit et l'intent commercial, synthétise les findings cross-stage, produit un rapport unifié avec verdict de launch (Launch-Ready / Launch-Ready with Caveats / Conditional / Major Revision Required) et plan d'action priorisé |
+| `ttrpg-publication-director` | Orchestrateur full-pipeline draft → launch en 7 stages + Stage 5b (Cliché → Mécanique → Style → Playtest → Éditorial → Conformité → Conversion → Marché). Triage les skills à invoquer selon le type de produit et l'intent commercial, synthétise les findings cross-stage, produit un rapport unifié avec verdict de launch (Launch-Ready / Launch-Ready with Caveats / Conditional / Major Revision Required) et plan d'action priorisé |
 
 ### `ttrpg-tables` — Tables aléatoires
 
