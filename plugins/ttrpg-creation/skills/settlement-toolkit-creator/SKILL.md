@@ -18,9 +18,30 @@ This skill creates complete, publication-ready settlement toolkits for tabletop 
 - Creating content intended for DriveThruRPG or similar marketplaces
 
 **Do not use for:**
-- Single locations within a larger campaign (use general TTRPG skill)
+- Single locations within a larger campaign
 - Dungeon crawls or wilderness adventures
 - Broad campaign settings (those need different structure)
+
+## Skill Integrations
+
+This toolkit draws on other skills in the marketplace for pieces that
+have their own dedicated generators — do not improvise these inline
+when the source skill can do the job:
+
+- **`faction-creator`** — for local factions and their tensions (the
+  "Current conflicts or tensions" bullet in the Settlement Overview,
+  and any organizational adversary referenced across locations or quest
+  hooks).
+- **`npc-creator`** — for the settlement's 3 major NPCs (the ones who
+  need full stat blocks, secrets, and roleplaying depth, not just the
+  1/3-to-1/2-page entries this skill drafts inline for the rest of the
+  cast).
+- **`read-aloud-crafter`** — for polishing location descriptions into
+  table-ready read-aloud narration once the raw location entries are
+  drafted.
+- **`urban-d100-encounters`** — for the random encounter tables
+  promised in the Appendices (Page 20) when the settlement is urban
+  (a city district or a town with street-level random events).
 
 ## Core Product Structure
 

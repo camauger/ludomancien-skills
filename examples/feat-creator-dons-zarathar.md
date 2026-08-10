@@ -1,6 +1,7 @@
 ---
 skill: feat-creator
 plugin: ttrpg-creation
+plugin-version: 1.4.0
 date: 2026-06-10
 prompt: |
   Dix dons optionnels pour Zarathar (document annexe au Zine 0 : Fondations),
