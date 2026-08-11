@@ -34,11 +34,21 @@ class Fact:
 # A hit is allowed if one of these markers appears on its line or in the
 # 3 lines that precede it. Covers Legacy blocks, negations ("there is no
 # surprise round"), and rules that name a pattern in order to forbid it
-# ("flag as legacy").
+# ("flag as legacy 2014 syntax").
+#
+# Each marker here is a phrase that only shows up when a line is
+# actually LABELLING the forbidden pattern as legacy/forbidden — never
+# a bare common word. An earlier version used bare "2014", "dropped",
+# "avoid", "instead of": all four co-occur constantly with genuine,
+# unguarded contradictions in ordinary prose ("since the 2014 Monster
+# Manual", "damage dropped to half", "GMs should avoid...", "instead of
+# using a different one") and silently suppressed them. "legacy" and
+# "flag as" stay bare because nothing in the corpus uses either word
+# for anything other than marking legacy/forbidden content.
 ALLOWED_CONTEXT_MARKERS = (
-    "legacy", "2014", "flag as", "forbidden", "avoid",
-    "no longer", "dropped", "there is no", "instead of",
-    "not 2024", "pas 2024",
+    "legacy", "flag as",
+    "no longer", "there is no", "not 2024", "pas 2024",
+    "2014 pattern", "2014 syntax", "2014 rules",
 )
 
 CONTEXT_WINDOW = 3
@@ -54,7 +64,7 @@ CANONICAL_FACTS = (
     ),
     Fact(
         fact_id="potion-bonus-action",
-        forbidden=r"potion[^.\n]{0,40}\b(?:as an|takes an|costs an)\s+Action",
+        forbidden=r"potion[^\n]{0,80}\b(?:as an|takes an|costs an)\s+Action",
         rationale="2024 makes drinking a potion a Bonus Action.",
         from_baseline_delta=True,
     ),
@@ -76,16 +86,17 @@ CANONICAL_FACTS = (
     ),
     Fact(
         fact_id="additive-budgets",
-        forbidden=r"(?:multiplier|multiplicateur)[^\n]{0,40}"
-                  r"(?:group size|taille de groupe|number of monsters)",
+        forbidden=r"(?:multiplier|multiplicateur|multiply)[^\n]{0,60}"
+                  r"(?:group size|taille de groupe|number of monsters|"
+                  r"how many creatures|creature count)",
         rationale="2024 encounter budgets are additive; there is no "
                   "group-size XP multiplier.",
         from_baseline_delta=True,
     ),
     Fact(
         fact_id="three-attitudes",
-        forbidden=r"(?:five|5)[- ](?:state|attitude)[^\n]{0,40}"
-                  r"(?:ladder|scale|DMG 2024)",
+        forbidden=r"(?:five|5)[- ](?:state|attitude|point)[^\n]{0,40}"
+                  r"(?:ladder|scale|DMG 2024|track|relationship)",
         rationale="2024 defines three attitudes (Friendly, Indifferent, "
                   "Hostile) plus the Influence action.",
         from_baseline_delta=True,
@@ -183,6 +194,66 @@ class ScanTextTests(unittest.TestCase):
         fact = self._fact("attack-roll-syntax")
         text = "`Melee Weapon Attack:` — flag as legacy 2014 syntax.\n"
         self.assertEqual(scan_text(text, fact), [])
+
+    # --- Regression tests: four working bypasses a code review found in
+    # the original ALLOWED_CONTEXT_MARKERS. Bare "2014", "dropped",
+    # "avoid", and "instead of" co-occur with genuine, unguarded
+    # contradictions constantly in ordinary prose and were silently
+    # suppressing them. Each case below must now be flagged.
+
+    def test_instead_of_bypass_now_flagged(self):
+        fact = self._fact("scaling-label")
+        text = (
+            "At Higher Levels, you can upcast this spell instead of "
+            "using a different one.\n"
+        )
+        self.assertEqual(scan_text(text, fact), [1])
+
+    def test_bare_2014_bypass_now_flagged(self):
+        fact = self._fact("immunities-merged")
+        text = (
+            "Condition Immunities: Frightened, Charmed (unchanged "
+            "since the 2014 Monster Manual).\n"
+        )
+        self.assertEqual(scan_text(text, fact), [1])
+
+    def test_dropped_bypass_now_flagged(self):
+        fact = self._fact("lair-regional-dropped")
+        text = (
+            "| Lair Actions | Standard for major bosses (damage dropped "
+            "to half in the lair) | |\n"
+        )
+        self.assertEqual(scan_text(text, fact), [1])
+
+    def test_avoid_bypass_now_flagged(self):
+        fact = self._fact("attack-roll-syntax")
+        text = (
+            "Melee Weapon Attack: +7 to hit — GMs should avoid using "
+            "this monster indoors.\n"
+        )
+        self.assertEqual(scan_text(text, fact), [1])
+
+    # --- Regression tests: three forbidden regexes were too literal to
+    # fire on natural paraphrase. Each case below is a real-world
+    # phrasing that must now be caught.
+
+    def test_potion_bonus_action_paraphrase_across_period(self):
+        fact = self._fact("potion-bonus-action")
+        text = "This potion cures poison. Drinking it takes an Action.\n"
+        self.assertEqual(scan_text(text, fact), [1])
+
+    def test_additive_budgets_multiply_paraphrase(self):
+        fact = self._fact("additive-budgets")
+        text = (
+            "Multiply the XP total based on how many creatures are "
+            "present.\n"
+        )
+        self.assertEqual(scan_text(text, fact), [1])
+
+    def test_three_attitudes_five_point_paraphrase(self):
+        fact = self._fact("three-attitudes")
+        text = "Use a five-point relationship track from Hostile to Friendly.\n"
+        self.assertEqual(scan_text(text, fact), [1])
 
 
 class FactsTableTests(unittest.TestCase):
