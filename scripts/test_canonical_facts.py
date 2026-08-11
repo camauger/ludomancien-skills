@@ -70,11 +70,11 @@ CANONICAL_FACTS = (
     ),
     Fact(
         fact_id="lair-regional-dropped",
-        forbidden=r"(?:Lair Actions?|Regional Effects?)[^\n]{0,60}"
+        forbidden=r"(?:Lair Actions?|Regional Effects?|Mythic Actions?)[^\n]{0,20}"
                   r"\b(?:Standard|Required|standard sub-header)",
-        rationale="The 2024 Monster Manual dropped lair actions and "
-                  "regional effects; they survive only as labelled "
-                  "Legacy opt-in content.",
+        rationale="The 2024 Monster Manual dropped lair actions, "
+                  "regional effects, and mythic actions; all three "
+                  "survive only as labelled Legacy opt-in content.",
         from_baseline_delta=True,
     ),
     Fact(
@@ -127,6 +127,18 @@ CANONICAL_FACTS = (
         rationale="2024 renamed the scaling header to 'Using a "
                   "Higher-Level Spell Slot'.",
     ),
+    Fact(
+        fact_id="habitat-treasure-not-fields",
+        forbidden=r"(?:Habitat|Treasure)[^\n]{0,60}"
+                  r"\b(?:is a required|are required|required field|"
+                  r"must be present|standard 2024 field)"
+                  r"|\bAdd Habitat and Treasure\b",
+        rationale="Habitat and Treasure are not 2024 stat block "
+                  "fields — the baseline (section 6) defines no such "
+                  "fields, and monster-creator emits them as "
+                  "narrative prose under Lore and Ecology, never as "
+                  "stat block lines.",
+    ),
 )
 
 
@@ -171,6 +183,11 @@ class ScanTextTests(unittest.TestCase):
     def test_bare_contradiction_is_flagged(self):
         fact = self._fact("lair-regional-dropped")
         text = "| Lair Actions | Standard for major bosses | |\n"
+        self.assertEqual(scan_text(text, fact), [1])
+
+    def test_mythic_actions_bare_contradiction_is_flagged(self):
+        fact = self._fact("lair-regional-dropped")
+        text = "| Mythic Actions | Standard for CR 20+ bosses | |\n"
         self.assertEqual(scan_text(text, fact), [1])
 
     def test_legacy_marker_on_same_line_allows(self):
@@ -268,6 +285,20 @@ class ScanTextTests(unittest.TestCase):
         fact = self._fact("three-attitudes")
         text = "Use a five-point relationship track from Hostile to Friendly.\n"
         self.assertEqual(scan_text(text, fact), [1])
+
+    def test_habitat_treasure_required_claim_is_flagged(self):
+        fact = self._fact("habitat-treasure-not-fields")
+        text = "Treasure is a required field in the 2024 stat block.\n"
+        self.assertEqual(scan_text(text, fact), [1])
+
+    def test_habitat_treasure_narrative_prose_allowed(self):
+        fact = self._fact("habitat-treasure-not-fields")
+        text = (
+            "Habitat and Treasure are not stat block fields. "
+            "monster-creator emits them as narrative prose under "
+            "Lore and Ecology.\n"
+        )
+        self.assertEqual(scan_text(text, fact), [])
 
 
 class FactsTableTests(unittest.TestCase):

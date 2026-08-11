@@ -111,8 +111,6 @@ Load `references/stat-block-format-2024.md` for the canonical MM
 | Senses | "Senses Darkvision 60 ft., Passive Perception 13" |
 | Languages | "Languages Common, Goblin" |
 | Challenge Rating (PB integrated, no standalone PB line) | "CR 3 (XP 700; PB +2)" |
-| Habitat | "Habitat Forest, Mountain" |
-| Treasure | "Treasure Individual" |
 | Traits (if any) | Italicized name then descriptor |
 | Actions | At least one action |
 | Bonus Actions (if any) | Same structure |
@@ -124,8 +122,10 @@ Load `references/stat-block-format-2024.md` for the canonical MM
 
 - Missing required field (Name, AC, Initiative, HP, Speed, Ability
   scores with Save column, CR with integrated PB, Senses, Languages
-  — Habitat / Treasure are new in 2024 and occasionally absent in
-  early conversions).
+  — Habitat and Treasure are not stat block fields at all; they
+  belong in narrative prose under Lore and Ecology. See
+  `../../../ttrpg-creation/references/5e-2024-baseline.md` and
+  `references/stat-block-format-2024.md`).
 - **2014 layout regressions — flag as legacy on every occurrence:** a
   separate `Saving Throws` / `Saves` line instead of the ability
   table's Save column; a separate `Condition Immunities` line instead of a

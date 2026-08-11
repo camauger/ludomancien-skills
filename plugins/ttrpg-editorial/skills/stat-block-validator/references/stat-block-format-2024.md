@@ -547,8 +547,6 @@ Mythic actions trigger when the boss reaches a specific condition
 | Languages | Langues |
 | Challenge | Facteur de puissance |
 | Proficiency Bonus | Bonus de maîtrise |
-| Habitat | Habitat |
-| Treasure | Trésor |
 | Actions | Actions |
 | Bonus Actions | Actions bonus |
 | Reactions | Réactions |
