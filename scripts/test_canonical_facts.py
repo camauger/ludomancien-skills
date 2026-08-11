@@ -106,6 +106,20 @@ CANONICAL_FACTS = (
         forbidden=r"(?:Melee|Ranged) Weapon Attack:|to hit with spell attacks",
         rationale="2024 uses *Melee Attack Roll:* / *Ranged Attack "
                   "Roll:*; the 2014 form is the most identifiable tell.",
+        known_sites=(
+            # The "### 5e Stat Block" heading two paragraphs above this
+            # fenced example (5e-to-osr-translation.md:53) already
+            # labels it "(2014-era source example — Legacy syntax,
+            # shown as input)" — it is deliberately verbatim 2014
+            # syntax, kept intact so readers can compare it line-by-line
+            # against the B/X, OSE, and Shadowdark conversions that
+            # follow. The label sits ~20 lines above the attack lines,
+            # outside the guard's 3-line window, so it cannot be
+            # rescued by proximity without either rewording the quoted
+            # game text (which would falsify the example) or widening
+            # the window for every fact. Documented here instead.
+            "plugins/ttrpg-editorial/skills/adventure-converter/references/5e-to-osr-translation.md",
+        ),
     ),
     Fact(
         fact_id="scaling-label",

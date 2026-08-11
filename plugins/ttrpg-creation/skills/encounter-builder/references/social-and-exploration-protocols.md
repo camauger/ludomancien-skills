@@ -22,7 +22,8 @@ compatibility matters, collapse it back to the three official states
 checks instead of the tier table below.
 
 NPCs have a tracked attitude toward the PCs. This skill's house
-extension expands the 2024 baseline into a 5-state ladder:
+extension — not 2024 canon — expands the baseline into a 5-state
+ladder:
 
 | Attitude | What it means | Default action |
 |---|---|---|

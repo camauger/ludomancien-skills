@@ -128,9 +128,9 @@ trait and action patterns.
 
 The 2024 format differs from 2014 in four structural ways: saving
 throws are folded into the ability table (no separate "Saving Throws"
-line), damage and condition immunities merge into a single
-**Immunities** line, an **Initiative** line and an optional **Gear**
-line are new, and the CR line always carries the integrated
+line); damage immunities and immunities to conditions merge into a
+single **Immunities** line — there is no separate "Condition Immunities" line; an **Initiative** line and an optional **Gear**
+line are new; and the CR line always carries the integrated
 proficiency bonus. The stat block sections, in order:
 
 ```markdown
@@ -198,8 +198,8 @@ explicitly labeled *Legacy* (see Step 3):
   action entry instead
 - `Saving Throws` as a separate stat block line — 2024 folds saves
   into the ability table's **Save** column
-- `Condition Immunities` as a line separate from damage immunities —
-  2024 merges both into a single **Immunities** line
+- `Condition Immunities` as a line separate from damage immunities (legacy 2014 syntax)
+  — 2024 merges both into a single **Immunities** line
 - `Challenge X (Y XP)` without an integrated proficiency bonus — 2024
   always appends `; PB +X` to the **CR** line
 

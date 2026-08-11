@@ -50,7 +50,7 @@ Pick one before converting. Each has different defaults.
 
 ## Stat Block Comparison
 
-### 5e Stat Block
+### 5e Stat Block (2014-era source example — Legacy syntax, shown as input)
 
 ```
 Goblin
@@ -132,7 +132,7 @@ survive multiple hits.
 ### OSR HP
 
 A B/X Goblin: 3-4 HP. A B/X Dragon: 30-50 HP. Players die fast,
-even at higher levels.
+no matter how experienced they are.
 
 ### Conversion Protocol
 

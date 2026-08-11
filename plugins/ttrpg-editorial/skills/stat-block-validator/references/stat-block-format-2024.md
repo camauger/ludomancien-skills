@@ -194,9 +194,9 @@ Examples:
 
 `Resistances` and `Vulnerabilities` remain their own lines when
 applicable. **`Immunities` is a single merged line** carrying both
-damage-type immunities and condition immunities together — the
-2024 format drops the 2014 split between "Damage Immunities" and
-"Condition Immunities".
+damage-type and condition-based immunities together — 2014 rules
+split this into "Damage Immunities" and "Condition Immunities"; 2024
+folds both into this one line.
 
 - `Resistances [damage types]`
 - `Vulnerabilities [damage types]`
@@ -364,19 +364,15 @@ an attack roll (here, *fire bolt*), it gets its own action entry with
 weapon uses — rather than baking a "to hit" bonus into the
 Spellcasting trait text.
 
-**2014 pattern — flag as legacy.** Older stat blocks fold the attack
-bonus into the trait itself:
+**2014 pattern — flag as legacy.** Older stat blocks fold the attack bonus into the trait itself:
 ```
-***Spellcasting.*** The wizard casts one of the following spells,
-using Intelligence as the spellcasting ability (spell save DC 14,
-+6 to hit with spell attacks):
+***Spellcasting.*** The wizard casts one of the following spells, using Intelligence as the spellcasting ability (spell save DC 14, +6 to hit with spell attacks):
 
 At will: detect magic, light, mage hand
 3/day: misty step, scorching ray
 1/day: animate objects, lightning bolt
 ```
-The `, +X to hit with spell attacks` clause is a 2014 tell — flag it
-on sight, same as `Melee Weapon Attack:`.
+The `, +X to hit with spell attacks` clause is a 2014 tell — flag as legacy on sight, same as `Melee Weapon Attack:`.
 
 ---
 
@@ -544,10 +540,9 @@ Mythic actions trigger when the boss reaches a specific condition
 | STR DEX CON INT WIS CHA | FOR DEX CON INT SAG CHA |
 | Saving Throws | Jets de sauvegarde |
 | Skills | Compétences |
-| Damage Resistances | Résistances aux dégâts |
-| Damage Immunities | Immunités aux dégâts |
+| Resistances | Résistances |
 | Vulnerabilities | Vulnérabilités |
-| Condition Immunities | Immunités aux états |
+| Immunities | Immunités |
 | Senses | Sens |
 | Languages | Langues |
 | Challenge | Facteur de puissance |

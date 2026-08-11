@@ -74,7 +74,7 @@ round counting all sources.
 
 ---
 
-## D&D 5e 2014
+## D&D 5e 2014 (Legacy)
 
 Same structure as 2024, but use the 2014 encounter-budget table (Easy/Medium/
 Hard/Deadly with encounter multipliers for number of monsters). Save DC

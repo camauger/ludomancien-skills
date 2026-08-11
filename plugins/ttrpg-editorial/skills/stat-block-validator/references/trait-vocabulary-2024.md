@@ -215,7 +215,7 @@ single most identifiable 2014 tell in an attack block — flag it
 on sight. `Ranged Weapon Attack:` and `Spell Attack:` are the same
 era and must be flagged too.
 
-| 2014 (flag) | 2024 (correct) |
+| 2014 pattern — flag as legacy | 2024 (correct) |
 |---|---|
 | `Melee Weapon Attack:` | `Melee Attack Roll:` |
 | `Ranged Weapon Attack:` | `Ranged Attack Roll:` |
@@ -320,7 +320,7 @@ own `+X`.
 | "advantage on Wisdom (Perception) checks" | "advantage on Perception checks" | Streamlined |
 | "Speed 30 ft" | "Speed 30 ft." (with period) | Format standard |
 | Damage type lowercase | Damage type Capitalized | 2024 standard |
-| Melee Weapon Attack: | Melee Attack Roll: | 2024 unified attack-roll phrasing; single most identifiable 2014 tell |
+| Melee Weapon Attack: | Melee Attack Roll: | 2024 unified attack-roll phrasing; single most identifiable 2014 tell — flag as legacy |
 | Ranged Weapon Attack: | Ranged Attack Roll: | 2024 unified attack-roll phrasing |
 | Spell Attack: | Melee Attack Roll: / Ranged Attack Roll: | 2024 folds spell attacks into the same weapon-attack forms; no standalone "Spell Attack" label |
 | ALL-CAPS section headers (ACTIONS, LEGENDARY ACTIONS, etc.) | Bold title case (**Actions**, **Legendary Actions**, etc.) | monster-creator's canonical convention |
@@ -427,5 +427,5 @@ allonge 1,5 m, une cible. Touché : Y (Zd6+W) dégâts tranchants.
 ```
 `Attaque d'arme au corps à corps :` (and its ranged counterpart
 `Attaque d'arme à distance :`) is the French equivalent of the
-`Melee Weapon Attack:` 2014 tell — flag it on sight, same as the
-English form.
+`Melee Weapon Attack:` 2014 tell — flag as legacy on sight, same as
+the English form.

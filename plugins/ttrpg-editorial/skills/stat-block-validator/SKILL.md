@@ -126,9 +126,9 @@ Load `references/stat-block-format-2024.md` for the canonical MM
   scores with Save column, CR with integrated PB, Senses, Languages
   — Habitat / Treasure are new in 2024 and occasionally absent in
   early conversions).
-- **2014 layout regressions (flag every occurrence):** a separate
-  `Saving Throws` / `Saves` line instead of the ability table's
-  Save column; a separate `Condition Immunities` line instead of a
+- **2014 layout regressions — flag as legacy on every occurrence:** a
+  separate `Saving Throws` / `Saves` line instead of the ability
+  table's Save column; a separate `Condition Immunities` line instead of a
   merged `Immunities` line; a missing `Initiative` line; a
   redundant standalone `PB +[value]` line duplicating the PB
   already embedded in the `CR` line. A `Gear` line, when present,

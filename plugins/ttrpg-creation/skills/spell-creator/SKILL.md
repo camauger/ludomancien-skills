@@ -8,8 +8,9 @@ description: >
   spell list, and all casting frames (Action, Bonus Action, Reaction,
   ritual, minutes / hours / 24 hours). Each spell ships with PHB-format
   stat block (level, school, casting time, range, components, duration,
-  classes), description text, scaling at higher levels (or cantrip
-  scaling), and 1–2 plot hooks tied to origin or notable users. Use on
+  classes), description text, scaling as spell level increases (or
+  cantrip scaling), and 1–2 plot hooks tied to origin or notable
+  users. Use on
   "crée un sort", "create a spell", "cantrip homebrew", "3rd-level
   evocation", "wizard spell for X", "concentration spell that does Y",
   "ritual spell", "fabrique-moi un sort", "sort original", "homebrew
