@@ -118,7 +118,7 @@ Load `references/stat-block-format-2024.md` for the canonical MM
 | Bonus Actions (if any) | Same structure |
 | Reactions (if any) | Same structure |
 | Legendary Actions (if any) | Header then sub-actions |
-| Lair Actions / Regional Effects / Mythic Actions (if any) | Standard sub-headers |
+| Lair Actions / Regional Effects / Mythic Actions (if any) | Legacy, opt-in only — the 2024 Monster Manual dropped all three. Validate them when present; never flag their absence. See `../../../ttrpg-creation/references/5e-2024-baseline.md` section 6. |
 
 **Format errors to flag:**
 

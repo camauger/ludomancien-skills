@@ -490,7 +490,10 @@ Legendary actions:
 
 ---
 
-## Lair Actions
+## Lair Actions (Legacy, opt-in)
+
+The 2024 Monster Manual dropped this block. Validate its internal
+format when a submitted stat block contains one; never require it.
 
 ```
 **Lair Actions**
@@ -523,7 +526,10 @@ Lair actions:
 
 ---
 
-## Regional Effects
+## Regional Effects (Legacy, opt-in)
+
+The 2024 Monster Manual dropped this block. Validate its internal
+format when a submitted stat block contains one; never require it.
 
 ```
 **Regional Effects**
@@ -554,7 +560,10 @@ Regional effects:
 
 ---
 
-## Mythic Actions (Tier 4 only)
+## Mythic Actions (Legacy, opt-in — Theros 2020, absent from the 2024 corpus)
+
+The 2024 Monster Manual dropped this block. Validate its internal
+format when a submitted stat block contains one; never require it.
 
 ```
 **Mythic Actions**

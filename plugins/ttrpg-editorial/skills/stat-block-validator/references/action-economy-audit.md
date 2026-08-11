@@ -25,7 +25,11 @@ legendary actions.
 | Reactions | 0-1 | Standard creatures have at most one |
 | Bonus Actions | None typical | Maybe one specific (Goblin Nimble Escape) |
 | Legendary Actions | None | |
-| Lair Actions | None | |
+| Lair Actions | Legacy, opt-in — absence expected in 2024 | |
+
+> Lair actions and regional effects are Legacy 2014 content. A 2024
+> stat block that has none is correct — never report their absence as
+> an action-economy defect.
 
 ### Tier 2 (CR 5–10)
 
@@ -40,7 +44,11 @@ option; no legendary actions.
 | Reactions | 1-2 | Most have 1 |
 | Bonus Actions | 0-1 | Common for spellcasters and dexterous monsters |
 | Legendary Actions | Rare, sometimes for CR 9-10 boss types | |
-| Lair Actions | Rare | |
+| Lair Actions | Legacy, opt-in — absence expected in 2024 | |
+
+> Lair actions and regional effects are Legacy 2014 content. A 2024
+> stat block that has none is correct — never report their absence as
+> an action-economy defect.
 
 ### Tier 3 (CR 11–16)
 
@@ -55,8 +63,12 @@ actions starting CR 13+.
 | Reactions | 1-2 | |
 | Bonus Actions | 0-1 | More common |
 | Legendary Actions | Often at CR 13+, sometimes earlier | 3 actions per round; boss types |
-| Lair Actions | At CR 13+ if boss-tier | |
+| Lair Actions | Legacy, opt-in — absence expected in 2024 | |
 | Regional Effects | At CR 13+ if boss-tier | |
+
+> Lair actions and regional effects are Legacy 2014 content. A 2024
+> stat block that has none is correct — never report their absence as
+> an action-economy defect.
 
 ### Tier 4 (CR 17+)
 
@@ -71,9 +83,13 @@ Bonus Action options; legendary actions standard.
 | Reactions | 2-3 | Multiple options |
 | Bonus Actions | 1-2 options | |
 | Legendary Actions | Standard | 3 actions per round |
-| Lair Actions | Standard for major bosses | |
+| Lair Actions | Legacy, opt-in — absence expected in 2024 | |
 | Regional Effects | Standard for major bosses | |
 | Mythic Actions | For named bosses; trigger at HP threshold | "Phase 2" mechanic |
+
+> Lair actions and regional effects are Legacy 2014 content. A 2024
+> stat block that has none is correct — never report their absence as
+> an action-economy defect.
 
 ---
 
@@ -299,7 +315,7 @@ takes a lair action to cause one of the following effects; the
 |---|---|
 | Lair action on a non-lair-bound creature | Conceptual error |
 | Lair actions outside initiative count 20 | Format error |
-| Lair actions that can repeat same effect | Violates standard rule |
+| Lair actions that can repeat same effect | Violates the no-repeat rule |
 | Lair actions that affect the boss (rather than the environment) | Conceptual error; lair actions affect terrain/area |
 | Single lair action option | Should be 3+ options for variety |
 | Lair actions that don't tie to the boss's identity | Generic; should reflect what the boss is |
