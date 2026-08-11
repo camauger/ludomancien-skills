@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portée de la baseline 5e-2024 et garde anti-contradiction — Implementation Plan</title>
+<style>
+:root{--accent:#475569;--accent-dark:#334155;--soft:#eef1f5;--text:#1e293b;--muted:#64748b;
+--border:#d7dde5;--bg:#f8fafc;--blue-bg:#eef2f7;--blue-bd:#b8c4d4}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:15.5px;line-height:1.6}
+h1,h2,h3{font-family:"Iowan Old Style",Palatino,"Palatino Linotype",Georgia,serif;color:var(--accent-dark);line-height:1.25}
+code{background:var(--soft);border:1px solid var(--border);border-radius:4px;padding:.06em .3em;font-size:.87em;font-family:Consolas,"Cascadia Mono",Menlo,monospace}
+pre{background:#f1f4f8;border:1px solid var(--border);border-radius:8px;padding:.8rem 1rem;overflow-x:auto;font-size:.84rem;line-height:1.5}
+pre code{background:none;border:none;padding:0}
+header.page{background:#fff;border-bottom:1px solid var(--border);padding:1.5rem 2rem 1.1rem}
+header.page h1{margin:0 0 .3rem;font-size:1.7rem}
+.meta{color:var(--muted);font-size:.9rem}
+.progress-label{font-size:.85rem;color:var(--muted);margin:.9rem 0 .3rem}
+.progress-bar{height:10px;background:var(--soft);border:1px solid var(--border);border-radius:6px;overflow:hidden}
+.progress-fill{height:100%;width:0;background:var(--accent);transition:width .25s ease}
+.toolbar{margin-top:.8rem;display:flex;gap:.5rem;flex-wrap:wrap}
+.toolbar button{background:#fff;border:1px solid var(--border);border-radius:6px;padding:.38rem .8rem;font:inherit;font-size:.84rem;color:var(--accent-dark);cursor:pointer}
+.toolbar button:hover{background:var(--soft)}
+.toolbar button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.layout{display:flex;gap:2rem;align-items:flex-start;padding:1.4rem 2rem}
+nav.toc{position:sticky;top:1rem;flex:0 0 280px;background:#fff;border:1px solid var(--border);border-radius:8px;padding:1rem;max-height:calc(100vh - 2rem);overflow:auto}
+nav.toc h2{margin:0 0 .5rem;font-size:1rem}
+nav.toc ul{list-style:none;margin:0;padding:0}
+nav.toc ul ul{padding-left:.8rem}
+nav.toc li{margin:.1rem 0}
+nav.toc a{display:block;padding:.24rem .5rem;border-radius:5px;text-decoration:none;font-size:.85rem;color:var(--text)}
+nav.toc ul ul a{font-size:.8rem;color:var(--muted)}
+nav.toc a:hover{background:var(--soft)}
+nav.toc a.active{background:var(--soft);color:var(--accent-dark);font-weight:600}
+main{flex:1;min-width:0}
+details.sec{background:#fff;border:1px solid var(--border);border-radius:8px;margin:0 0 1rem}
+details.sec>summary{list-style:none;cursor:pointer;padding:.85rem 1.2rem;display:flex;align-items:center;gap:.6rem;font-family:"Iowan Old Style",Palatino,Georgia,serif;font-size:1.2rem;font-weight:700;color:var(--accent-dark)}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:8px}
+.chev{display:inline-block;transition:transform .18s ease;color:var(--muted);font-size:.8em}
+details[open]>summary .chev{transform:rotate(90deg)}
+.badge{margin-left:auto;font-size:.76rem;font-weight:600;color:var(--accent-dark);background:var(--soft);border:1px solid var(--border);border-radius:999px;padding:.12rem .6rem;font-family:-apple-system,"Segoe UI",sans-serif}
+.sec-body{padding:.2rem 1.4rem 1.2rem;border-top:1px solid var(--soft)}
+.sec-body h3{margin:1.5rem 0 .5rem;font-size:1.06rem;border-top:1px dashed var(--border);padding-top:1rem}
+.note{border-left:4px solid var(--blue-bd);background:var(--blue-bg);padding:.6rem 1rem;border-radius:0 8px 8px 0;margin:.8rem 0;font-size:.92rem}
+.step{margin:.5rem 0;border:1px solid var(--soft);border-radius:8px;padding:.45rem .6rem}
+.step>label{display:flex;gap:.6rem;align-items:flex-start;cursor:pointer;border-radius:6px;padding:.15rem .3rem}
+.step>label:hover{background:var(--soft)}
+.step input{margin-top:.28rem;flex:0 0 auto;width:1rem;height:1rem;accent-color:var(--accent)}
+.step input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.step.done>label{text-decoration:line-through;color:var(--muted)}
+.step-body{margin:.3rem 0 .1rem 1.9rem}
+.step.done .step-body{opacity:.55}
+footer.page{padding:1rem 2rem 2.5rem;color:var(--muted);font-size:.85rem}
+@media (max-width:900px){.layout{flex-direction:column;padding:1rem}nav.toc{position:static;flex:none;width:100%;max-height:none}header.page{padding:1.1rem 1rem}}
+@media print{nav.toc,.toolbar,.progress-bar,.progress-label{display:none}details.sec{border:none}.chev{display:none}body{background:#fff}details.sec:not([open])>.sec-body{display:block!important}}
+</style>
+</head>
+<body>
+<header class="page">
+<h1>Portée de la baseline 5e-2024 et garde anti-contradiction — Implementation Plan</h1>
+<div class="note"><strong>For agentic workers:</strong> REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (<code>- [ ]</code>) syntax for tracking.</div><p><strong>Goal:</strong> Faire de <code>5e-2024-baseline.md</code> l'autorité unique sur le layout du stat block, corriger les trois contradictions actives du <code>stat-block-validator</code>, et poser un garde automatisé qui rend toute contradiction future détectable en CI.</p><p><strong>Architecture:</strong> Un nouveau test <code>scripts/test_canonical_facts.py</code> codifie huit faits canoniques 2024 et balaie tous les <code>.md</code> sous <code>plugins/</code>, échouant si un fait est contredit hors contexte autorisé. Les trois fichiers du validateur qui contredisent aujourd'hui la baseline sont corrigés, et sa section « Field Order » — définition concurrente du layout — est remplacée par un pointeur inter-plugin vers la baseline.</p><p><strong>Tech Stack:</strong> Python 3.9 (stdlib uniquement : <code>re</code>, <code>pathlib</code>, <code>unittest</code>, <code>tempfile</code>), Markdown.</p><p><strong>Spec (source normative) :</strong> <code>docs/superpowers/specs/2026-08-11-baseline-scope-design.md</code></p>
+<div class="progress-label" id="prog-label">Progression : 0 / 0 étapes (0 %)</div>
+<div class="progress-bar" role="progressbar" aria-labelledby="prog-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="prog-bar"><div class="progress-fill" id="prog-fill"></div></div>
+<div class="toolbar">
+<button type="button" id="btn-expand">Tout déplier</button>
+<button type="button" id="btn-collapse">Tout replier</button>
+<button type="button" id="btn-reset">Réinitialiser les cases</button>
+</div>
+</header>
+<div class="layout">
+<nav class="toc" aria-label="Table des matières"><h2>Sommaire</h2><ul><li><a href="#global-constraints">Global Constraints</a></li><li><a href="#self-review-fait-a-la-redaction">Self-review (fait à la rédaction)</a></li></ul></nav>
+<main><details class="sec" id="global-constraints" open><summary><span class="chev">▶</span>Global Constraints<span class="badge" data-badge>0/24</span></summary><div class="sec-body"><ul><li>Python 3.9, <strong>stdlib uniquement</strong> — aucune dépendance tierce (le dépôt en a déjà une de trop en CI, suivi séparé).</li><li>Fichiers de skills et de références en <strong>anglais</strong> ; le CHANGELOG et les READMEs en français.</li><li><code>python scripts/validate.py</code> doit rester à <strong>0 erreur</strong>, avec exactement <strong>4 avertissements</strong> de fraîcheur (<code>digital-product-evaluator</code>, les trois skills Midjourney) — ne pas les « corriger ».</li><li>Les trois suites existantes doivent rester vertes : <code>scripts</code> (25 tests), <code>urban-d100-encounters</code> (21), <code>ttrpg-playtest-orchestrator</code> (9).</li><li>Le nouveau test vit dans <code>scripts/</code> pour être ramassé par la commande CI existante — <strong>ne pas modifier <code>.github/workflows/validate.yml</code></strong>.</li><li>Discipline héritée de la tâche 24 du plan précédent : un faux positif se corrige en <strong>resserrant le motif ou en documentant l'emplacement légitime</strong>, jamais en faisant taire le hit.</li><li>La baseline <strong>ne bouge pas</strong> : elle reste à <code>plugins/ttrpg-creation/references/5e-2024-baseline.md</code> (décision utilisateur — évite de réécrire douze renvois).</li></ul><h3 id="task-1-le-garde-anti-contradiction">Task 1: Le garde anti-contradiction</h3><p><strong>Files:</strong></p><ul><li>Create: <code>scripts/test_canonical_facts.py</code></li></ul><p><strong>Interfaces:</strong></p><ul><li>Produces: <code>CANONICAL_FACTS</code> (liste de <code>Fact</code>), <code>Fact</code> (dataclass : <code>fact_id: str</code>, <code>forbidden: str</code>, <code>rationale: str</code>, <code>known_sites: tuple[str, ...]</code>), <code>ALLOWED_CONTEXT_MARKERS: tuple[str, ...]</code>, <code>scan_text(text: str, fact: Fact) -&gt; list[int]</code> (numéros de ligne 1-indexés des hits non autorisés), <code>scan_repo(root: Path) -&gt; list[str]</code> (messages d'échec formatés). La tâche 4 réutilise <code>scan_repo</code> pour la vérification sur l'arbre réel.</li></ul><div class="step"><label><input type="checkbox" data-key="cb-001"><span><strong>Step 1 : Écrire le test qui échoue</strong></span></label><div class="step-body"><p>Créer <code>scripts/test_canonical_facts.py</code> avec l'en-tête de module (même convention que <code>scripts/test_validate.py</code>), puis ces tests <strong>avant</strong> toute implémentation :</p><pre><code>#!/usr/bin/env python3
+&quot;&quot;&quot;Guards the 2024 canonical facts against silent contradiction.
+
+Every fact in CANONICAL_FACTS states something the repo has decided is
+true of D&amp;D 5e 2024. Each carries a regex matching the *opposite*
+claim. The scan walks every .md under plugins/ and fails when a fact is
+contradicted outside an allowed context (a Legacy-labelled block, a rule
+naming the pattern in order to forbid it, or a documented known site).
+
+This is the P0 verification greps, made permanent: it catches not only
+today&#x27;s contradictions but the next one.
+
+Run with:
+    python -m unittest scripts.test_canonical_facts
+&quot;&quot;&quot;
+
+from __future__ import annotations
+
+import unittest
+from pathlib import Path
+
+from test_canonical_facts_impl import (  # placeholder import, see Step 3
+    CANONICAL_FACTS,
+    scan_text,
+    scan_repo,
+)</code></pre><p>Puis les cas de test :</p><pre><code>class ScanTextTests(unittest.TestCase):
+    def _fact(self, fact_id):
+        return next(f for f in CANONICAL_FACTS if f.fact_id == fact_id)
+
+    def test_bare_contradiction_is_flagged(self):
+        fact = self._fact(&quot;lair-regional-dropped&quot;)
+        text = &quot;| Lair Actions | Standard for major bosses | |\n&quot;
+        self.assertEqual(scan_text(text, fact), [1])
+
+    def test_legacy_marker_on_same_line_allows(self):
+        fact = self._fact(&quot;lair-regional-dropped&quot;)
+        text = &quot;| Lair Actions (Legacy) | Standard for major bosses | |\n&quot;
+        self.assertEqual(scan_text(text, fact), [])
+
+    def test_legacy_marker_three_lines_above_allows(self):
+        fact = self._fact(&quot;lair-regional-dropped&quot;)
+        text = (
+            &quot;## Legacy options\n&quot;
+            &quot;\n&quot;
+            &quot;\n&quot;
+            &quot;| Lair Actions | Standard for major bosses | |\n&quot;
+        )
+        self.assertEqual(scan_text(text, fact), [])
+
+    def test_legacy_marker_four_lines_above_does_not_allow(self):
+        fact = self._fact(&quot;lair-regional-dropped&quot;)
+        text = (
+            &quot;## Legacy options\n&quot;
+            &quot;\n&quot;
+            &quot;\n&quot;
+            &quot;\n&quot;
+            &quot;| Lair Actions | Standard for major bosses | |\n&quot;
+        )
+        self.assertEqual(scan_text(text, fact), [5])
+
+    def test_negation_allows(self):
+        fact = self._fact(&quot;no-surprise-round&quot;)
+        text = &quot;There is no surprise round in 2024.\n&quot;
+        self.assertEqual(scan_text(text, fact), [])
+
+    def test_rule_naming_the_pattern_allows(self):
+        fact = self._fact(&quot;attack-roll-syntax&quot;)
+        text = &quot;`Melee Weapon Attack:` — flag as legacy 2014 syntax.\n&quot;
+        self.assertEqual(scan_text(text, fact), [])
+
+
+class FactsTableTests(unittest.TestCase):
+    def test_every_fact_id_is_unique(self):
+        ids = [f.fact_id for f in CANONICAL_FACTS]
+        self.assertEqual(len(ids), len(set(ids)))
+
+    def test_every_fact_has_a_rationale(self):
+        for fact in CANONICAL_FACTS:
+            self.assertTrue(fact.rationale.strip(), fact.fact_id)
+
+    def test_every_baseline_delta_has_a_guard(self):
+        &quot;&quot;&quot;Adding a 2024 delta to the baseline without writing its guard
+        must fail: the doc and the guard cannot drift apart.&quot;&quot;&quot;
+        baseline = (
+            Path(__file__).resolve().parents[1]
+            / &quot;plugins&quot; / &quot;ttrpg-creation&quot; / &quot;references&quot;
+            / &quot;5e-2024-baseline.md&quot;
+        )
+        text = baseline.read_text(encoding=&quot;utf-8&quot;, errors=&quot;replace&quot;)
+        section = text.split(&quot;## 6. 2024 Deltas&quot;)[1]
+        bullets = [
+            line for line in section.splitlines()
+            if line.startswith(&quot;- **&quot;)
+        ]
+        sourced = [f for f in CANONICAL_FACTS if f.from_baseline_delta]
+        self.assertEqual(
+            len(bullets), len(sourced),
+            f&quot;baseline section 6 has {len(bullets)} deltas but &quot;
+            f&quot;{len(sourced)} facts are marked from_baseline_delta&quot;,
+        )
+
+
+class RealRepoTests(unittest.TestCase):
+    def test_repo_has_no_unguarded_contradiction(self):
+        root = Path(__file__).resolve().parents[1]
+        failures = scan_repo(root)
+        self.assertEqual(failures, [], &quot;\n&quot; + &quot;\n&quot;.join(failures))</code></pre></div></div><div class="step"><label><input type="checkbox" data-key="cb-002"><span><strong>Step 2 : Exécuter le test pour vérifier qu'il échoue</strong></span></label><div class="step-body"><p>Run : <code>python -m unittest scripts.test_canonical_facts</code> Expected : FAIL avec <code>ModuleNotFoundError: No module named 'test_canonical_facts_impl'</code> — l'implémentation n'existe pas encore. C'est la preuve RED : noter la commande et la sortie dans le rapport.</p></div></div><div class="step"><label><input type="checkbox" data-key="cb-003"><span><strong>Step 3 : Écrire l'implémentation dans le même fichier</strong></span></label><div class="step-body"><p>Remplacer l'import placeholder par l'implémentation, en tête du même fichier (un seul fichier, comme <code>test_checks.py</code> du plan précédent regroupe ses helpers). Structure :</p><pre><code>import re
+from dataclasses import dataclass, field
+
+
+@dataclass(frozen=True)
+class Fact:
+    fact_id: str
+    forbidden: str          # regex détectant l&#x27;affirmation CONTRAIRE
+    rationale: str
+    from_baseline_delta: bool = False
+    known_sites: tuple = ()  # chemins relatifs légitimes, commentés
+
+
+# Un hit est autorisé si l&#x27;un de ces marqueurs apparaît sur sa ligne ou
+# dans les 3 lignes qui précèdent. Couvre les blocs Legacy, les
+# négations (&quot;there is no surprise round&quot;) et les règles qui nomment un
+# motif pour l&#x27;interdire (&quot;flag as legacy&quot;).
+ALLOWED_CONTEXT_MARKERS = (
+    &quot;legacy&quot;, &quot;2014&quot;, &quot;flag as&quot;, &quot;forbidden&quot;, &quot;avoid&quot;,
+    &quot;no longer&quot;, &quot;dropped&quot;, &quot;there is no&quot;, &quot;instead of&quot;,
+    &quot;not 2024&quot;, &quot;pas 2024&quot;,
+)
+
+CONTEXT_WINDOW = 3</code></pre><p>Puis la table des huit faits. Les six premiers portent <code>from_baseline_delta=True</code> :</p><pre><code>CANONICAL_FACTS = (
+    Fact(
+        fact_id=&quot;no-surprise-round&quot;,
+        forbidden=r&quot;surprise round&quot;,
+        rationale=&quot;2024 replaced the surprise round with Disadvantage &quot;
+                  &quot;on the surprised creature&#x27;s initiative roll.&quot;,
+        from_baseline_delta=True,
+    ),
+    Fact(
+        fact_id=&quot;potion-bonus-action&quot;,
+        forbidden=r&quot;potion[^.\n]{0,40}\b(?:as an|takes an|costs an)\s+Action&quot;,
+        rationale=&quot;2024 makes drinking a potion a Bonus Action.&quot;,
+        from_baseline_delta=True,
+    ),
+    Fact(
+        fact_id=&quot;lair-regional-dropped&quot;,
+        forbidden=r&quot;(?:Lair Actions?|Regional Effects?)[^\n]{0,60}&quot;
+                  r&quot;\b(?:Standard|Required|standard sub-header)&quot;,
+        rationale=&quot;The 2024 Monster Manual dropped lair actions and &quot;
+                  &quot;regional effects; they survive only as labelled &quot;
+                  &quot;Legacy opt-in content.&quot;,
+        from_baseline_delta=True,
+    ),
+    Fact(
+        fact_id=&quot;immunities-merged&quot;,
+        forbidden=r&quot;Condition Immunities&quot;,
+        rationale=&quot;2024 merges damage and condition immunities into one &quot;
+                  &quot;Immunities line.&quot;,
+        from_baseline_delta=True,
+    ),
+    Fact(
+        fact_id=&quot;additive-budgets&quot;,
+        forbidden=r&quot;(?:multiplier|multiplicateur)[^\n]{0,40}&quot;
+                  r&quot;(?:group size|taille de groupe|number of monsters)&quot;,
+        rationale=&quot;2024 encounter budgets are additive; there is no &quot;
+                  &quot;group-size XP multiplier.&quot;,
+        from_baseline_delta=True,
+    ),
+    Fact(
+        fact_id=&quot;three-attitudes&quot;,
+        forbidden=r&quot;(?:five|5)[- ](?:state|attitude)[^\n]{0,40}&quot;
+                  r&quot;(?:ladder|scale|DMG 2024)&quot;,
+        rationale=&quot;2024 defines three attitudes (Friendly, Indifferent, &quot;
+                  &quot;Hostile) plus the Influence action.&quot;,
+        from_baseline_delta=True,
+    ),
+    Fact(
+        fact_id=&quot;attack-roll-syntax&quot;,
+        forbidden=r&quot;(?:Melee|Ranged) Weapon Attack:|to hit with spell attacks&quot;,
+        rationale=&quot;2024 uses *Melee Attack Roll:* / *Ranged Attack &quot;
+                  &quot;Roll:*; the 2014 form is the most identifiable tell.&quot;,
+    ),
+    Fact(
+        fact_id=&quot;scaling-label&quot;,
+        forbidden=r&quot;At Higher Levels&quot;,
+        rationale=&quot;2024 renamed the scaling header to &#x27;Using a &quot;
+                  &quot;Higher-Level Spell Slot&#x27;.&quot;,
+    ),
+)</code></pre><p>Puis les deux fonctions :</p><pre><code>def scan_text(text: str, fact: Fact) -&gt; list[int]:
+    &quot;&quot;&quot;Return 1-indexed line numbers where `fact` is contradicted
+    outside an allowed context.&quot;&quot;&quot;
+    pattern = re.compile(fact.forbidden, re.IGNORECASE)
+    lines = text.splitlines()
+    hits = []
+    for index, line in enumerate(lines):
+        if not pattern.search(line):
+            continue
+        window_start = max(0, index - CONTEXT_WINDOW)
+        window = &quot; &quot;.join(lines[window_start:index + 1]).lower()
+        if any(marker in window for marker in ALLOWED_CONTEXT_MARKERS):
+            continue
+        hits.append(index + 1)
+    return hits
+
+
+def scan_repo(root: Path) -&gt; list[str]:
+    &quot;&quot;&quot;Scan every .md under plugins/ for unguarded contradictions.&quot;&quot;&quot;
+    failures = []
+    for path in sorted((root / &quot;plugins&quot;).rglob(&quot;*.md&quot;)):
+        rel = path.relative_to(root).as_posix()
+        text = path.read_text(encoding=&quot;utf-8&quot;, errors=&quot;replace&quot;)
+        for fact in CANONICAL_FACTS:
+            if rel in fact.known_sites:
+                continue
+            for line_no in scan_text(text, fact):
+                failures.append(
+                    f&quot;{rel}:{line_no}: contradicts &#x27;{fact.fact_id}&#x27; — &quot;
+                    f&quot;{fact.rationale}&quot;
+                )
+    return failures</code></pre></div></div><div class="step"><label><input type="checkbox" data-key="cb-004"><span><strong>Step 4 : Exécuter les tests unitaires (hors dépôt réel)</strong></span></label><div class="step-body"><p>Run : <code>python -m unittest scripts.test_canonical_facts.ScanTextTests scripts.test_canonical_facts.FactsTableTests -v</code> Expected : PASS pour les neuf tests de ces deux classes. <code>RealRepoTests</code> échouera encore — c'est attendu, la tâche 4 le traite.</p><p>Si <code>test_every_baseline_delta_has_a_guard</code> échoue, c'est que la baseline §6 n'a pas exactement six puces <code>- <strong></code> : compter à la main et ajuster la table, </strong>jamais** le test.</p></div></div><div class="step"><label><input type="checkbox" data-key="cb-005"><span><strong>Step 5 : Commit</strong></span></label><div class="step-body"><pre><code>git add scripts/test_canonical_facts.py
+git commit -m &quot;feat(scripts): canonical-facts guard against 2024 contradictions&quot;</code></pre></div></div><h3 id="task-2-corriger-les-trois-contradictions-du-validateur">Task 2: Corriger les trois contradictions du validateur</h3><p><strong>Files:</strong></p><ul><li>Modify: <code>plugins/ttrpg-editorial/skills/stat-block-validator/SKILL.md:121</code></li><li>Modify: <code>plugins/ttrpg-editorial/skills/stat-block-validator/references/action-economy-audit.md:28,43,58,74</code></li><li>Modify: <code>plugins/ttrpg-editorial/skills/stat-block-validator/references/stat-block-format-2024.md</code> (sections « Lair Actions », « Regional Effects », « Mythic Actions »)</li></ul><p><strong>Interfaces:</strong></p><ul><li>Consumes: rien de la tâche 1 — cette tâche est indépendante et peut être relue seule.</li><li>Produces: un arbre où le fait <code>lair-regional-dropped</code> n'est plus contredit dans <code>ttrpg-editorial</code>.</li></ul><div class="step"><label><input type="checkbox" data-key="cb-006"><span><strong>Step 1 : Corriger la table des sous-en-têtes du SKILL.md</strong></span></label><div class="step-body"><p><code>SKILL.md:121</code> lit aujourd'hui :</p><pre><code>| Lair Actions / Regional Effects / Mythic Actions (if any) | Standard sub-headers |</code></pre><p>Le remplacer par :</p><pre><code>| Lair Actions / Regional Effects / Mythic Actions (if any) | Legacy, opt-in only — the 2024 Monster Manual dropped all three. Validate them when present; never flag their absence. See `../../../ttrpg-creation/references/5e-2024-baseline.md` section 6. |</code></pre></div></div><div class="step"><label><input type="checkbox" data-key="cb-007"><span><strong>Step 2 : Corriger les tables par tier de l'audit d'économie d'action</strong></span></label><div class="step-body"><p>Les quatre lignes <code>| Lair Actions | … |</code> (28, 43, 58, 74) attendent aujourd'hui des lair actions par tier, la dernière disant « Standard for major bosses ». Remplacer la colonne d'attente des quatre par la même valeur :</p><pre><code>| Lair Actions | Legacy, opt-in — absence expected in 2024 | |</code></pre><p>Puis, juste sous chaque table, ajouter une fois la note (elle peut être factorisée en tête de section si les quatre tables se suivent) :</p><pre><code>&gt; Lair actions and regional effects are Legacy 2014 content. A 2024
+&gt; stat block that has none is correct — never report their absence as
+&gt; an action-economy defect.</code></pre></div></div><div class="step"><label><input type="checkbox" data-key="cb-008"><span><strong>Step 3 : Étiqueter les sections dédiées du fichier de format</strong></span></label><div class="step-body"><p>Dans <code>stat-block-format-2024.md</code>, les en-têtes <code>## Lair Actions</code>, <code>## Regional Effects</code> et <code>## Mythic Actions (Tier 4 only)</code> deviennent respectivement :</p><pre><code>## Lair Actions (Legacy, opt-in)
+## Regional Effects (Legacy, opt-in)
+## Mythic Actions (Legacy, opt-in — Theros 2020, absent from the 2024 corpus)</code></pre><p>Ajouter sous chacun la phrase : <code>The 2024 Monster Manual dropped this block. Validate its internal format when a submitted stat block contains one; never require it.</code></p><p><strong>Ne pas supprimer ces sections</strong> : le validateur doit savoir valider un bloc Legacy qu'un utilisateur lui soumet.</p></div></div><div class="step"><label><input type="checkbox" data-key="cb-009"><span><strong>Step 4 : Vérifier</strong></span></label><div class="step-body"><p>Run : <code>python -m unittest scripts.test_canonical_facts.RealRepoTests</code> Expected : les échecs <code>lair-regional-dropped</code> situés dans <code>ttrpg-editorial/skills/stat-block-validator/</code> ont disparu. D'autres échecs subsistent (tâche 4) — c'est attendu.</p><p>Run : <code>python scripts/validate.py</code> Expected : <code>OK 4 warning(s), no errors.</code></p></div></div><div class="step"><label><input type="checkbox" data-key="cb-010"><span><strong>Step 5 : Commit</strong></span></label><div class="step-body"><pre><code>git add plugins/ttrpg-editorial/skills/stat-block-validator/
+git commit -m &quot;fix(ttrpg-editorial): lair/regional/mythic are Legacy opt-in, never required&quot;</code></pre></div></div><h3 id="task-3-le-validateur-renonce-au-layout-et-pointe-vers-la-baseline">Task 3: Le validateur renonce au layout et pointe vers la baseline</h3><p><strong>Files:</strong></p><ul><li>Modify: <code>plugins/ttrpg-editorial/skills/stat-block-validator/references/stat-block-format-2024.md:8-71</code> (section « Field Order (Required) », jusqu'au séparateur <code>---</code> qui précède « ## Field Syntax »)</li></ul><p><strong>Interfaces:</strong></p><ul><li>Consumes: <code>plugins/ttrpg-creation/references/5e-2024-baseline.md</code> section 5 (« MM 2024 Stat Block Layout ») — l'autorité sur l'ordre et la présence des champs.</li><li>Produces: un fichier de format qui ne définit plus que la syntaxe <em>interne</em> des champs.</li></ul><div class="step"><label><input type="checkbox" data-key="cb-011"><span><strong>Step 1 : Remplacer la section Field Order par un pointeur</strong></span></label><div class="step-body"><p>Supprimer entièrement la section <code>## Field Order (Required)</code> (de la ligne 8 jusqu'au <code>---</code> qui précède <code>## Field Syntax</code>) et la remplacer par :</p><pre><code>## Field Order — see the shared baseline
+
+The canonical field order and the presence rules for a 2024 stat block
+live in
+`../../../ttrpg-creation/references/5e-2024-baseline.md`, section 5
+(« MM 2024 Stat Block Layout »). That file is the single authority: it
+is what `monster-creator` generates against, so validating against a
+second definition here is how the two drift apart.
+
+This file covers only what the baseline does not: the internal syntax of
+each field, the trait and action templates, the French vocabulary, and
+the self-test. When the baseline and this file appear to disagree about
+field order or presence, **the baseline wins** — and that disagreement is
+a bug to report, not a judgement call.
+
+Two consequences worth stating, because the previous local definition
+got them wrong:
+
+- **Habitat and Treasure are not stat block fields.** `monster-creator`
+  emits them as narrative prose under Lore and Ecology. A stat block
+  without them is correct.
+- **Lair Actions, Regional Effects and Mythic Actions are Legacy
+  opt-in**, never required sub-headers (baseline section 6).
+
+---</code></pre><p>Le chemin <code>../../../ttrpg-creation/references/5e-2024-baseline.md</code> est résolu correctement par <code>check_referenced_files</code> : depuis <code>plugins/ttrpg-editorial/skills/stat-block-validator/</code>, trois niveaux remontent à <code>plugins/</code>. Vérifié avant écriture de ce plan.</p></div></div><div class="step"><label><input type="checkbox" data-key="cb-012"><span><strong>Step 2 : Vérifier que le pointeur résout et que rien ne redéfinit le layout</strong></span></label><div class="step-body"><p>Run : <code>python scripts/validate.py</code> Expected : <code>OK 4 warning(s), no errors.</code> — si le chemin était faux, <code>check_referenced_files</code> le signalerait en <strong>erreur</strong>, ce qui est précisément le filet.</p><p>Run : <code>grep -n "Field Order (Required)\|Habitat — biome\|Treasure — tier" plugins/ttrpg-editorial/skills/stat-block-validator/references/stat-block-format-2024.md</code> Expected : aucune sortie — l'ancienne définition et ses champs Habitat/Treasure ont disparu.</p></div></div><div class="step"><label><input type="checkbox" data-key="cb-013"><span><strong>Step 3 : Commit</strong></span></label><div class="step-body"><pre><code>git add plugins/ttrpg-editorial/skills/stat-block-validator/references/stat-block-format-2024.md
+git commit -m &quot;refactor(ttrpg-editorial): validator defers field order to the shared baseline&quot;</code></pre></div></div><h3 id="task-4-vert-sur-l-arbre-reel">Task 4: Vert sur l'arbre réel</h3><p><strong>Files:</strong></p><ul><li>Modify: <code>plugins/ttrpg-editorial/skills/adventure-converter/references/5e-to-osr-translation.md:66-76</code></li><li>Modify: <code>plugins/ttrpg-editorial/skills/adventure-converter/references/5e-to-pf2e-mapping.md:324,335</code></li><li>Modify: <code>scripts/test_canonical_facts.py</code> (uniquement si un emplacement légitime doit être documenté dans <code>known_sites</code>)</li></ul><p><strong>Interfaces:</strong></p><ul><li>Consumes: <code>scan_repo</code> de la tâche 1.</li><li>Produces: <code>RealRepoTests</code> au vert — la preuve que les corrections des tâches 2 et 3 sont complètes.</li></ul><p><strong>Note de périmètre :</strong> la spec excluait <code>adventure-converter</code> (suivi n°2). Le garde le tire nécessairement, mais <strong>seulement sa part « contradiction »</strong> : deux fichiers, listés ci-dessous. Le reste du suivi n°2 — « 13 classes PHB 2024 » avec l'Artificier, le multiplicateur XP présenté comme du 5e — n'est pas couvert par les huit faits et reste hors périmètre.</p><div class="step"><label><input type="checkbox" data-key="cb-014"><span><strong>Step 1 : Lancer le garde et lister les échecs restants</strong></span></label><div class="step-body"><p>Run : <code>python -m unittest scripts.test_canonical_facts.RealRepoTests</code></p><p>Échecs attendus, prédits avant écriture de ce plan :</p><ul><li><code>5e-to-osr-translation.md:73</code> — <code>Scimitar. Melee Weapon Attack: +4 to hit, reach 5 ft., one target.</code> dans un bloc <code>### 5e Stat Block</code> non étiqueté.</li><li><code>5e-to-pf2e-mapping.md:324</code> — <code>- <strong>5e:</strong> Cast a spell at a higher slot to gain "At Higher Levels"</code></li><li><code>5e-to-pf2e-mapping.md:335</code> — <code>4. Document if "At Higher Levels" → "Heightened" conversion</code></li></ul><p>Si d'autres échecs apparaissent, les traiter avec la même discipline : <strong>corriger le contenu</strong>, ou documenter l'emplacement dans <code>known_sites</code> avec un commentaire justifiant pourquoi il est légitime. Ne jamais élargir un motif pour faire taire un hit.</p></div></div><div class="step"><label><input type="checkbox" data-key="cb-015"><span><strong>Step 2 : Étiqueter le stat block source de la conversion OSR</strong></span></label><div class="step-body"><p>Ce bloc illustre volontairement la <strong>source</strong> d'une conversion. Le problème n'est pas qu'il soit en 2014, c'est qu'il ne le dise pas. Modifier son en-tête et ajouter la mention :</p><pre><code>### 5e Stat Block (2014-era source example — Legacy syntax, shown as input)</code></pre></div></div><div class="step"><label><input type="checkbox" data-key="cb-016"><span><strong>Step 3 : Corriger les deux mentions de « At Higher Levels »</strong></span></label><div class="step-body"><p>Le mapping PF2e cite « At Higher Levels » comme le terme 5e courant ; c'est l'étiquette 2014. Les deux lignes deviennent :</p><pre><code>- **5e:** Cast a spell using a higher-level slot to gain its
+  &quot;Using a Higher-Level Spell Slot&quot; effect (the 2014 books call this
+  &quot;At Higher Levels&quot;)</code></pre><p>et</p><pre><code>4. Document the &quot;Using a Higher-Level Spell Slot&quot; → &quot;Heightened&quot;
+   conversion (2014 sources label it &quot;At Higher Levels&quot;)</code></pre><p>Dans les deux cas la mention 2014 subsiste — elle est légitime et sera autorisée par le marqueur de contexte <code>2014</code> sur la même ligne.</p></div></div><div class="step"><label><input type="checkbox" data-key="cb-017"><span><strong>Step 4 : Vérification complète</strong></span></label><div class="step-body"><pre><code>python -m unittest scripts.test_canonical_facts -v
+python -m unittest discover -s scripts -p &quot;test_*.py&quot;
+python -m unittest discover -s plugins/ttrpg-tables/skills/urban-d100-encounters/scripts -p &quot;test_*.py&quot;
+python -m unittest discover -s plugins/ttrpg-editorial/skills/ttrpg-playtest-orchestrator/scripts -p &quot;test_*.py&quot;
+python scripts/validate.py</code></pre><p>Expected : le garde au vert ; les suites à 21 et 9 inchangées ; la suite <code>scripts</code> passe de 25 à 25 + le nombre de tests du garde ; <code>validate.py</code> à <code>OK 4 warning(s), no errors.</code></p></div></div><div class="step"><label><input type="checkbox" data-key="cb-018"><span><strong>Step 5 : Preuve que le garde mord</strong></span></label><div class="step-body"><p>Réintroduire à la main une contradiction (par exemple remettre <code>| Lair Actions | Standard for major bosses | |</code> dans <code>action-economy-audit.md</code>), lancer <code>python -m unittest scripts.test_canonical_facts.RealRepoTests</code>, constater l'échec avec le bon message fichier:ligne, puis <strong>annuler la modification</strong> (<code>git checkout -- &lt;fichier&gt;</code>). Consigner la sortie d'échec dans le rapport : c'est la preuve que le garde n'est pas un test qui passe à vide.</p></div></div><div class="step"><label><input type="checkbox" data-key="cb-019"><span><strong>Step 6 : Commit</strong></span></label><div class="step-body"><pre><code>git add plugins/ttrpg-editorial/skills/adventure-converter/ scripts/test_canonical_facts.py
+git commit -m &quot;fix(ttrpg-editorial): label the 2014-era conversion source and the 2014 scaling term&quot;</code></pre></div></div><h3 id="task-5-release">Task 5: Release</h3><p><strong>Files:</strong></p><ul><li>Modify: <code>CHANGELOG.md</code></li><li>Modify: <code>plugins/ttrpg-editorial/.claude-plugin/plugin.json</code></li><li>Modify: <code>.claude-plugin/marketplace.json</code></li></ul><div class="step"><label><input type="checkbox" data-key="cb-020"><span><strong>Step 1 : Vérifier les versions courantes avant de bumper</strong></span></label><div class="step-body"><p>Run : <code>python -c "import json; print(json.load(open('.claude-plugin/marketplace.json'))['metadata']['version'])"</code> et la même chose pour <code>plugins/ttrpg-editorial/.claude-plugin/plugin.json</code>. Ne pas supposer les valeurs — les lire.</p></div></div><div class="step"><label><input type="checkbox" data-key="cb-021"><span><strong>Step 2 : Bumper</strong></span></label><div class="step-body"><p><code>ttrpg-editorial</code> en <strong>MINOR</strong> (le validateur change de contrat : il cesse de définir le layout et cesse d'exiger les lair actions). <code>marketplace.json</code> en <strong>MINOR</strong>. <code>ttrpg-creation</code> n'est pas modifié par ce plan — ne pas y toucher.</p></div></div><div class="step"><label><input type="checkbox" data-key="cb-022"><span><strong>Step 3 : Écrire l'entrée de CHANGELOG</strong></span></label><div class="step-body"><p>En français, accents stricts, aucun emoji, style maison (voir les entrées 1.5.0 à 1.7.0). Sections : ce qui change par plugin, puis une sous-section « Pourquoi » expliquant que le validateur du marketplace signalait comme défectueuse la sortie correcte de son propre générateur, que la cause était une seconde définition du layout dans un autre plugin, et que le garde rend désormais cette classe de contradiction détectable en CI plutôt que par relecture.</p></div></div><div class="step"><label><input type="checkbox" data-key="cb-023"><span><strong>Step 4 : Vérifier</strong></span></label><div class="step-body"><p>Run : <code>python scripts/validate.py</code> puis les quatre suites de la tâche 4, étape 4. Expected : 0 erreur, 4 avertissements, toutes les suites vertes.</p></div></div><div class="step"><label><input type="checkbox" data-key="cb-024"><span><strong>Step 5 : Commit</strong></span></label><div class="step-body"><pre><code>git add CHANGELOG.md .claude-plugin/marketplace.json plugins/ttrpg-editorial/.claude-plugin/plugin.json
+git commit -m &quot;chore: release - baseline owns the stat block layout, canonical-facts guard&quot;</code></pre></div></div></div></details><details class="sec" id="self-review-fait-a-la-redaction"><summary><span class="chev">▶</span>Self-review (fait à la rédaction)</summary><div class="sec-body"><ul><li><strong>Couverture de la spec</strong> : frontière d'autorité → T3 ; contradiction lair/regional/mythic → T2 ; contradiction Habitat/Treasure → T3 (résolue par suppression du Field Order, et consignée explicitement dans le texte du pointeur) ; contradiction syntaxe d'attaque → T4 ; garde et ses huit faits → T1 ; synchronisation doc ↔ garde → T1 step 3 (<code>from_baseline_delta</code>) et son test ; discipline anti-faux-positif → contrainte globale + T4 step 1 ; critères de réussite 1 à 5 → T4 step 4 et step 5.</li><li><strong>Placeholders</strong> : l'import <code>test_canonical_facts_impl</code> de T1 step 1 est un placeholder <strong>intentionnel et temporaire</strong>, dont l'unique rôle est de produire l'échec RED ; il est explicitement remplacé au step 3. Aucun autre.</li><li><strong>Cohérence des types</strong> : <code>Fact</code> porte les cinq champs utilisés par <code>scan_repo</code> (<code>fact_id</code>, <code>forbidden</code>, <code>rationale</code>, <code>from_baseline_delta</code>, <code>known_sites</code>) ; <code>scan_text</code> renvoie <code>list[int]</code> et <code>scan_repo</code> <code>list[str]</code>, conformément aux appels dans les tests de T1 et à la réutilisation en T4.</li><li><strong>Ordre</strong> : T2 et T3 sont indépendantes l'une de l'autre et peuvent être relues séparément ; T4 dépend de T1, T2 et T3 ; T5 dépend de tout.</li></ul></div></details></main>
+</div>
+<footer class="page">Jumeau HTML du plan Markdown du même nom · cases sauvegardées localement dans ce navigateur.</footer>
+<script>
+(function(){
+var NS='plan-baseline-scope-2026-08-11:';
+var boxes=Array.prototype.slice.call(document.querySelectorAll('.step input[type=checkbox]'));
+var fill=document.getElementById('prog-fill'),bar=document.getElementById('prog-bar'),label=document.getElementById('prog-label');
+function refresh(){
+  var done=0;
+  boxes.forEach(function(b){b.closest('.step').classList.toggle('done',b.checked);if(b.checked)done++;});
+  var total=boxes.length,pct=total?Math.round(done/total*100):0;
+  fill.style.width=pct+'%';bar.setAttribute('aria-valuenow',pct);
+  label.textContent='Progression : '+done+' / '+total+' étapes ('+pct+' %)';
+  document.querySelectorAll('details.sec').forEach(function(sec){
+    var sb=sec.querySelectorAll('.step input'),sd=0;
+    sb.forEach(function(b){if(b.checked)sd++});
+    var badge=sec.querySelector('[data-badge]');
+    if(badge)badge.textContent=sd+'/'+sb.length;
+  });
+}
+boxes.forEach(function(b){
+  var k=NS+b.dataset.key;
+  b.checked=localStorage.getItem(k)==='1';
+  b.addEventListener('change',function(){try{localStorage.setItem(k,b.checked?'1':'0')}catch(e){};refresh();});
+});
+document.getElementById('btn-expand').addEventListener('click',function(){document.querySelectorAll('details.sec').forEach(function(d){d.open=true})});
+document.getElementById('btn-collapse').addEventListener('click',function(){document.querySelectorAll('details.sec').forEach(function(d){d.open=false})});
+document.getElementById('btn-reset').addEventListener('click',function(){
+  if(!confirm('Réinitialiser toutes les cases cochées ?'))return;
+  boxes.forEach(function(b){b.checked=false;try{localStorage.removeItem(NS+b.dataset.key)}catch(e){}});refresh();
+});
+document.querySelectorAll('nav.toc a').forEach(function(a){
+  a.addEventListener('click',function(){
+    var href=a.getAttribute('href'),t=document.querySelector(href);
+    if(!t)return;
+    var d=t.closest?t.closest('details.sec'):null;
+    if(t.tagName==='DETAILS')t.open=true;else if(d)d.open=true;
+  });
+});
+var links={};
+document.querySelectorAll('nav.toc > ul > li > a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a});
+if('IntersectionObserver' in window){
+  var obs=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        Object.keys(links).forEach(function(k){links[k].classList.remove('active')});
+        var l=links[e.target.id];if(l)l.classList.add('active');
+      }
+    });
+  },{rootMargin:'0px 0px -70% 0px'});
+  document.querySelectorAll('details.sec').forEach(function(d){obs.observe(d)});
+}
+window.addEventListener('beforeprint',function(){document.querySelectorAll('details.sec').forEach(function(d){d.open=true})});
+refresh();
+})();
+</script>
+</body>
+</html>
