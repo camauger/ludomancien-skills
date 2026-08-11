@@ -64,7 +64,7 @@ actions starting CR 13+.
 | Bonus Actions | 0-1 | More common |
 | Legendary Actions | Often at CR 13+, sometimes earlier | 3 actions per round; boss types |
 | Lair Actions | Legacy, opt-in — absence expected in 2024 | |
-| Regional Effects | At CR 13+ if boss-tier | |
+| Regional Effects | Legacy, opt-in — absence expected in 2024 | |
 
 > Lair actions and regional effects are Legacy 2014 content. A 2024
 > stat block that has none is correct — never report their absence as
@@ -84,8 +84,8 @@ Bonus Action options; legendary actions standard.
 | Bonus Actions | 1-2 options | |
 | Legendary Actions | Standard | 3 actions per round |
 | Lair Actions | Legacy, opt-in — absence expected in 2024 | |
-| Regional Effects | Standard for major bosses | |
-| Mythic Actions | For named bosses; trigger at HP threshold | "Phase 2" mechanic |
+| Regional Effects | Legacy, opt-in — absence expected in 2024 | |
+| Mythic Actions | Legacy, opt-in — absence expected in 2024 | |
 
 > Lair actions and regional effects are Legacy 2014 content. A 2024
 > stat block that has none is correct — never report their absence as
