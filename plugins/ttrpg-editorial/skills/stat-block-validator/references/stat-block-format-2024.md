@@ -9,7 +9,7 @@ syntax conventions. Plus French Manuel des Monstres mapping.
 
 The canonical field order and the presence rules for a 2024 stat block
 live in
-`../../../ttrpg-creation/references/5e-2024-baseline.md`, section 5
+`../../../../ttrpg-creation/references/5e-2024-baseline.md`, section 5
 (« MM 2024 Stat Block Layout »). That file is the single authority: it
 is what `monster-creator` generates against, so validating against a
 second definition here is how the two drift apart.
@@ -32,6 +32,15 @@ got them wrong:
 ---
 
 ## Field Syntax
+
+**Section headers are bold, title case — never ALL CAPS.** This
+applies to every section header in the block: `**Traits**`,
+`**Actions**`, `**Bonus Actions**`, `**Reactions**`,
+`**Legendary Actions**`, `**Lair Actions**`, `**Regional Effects**`,
+`**Mythic Actions**` — matching monster-creator's canonical
+convention. A stat block using ALL-CAPS section headers (`ACTIONS`,
+`LEGENDARY ACTIONS`, etc.) instead of the bold title-case form is not
+2024 MM format — flag it and recommend the bold form.
 
 ### Name
 
@@ -264,35 +273,12 @@ as its own field) is carrying a redundant 2014-era leftover — flag
 it and recommend removing the standalone line, keeping only the
 PB embedded in `CR [value] (XP [value]; PB +[value])`.
 
-### Habitat (2024 NEW)
-
-Format: `Habitat [biome list]`
-
-Standard biomes:
-- Arctic, Coastal, Desert, Forest, Grassland, Hill, Mountain,
-  Swamp, Tundra, Underdark, Underwater, Urban
-- Planar (with sub-plane): Plane of Air, Plane of Earth, Plane of
-  Fire, Plane of Water, Astral, Ethereal, Feywild, Shadowfell,
-  Plane of Faerie, Plane of Avernus, etc.
-
-Examples:
-- `Habitat Forest, Mountain, Grassland`
-- `Habitat Underdark`
-- `Habitat Astral, Plane of Fire`
-
-### Treasure (2024 NEW)
-
-Format: `Treasure [tier]`
-
-Standard tiers:
-- None
-- Individual (single creature treasure)
-- Hoard (lair treasure for boss creatures)
-
-Examples:
-- `Treasure None`
-- `Treasure Individual`
-- `Treasure Hoard`
+Habitat and Treasure are **not** stat block fields — see the pointer
+above. `monster-creator` emits them as narrative prose under Lore and
+Ecology, never as stat block lines. Do not flag a stat block for
+lacking them, and do not check a `Habitat [biome list]` or
+`Treasure [tier]` line against a format defined here: no such format
+exists in this file.
 
 ---
 
@@ -632,9 +618,6 @@ conforming validator must declare this block format-compliant.**
 **Skills** Stealth +4 / **Gear** Shortbow, 10 arrows /
 **Senses** Darkvision 60 ft., Passive Perception 9 /
 **Languages** Common, Goblin / **CR** 1/4 (XP 50; PB +2)
-
-**Habitat** Forest, Hill
-**Treasure** None
 
 **Traits**
 **Skulking Ambush.** The skirmisher has Advantage on attack rolls
