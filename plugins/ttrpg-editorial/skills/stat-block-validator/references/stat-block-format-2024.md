@@ -5,68 +5,29 @@ syntax conventions. Plus French Manuel des Monstres mapping.
 
 ---
 
-## Field Order (Required)
+## Field Order — see the shared baseline
 
-A 2024 stat block reads top-to-bottom in this order:
+The canonical field order and the presence rules for a 2024 stat block
+live in
+`../../../ttrpg-creation/references/5e-2024-baseline.md`, section 5
+(« MM 2024 Stat Block Layout »). That file is the single authority: it
+is what `monster-creator` generates against, so validating against a
+second definition here is how the two drift apart.
 
-```
-[Name]
-[Size + Type + (Tag) + Alignment]
+This file covers only what the baseline does not: the internal syntax of
+each field, the trait and action templates, the French vocabulary, and
+the self-test. When the baseline and this file appear to disagree about
+field order or presence, **the baseline wins** — and that disagreement is
+a bug to report, not a judgement call.
 
-AC [value] ([armor type if applicable])  Initiative +[value] ([10+value])
-HP [value] ([HD formula])
-Speed [value], [other speeds if any]
+Two consequences worth stating, because the previous local definition
+got them wrong:
 
-[Ability score block — 4-column table (Ability/Score/Mod/Save), 6 rows]
-
-[Skills — if proficient skills exist] / [Vulnerabilities — if any] /
-[Resistances — if any] / [Immunities — damage types then conditions,
-one merged line, if any] / [Gear — equipment carried, if any] /
-[Senses — always includes Passive Perception] /
-[Languages — always; "—" if none] / CR [value] (XP [value]; PB +[value])
-
-[Habitat — biome list, comma-separated]
-[Treasure — tier label]
-
-**Traits** — [header, if any traits exist]
-[Traits — italicized name. period. body text.]
-
-**Actions**
-[Actions — italicized name. period. body text.]
-
-**Bonus Actions** — [header if any bonus actions exist]
-[Bonus action entries]
-
-**Reactions** — [header if any reactions exist]
-[Reaction entries]
-
-**Legendary Actions** — [if creature has legendary actions]
-[Legendary actions header text]
-[Sub-action 1]
-[Sub-action 2]
-[Sub-action 3]
-
-**Lair Actions** — [if creature has lair actions]
-[Lair actions header text]
-[Sub-actions]
-
-**Regional Effects** — [if creature has regional effects]
-[Regional effects header text]
-[Effect entries]
-
-**Mythic Actions** — [Tier 4 only, if applicable]
-[Header text + trigger condition]
-[Sub-actions]
-```
-
-**Section headers are bold, title case — never ALL CAPS.** This
-matches monster-creator's canonical convention (`**Traits**`,
-`**Actions**`, `**Bonus Actions**`, `**Reactions**`,
-`**Legendary Actions**`, and by extension `**Lair Actions**`,
-`**Regional Effects**`, `**Mythic Actions**`). A stat block using
-ALL-CAPS section headers (`ACTIONS`, `LEGENDARY ACTIONS`, etc.)
-instead of the bold title-case form is not 2024 MM format — flag
-it and recommend the bold form.
+- **Habitat and Treasure are not stat block fields.** `monster-creator`
+  emits them as narrative prose under Lore and Ecology. A stat block
+  without them is correct.
+- **Lair Actions, Regional Effects and Mythic Actions are Legacy
+  opt-in**, never required sub-headers (baseline section 6).
 
 ---
 
