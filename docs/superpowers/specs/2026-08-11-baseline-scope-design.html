@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portée de la baseline 5e-2024 et garde anti-contradiction — Design</title>
+<style>
+:root{--accent:#475569;--accent-dark:#334155;--soft:#eef1f5;--text:#1e293b;--muted:#64748b;
+--border:#d7dde5;--bg:#f8fafc;--blue-bg:#eef2f7;--blue-bd:#b8c4d4}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:15.5px;line-height:1.6}
+h1,h2,h3{font-family:"Iowan Old Style",Palatino,"Palatino Linotype",Georgia,serif;color:var(--accent-dark);line-height:1.25}
+code{background:var(--soft);border:1px solid var(--border);border-radius:4px;padding:.06em .3em;font-size:.87em;font-family:Consolas,"Cascadia Mono",Menlo,monospace}
+pre{background:#f1f4f8;border:1px solid var(--border);border-radius:8px;padding:.8rem 1rem;overflow-x:auto;font-size:.84rem;line-height:1.5}
+pre code{background:none;border:none;padding:0}
+header.page{background:#fff;border-bottom:1px solid var(--border);padding:1.5rem 2rem 1.1rem}
+header.page h1{margin:0 0 .3rem;font-size:1.7rem}
+.meta{color:var(--muted);font-size:.9rem}
+.progress-label{font-size:.85rem;color:var(--muted);margin:.9rem 0 .3rem}
+.progress-bar{height:10px;background:var(--soft);border:1px solid var(--border);border-radius:6px;overflow:hidden}
+.progress-fill{height:100%;width:0;background:var(--accent);transition:width .25s ease}
+.toolbar{margin-top:.8rem;display:flex;gap:.5rem;flex-wrap:wrap}
+.toolbar button{background:#fff;border:1px solid var(--border);border-radius:6px;padding:.38rem .8rem;font:inherit;font-size:.84rem;color:var(--accent-dark);cursor:pointer}
+.toolbar button:hover{background:var(--soft)}
+.toolbar button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.layout{display:flex;gap:2rem;align-items:flex-start;padding:1.4rem 2rem}
+nav.toc{position:sticky;top:1rem;flex:0 0 280px;background:#fff;border:1px solid var(--border);border-radius:8px;padding:1rem;max-height:calc(100vh - 2rem);overflow:auto}
+nav.toc h2{margin:0 0 .5rem;font-size:1rem}
+nav.toc ul{list-style:none;margin:0;padding:0}
+nav.toc ul ul{padding-left:.8rem}
+nav.toc li{margin:.1rem 0}
+nav.toc a{display:block;padding:.24rem .5rem;border-radius:5px;text-decoration:none;font-size:.85rem;color:var(--text)}
+nav.toc ul ul a{font-size:.8rem;color:var(--muted)}
+nav.toc a:hover{background:var(--soft)}
+nav.toc a.active{background:var(--soft);color:var(--accent-dark);font-weight:600}
+main{flex:1;min-width:0}
+details.sec{background:#fff;border:1px solid var(--border);border-radius:8px;margin:0 0 1rem}
+details.sec>summary{list-style:none;cursor:pointer;padding:.85rem 1.2rem;display:flex;align-items:center;gap:.6rem;font-family:"Iowan Old Style",Palatino,Georgia,serif;font-size:1.2rem;font-weight:700;color:var(--accent-dark)}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:8px}
+.chev{display:inline-block;transition:transform .18s ease;color:var(--muted);font-size:.8em}
+details[open]>summary .chev{transform:rotate(90deg)}
+.badge{margin-left:auto;font-size:.76rem;font-weight:600;color:var(--accent-dark);background:var(--soft);border:1px solid var(--border);border-radius:999px;padding:.12rem .6rem;font-family:-apple-system,"Segoe UI",sans-serif}
+.sec-body{padding:.2rem 1.4rem 1.2rem;border-top:1px solid var(--soft)}
+.sec-body h3{margin:1.5rem 0 .5rem;font-size:1.06rem;border-top:1px dashed var(--border);padding-top:1rem}
+.note{border-left:4px solid var(--blue-bd);background:var(--blue-bg);padding:.6rem 1rem;border-radius:0 8px 8px 0;margin:.8rem 0;font-size:.92rem}
+.step{margin:.5rem 0;border:1px solid var(--soft);border-radius:8px;padding:.45rem .6rem}
+.step>label{display:flex;gap:.6rem;align-items:flex-start;cursor:pointer;border-radius:6px;padding:.15rem .3rem}
+.step>label:hover{background:var(--soft)}
+.step input{margin-top:.28rem;flex:0 0 auto;width:1rem;height:1rem;accent-color:var(--accent)}
+.step input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.step.done>label{text-decoration:line-through;color:var(--muted)}
+.step-body{margin:.3rem 0 .1rem 1.9rem}
+.step.done .step-body{opacity:.55}
+footer.page{padding:1rem 2rem 2.5rem;color:var(--muted);font-size:.85rem}
+@media (max-width:900px){.layout{flex-direction:column;padding:1rem}nav.toc{position:static;flex:none;width:100%;max-height:none}header.page{padding:1.1rem 1rem}}
+@media print{nav.toc,.toolbar,.progress-bar,.progress-label{display:none}details.sec{border:none}.chev{display:none}body{background:#fff}details.sec:not([open])>.sec-body{display:block!important}}
+</style>
+</head>
+<body>
+<header class="page">
+<h1>Portée de la baseline 5e-2024 et garde anti-contradiction — Design</h1>
+<p><strong>Date</strong> : 2026-08-11 <strong>Origine</strong> : suivi n°3 de la revue globale de branche du 2026-08-10 (remédiation <code>docs/revue-designer-2026-08-07.md</code>), parqué comme « systémique, plus difficile à faire plus tard ».</p>
+<div class="progress-label" id="prog-label">Progression : 0 / 0 étapes (0 %)</div>
+<div class="progress-bar" role="progressbar" aria-labelledby="prog-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="prog-bar"><div class="progress-fill" id="prog-fill"></div></div>
+<div class="toolbar">
+<button type="button" id="btn-expand">Tout déplier</button>
+<button type="button" id="btn-collapse">Tout replier</button>
+<button type="button" id="btn-reset">Réinitialiser les cases</button>
+</div>
+</header>
+<div class="layout">
+<nav class="toc" aria-label="Table des matières"><h2>Sommaire</h2><ul><li><a href="#probleme">Problème</a></li><li><a href="#decisions-cadrantes">Décisions cadrantes</a></li><li><a href="#architecture">Architecture</a></li><li><a href="#erreurs-et-cas-limites">Erreurs et cas limites</a></li><li><a href="#tests">Tests</a></li><li><a href="#perimetre">Périmètre</a></li><li><a href="#criteres-de-reussite">Critères de réussite</a></li></ul></nav>
+<main><details class="sec" id="probleme" open><summary><span class="chev">▶</span>Problème</summary><div class="sec-body"><p>Deux fichiers définissent la structure du stat block MM 2024, dans deux plugins différents, et ils se contredisent.</p><ul><li><code>plugins/ttrpg-creation/references/5e-2024-baseline.md</code> (251 lignes, niveau plugin) — conditions, types de dégâts, patterns de recharge, table CR → XP → PB, layout MM 2024 (§5), deltas 2024 (§6). Consommée par 12 fichiers, <strong>tous dans <code>ttrpg-creation</code></strong>. Sa §6 énonce que le Monster Manual 2024 a supprimé les lair actions et les effets régionaux, qui ne survivent qu'en Legacy opt-in.</li><li><code>plugins/ttrpg-editorial/skills/stat-block-validator/references/stat-block-format-2024.md</code> (708 lignes, dans le skill) — Field Order, syntaxe de champ, gabarits de traits et d'actions, vocabulaire FR, self-test.</li></ul><p>Trois contradictions actives en découlent :</p><p>1. <strong>Lair / regional / mythic.</strong> <code>stat-block-validator/SKILL.md:121</code> les liste en « Standard sub-headers » et <code>references/action-economy-audit.md</code> les attend par tier (« Standard for major bosses » au tier 4). La baseline et <code>monster-creator</code> (corrigé en P0) les traitent en Legacy opt-in. <strong>Conséquence concrète : le validateur du marketplace signalerait comme défectueuse la sortie correcte de son propre générateur.</strong> 2. <strong>Habitat / Treasure.</strong> Le Field Order du validateur les liste comme champs inline du stat block. La baseline §5 ne les contient pas, et <code>monster-creator</code> les traite en prose narrative sous « Lore and Ecology ». 3. <strong>Duplication structurelle.</strong> Le Field Order (~65 lignes) redéfinit ce que la baseline §5 définit déjà (82 lignes). C'est la source des deux contradictions ci-dessus, et de celles à venir.</p><p>La cause racine est de portée : la baseline a été créée en P1 comme source de vérité, mais cantonnée à <code>ttrpg-creation</code>. Le skill qui en a le plus besoin vit dans un autre plugin et maintient donc sa propre version.</p></div></details><details class="sec" id="decisions-cadrantes"><summary><span class="chev">▶</span>Décisions cadrantes</summary><div class="sec-body"><p><strong>Le scénario visé est la dérive interne, pas l'installation partielle.</strong> Le marketplace est utilisé en entier ; une référence traversant la frontière de plugin est acceptable. (Décision utilisateur.)</p><p><strong>La baseline fait autorité sur le layout.</strong> Le validateur renonce à sa définition concurrente et pointe vers elle. Cohérent avec P0, où le layout canonique a été établi depuis <code>monster-creator</code>. (Décision utilisateur.)</p><p><strong>Les références inter-plugins sont déjà supportées.</strong> Vérifié : <code>check_referenced_files</code> (<code>scripts/validate.py</code>) résout le chemin complet par <code>normpath</code> contre le dossier du skill. Depuis <code>plugins/ttrpg-editorial/skills/stat-block-validator/</code>, le chemin <code>../../../ttrpg-creation/references/5e-2024-baseline.md</code> atterrit correctement dans <code>plugins/ttrpg-creation/references/</code> et sera validé. <strong>Aucun changement d'outillage n'est requis pour le pointeur.</strong></p></div></details><details class="sec" id="architecture"><summary><span class="chev">▶</span>Architecture</summary><div class="sec-body"><h3 id="frontiere-d-autorite">Frontière d'autorité</h3><p>| Contenu | Propriétaire | Motif | |---|---|---| | Conditions, types de dégâts, recharge, table CR → XP → PB, deltas 2024 | <code>5e-2024-baseline.md</code> | déjà le cas, inchangé | | Layout du stat block (ordre et présence des champs) | <code>5e-2024-baseline.md</code> §5 | décision utilisateur ; le validateur y renvoie | | Syntaxe de champ fine, gabarits de traits et d'actions, tolérances, cas limites | <code>stat-block-format-2024.md</code> | métier propre du validateur, absent de la baseline | | Vocabulaire FR (Manuel des Monstres), self-test | <code>stat-block-format-2024.md</code> | idem |</p><p>Le validateur cesse d'être une seconde définition du format et redevient la procédure de vérification <em>de</em> ce format.</p><h3 id="composants">Composants</h3><p><strong>1. Pointeur</strong> — <code>stat-block-format-2024.md</code> remplace sa section « Field Order (Required) » par un renvoi vers <code>../../../ttrpg-creation/references/5e-2024-baseline.md</code> §5, avec une phrase explicite : la baseline fait autorité sur l'ordre et la présence des champs ; ce fichier ne couvre que la syntaxe interne de chaque champ.</p><p><strong>2. Corrections de contradiction</strong> — trois fichiers du validateur :</p><ul><li><code>SKILL.md:121</code> : lair / regional / mythic passent de « Standard sub-headers » à Legacy opt-in, avec renvoi à la baseline §6.</li><li><code>references/action-economy-audit.md</code> : les tables par tier cessent d'attendre des lair actions ; leur absence n'est plus un défaut. Les lignes concernées deviennent « Legacy, opt-in — absence attendue en 2024 ».</li><li><code>references/stat-block-format-2024.md</code> : les sections dédiées Lair Actions, Regional Effects et Mythic Actions prennent l'étiquette Legacy (elles restent, car le validateur doit savoir valider un bloc Legacy qu'un utilisateur lui soumet).</li></ul><p>Habitat / Treasure disparaissent des champs du stat block par la suppression du Field Order — résultat voulu, pas accidentel : il est consigné ici que la baseline §5 ne les contient pas et que <code>monster-creator</code> les traite en prose.</p><p><strong>3. Garde anti-contradiction</strong> — nouveau <code>scripts/test_canonical_facts.py</code>, ramassé sans changement par la commande CI existante (<code>discover -s scripts</code>).</p><p>Une table de faits canoniques, chacun portant : identifiant, expression régulière détectant l'affirmation <strong>contraire</strong>, contextes où elle reste légitime, et raison. Le test parcourt tous les <code>.md</code> sous <code>plugins/</code> et échoue si un fait est contredit hors contexte autorisé.</p><p>Faits d'amorçage — les six deltas de la baseline §6, plus deux de format acquis en P0 :</p><p>| Identifiant | Affirmation contraire interdite hors Legacy | |---|---| | <code>no-surprise-round</code> | « surprise round » affirmé comme mécanique courante | | <code>potion-bonus-action</code> | potion présentée comme coûtant une Action | | <code>lair-regional-dropped</code> | lair actions / effets régionaux présentés comme standard ou requis | | <code>immunities-merged</code> | ligne « Condition Immunities » séparée | | <code>additive-budgets</code> | multiplicateur XP de taille de groupe | | <code>three-attitudes</code> | échelle à cinq attitudes donnée comme RAW 2024 | | <code>attack-roll-syntax</code> | « Melee Weapon Attack: », « to hit with spell attacks » | | <code>scaling-label</code> | « At Higher Levels » |</p><p><strong>Contexte autorisé</strong> — un hit passe dans trois cas : (a) il se trouve dans un bloc étiqueté Legacy, détecté par un marqueur (<code>Legacy</code>, <code>2014 pattern</code>, <code>flag as legacy</code>) sur la ligne ou dans les trois lignes précédentes ; (b) il est dans une règle qui <em>nomme</em> le motif pour l'interdire — le validateur doit pouvoir citer « Melee Weapon Attack: » pour le proscrire ; (c) il figure dans une liste d'emplacements légitimes connus, explicite et commentée (la table de correspondance 2014→2024, la liste des deltas elle-même).</p><p><strong>Synchronisation doc ↔ garde</strong> — le test compte les puces de la baseline §6 et vérifie qu'il existe un fait gardé pour chacune. Ajouter un delta 2024 sans écrire son garde fait échouer le test.</p></div></details><details class="sec" id="erreurs-et-cas-limites"><summary><span class="chev">▶</span>Erreurs et cas limites</summary><div class="sec-body"><ul><li><strong>Faux positifs</strong> : discipline héritée de la tâche 24 — on resserre le motif ou on documente l'emplacement légitime ; on ne fait jamais taire un hit. Le message d'échec cite fichier, ligne et la raison du fait, pour que la correction soit évidente.</li><li><strong>Valeur malformée dans la table</strong> : la table est du code, pas de la donnée externe ; une regex invalide fait échouer l'import, ce qui est le comportement voulu.</li><li><strong>Fichier illisible</strong> : les <code>.md</code> sont lus en UTF-8 avec <code>errors="replace"</code> pour qu'un octet inattendu ne fasse pas planter la passe.</li><li><strong>Coût</strong> : le dépôt compte quelques centaines de <code>.md</code> ; un balayage par fait est de l'ordre de la seconde, acceptable en CI.</li></ul></div></details><details class="sec" id="tests"><summary><span class="chev">▶</span>Tests</summary><div class="sec-body"><p>TDD, comme les tâches 23, 24 et 26.</p><ul><li><strong>Table de faits</strong> : pour chaque fait, un cas positif (texte contredisant → échec attendu) et un cas négatif (le même texte sous étiquette Legacy → aucun échec), sur des fichiers temporaires.</li><li><strong>Contexte autorisé</strong> : un test que le marqueur Legacy à trois lignes au-dessus autorise, et qu'à quatre lignes il n'autorise plus (borne pinée, comme la borne 5/6 mots de la tâche 23).</li><li><strong>Synchronisation</strong> : un test qui ajoute une puce fictive à une copie de la baseline §6 et vérifie que le compte échoue.</li><li><strong>Dépôt réel</strong> : le test doit passer sur l'arbre après les corrections de contradiction — c'est la preuve que les corrections sont complètes.</li></ul></div></details><details class="sec" id="perimetre"><summary><span class="chev">▶</span>Périmètre</summary><div class="sec-body"><p><strong>Inclus</strong> : les trois fichiers du validateur, le nouveau test, et les corrections que le test réel exige.</p><p><strong>Exclus, suivis séparés</strong> : le balayage d'<code>adventure-converter/references/</code> (suivi n°2) et la dépendance <code>anthropic</code> en CI (suivi n°1). Aucun déplacement de la baseline elle-même : elle reste à <code>plugins/ttrpg-creation/references/</code>, ce qui évite de réécrire les 12 renvois existants.</p></div></details><details class="sec" id="criteres-de-reussite"><summary><span class="chev">▶</span>Critères de réussite</summary><div class="sec-body"><p>1. Aucun fichier du dépôt ne présente les lair actions / effets régionaux comme du contenu 2024 standard. 2. <code>stat-block-format-2024.md</code> ne contient plus de définition de l'ordre des champs ; il pointe vers la baseline. 3. <code>scripts/test_canonical_facts.py</code> passe sur l'arbre réel, et échoue si l'on réintroduit à la main l'une des huit contradictions. 4. <code>python scripts/validate.py</code> reste à 0 erreur, avec les avertissements de fraîcheur inchangés. 5. La CI reste verte sans modification du workflow.</p></div></details></main>
+</div>
+<footer class="page">Jumeau HTML du plan Markdown du même nom · cases sauvegardées localement dans ce navigateur.</footer>
+<script>
+(function(){
+var NS='spec-baseline-scope-2026-08-11:';
+var boxes=Array.prototype.slice.call(document.querySelectorAll('.step input[type=checkbox]'));
+var fill=document.getElementById('prog-fill'),bar=document.getElementById('prog-bar'),label=document.getElementById('prog-label');
+function refresh(){
+  var done=0;
+  boxes.forEach(function(b){b.closest('.step').classList.toggle('done',b.checked);if(b.checked)done++;});
+  var total=boxes.length,pct=total?Math.round(done/total*100):0;
+  fill.style.width=pct+'%';bar.setAttribute('aria-valuenow',pct);
+  label.textContent='Progression : '+done+' / '+total+' étapes ('+pct+' %)';
+  document.querySelectorAll('details.sec').forEach(function(sec){
+    var sb=sec.querySelectorAll('.step input'),sd=0;
+    sb.forEach(function(b){if(b.checked)sd++});
+    var badge=sec.querySelector('[data-badge]');
+    if(badge)badge.textContent=sd+'/'+sb.length;
+  });
+}
+boxes.forEach(function(b){
+  var k=NS+b.dataset.key;
+  b.checked=localStorage.getItem(k)==='1';
+  b.addEventListener('change',function(){try{localStorage.setItem(k,b.checked?'1':'0')}catch(e){};refresh();});
+});
+document.getElementById('btn-expand').addEventListener('click',function(){document.querySelectorAll('details.sec').forEach(function(d){d.open=true})});
+document.getElementById('btn-collapse').addEventListener('click',function(){document.querySelectorAll('details.sec').forEach(function(d){d.open=false})});
+document.getElementById('btn-reset').addEventListener('click',function(){
+  if(!confirm('Réinitialiser toutes les cases cochées ?'))return;
+  boxes.forEach(function(b){b.checked=false;try{localStorage.removeItem(NS+b.dataset.key)}catch(e){}});refresh();
+});
+document.querySelectorAll('nav.toc a').forEach(function(a){
+  a.addEventListener('click',function(){
+    var href=a.getAttribute('href'),t=document.querySelector(href);
+    if(!t)return;
+    var d=t.closest?t.closest('details.sec'):null;
+    if(t.tagName==='DETAILS')t.open=true;else if(d)d.open=true;
+  });
+});
+var links={};
+document.querySelectorAll('nav.toc > ul > li > a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a});
+if('IntersectionObserver' in window){
+  var obs=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        Object.keys(links).forEach(function(k){links[k].classList.remove('active')});
+        var l=links[e.target.id];if(l)l.classList.add('active');
+      }
+    });
+  },{rootMargin:'0px 0px -70% 0px'});
+  document.querySelectorAll('details.sec').forEach(function(d){obs.observe(d)});
+}
+window.addEventListener('beforeprint',function(){document.querySelectorAll('details.sec').forEach(function(d){d.open=true})});
+refresh();
+})();
+</script>
+</body>
+</html>
