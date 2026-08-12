@@ -373,7 +373,7 @@ regains spent mythic actions at the start of each of its turns.
 | Pitfall | Why |
 |---|---|
 | Mythic actions on Tier 1-3 monster | Out of tier |
-| Mythic actions without HP trigger | Format error; trigger condition is required |
+| Mythic actions without HP trigger | Format error; a trigger condition must be specified |
 | Mythic actions that don't tie to "phase 2" identity | Pointless |
 | Mythic actions that overlap with legendary actions | Why have both? |
 

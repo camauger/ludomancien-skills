@@ -70,7 +70,7 @@ CANONICAL_FACTS = (
     ),
     Fact(
         fact_id="lair-regional-dropped",
-        forbidden=r"(?:Lair Actions?|Regional Effects?|Mythic Actions?)[^\n]{0,20}"
+        forbidden=r"(?:Lair Actions?|Regional Effects?|Mythic Actions?)[^\n]{0,60}"
                   r"\b(?:Standard|Required|standard sub-header)",
         rationale="The 2024 Monster Manual dropped lair actions, "
                   "regional effects, and mythic actions; all three "
@@ -132,11 +132,12 @@ CANONICAL_FACTS = (
         forbidden=r"(?:Habitat|Treasure)[^\n]{0,60}"
                   r"\b(?:is a required|are required|required field|"
                   r"must be present|standard 2024 field)"
-                  r"|\bAdd Habitat and Treasure\b",
+                  r"|\badd\b[^\n]{0,60}(?:Habitat|Treasure)[^\n]{0,60}"
+                  r"\bfields?\b",
         rationale="Habitat and Treasure are not 2024 stat block "
-                  "fields — the baseline (section 6) defines no such "
+                  "fields — the baseline (section 5) defines no such "
                   "fields, and monster-creator emits them as "
-                  "narrative prose under Lore and Ecology, never as "
+                  "narrative prose under Ecology, never as "
                   "stat block lines.",
     ),
 )
@@ -248,6 +249,19 @@ class ScanTextTests(unittest.TestCase):
         )
         self.assertEqual(scan_text(text, fact), [1])
 
+    def test_mythic_actions_required_paraphrase_within_60_window_flagged(self):
+        # Regression: the lair-regional-dropped window was narrowed to
+        # {0,20} to dodge a false positive in action-economy-audit.md
+        # instead of fixing that file's content. The window is back at
+        # {0,60}; this is the reviewer's constructed contradiction that
+        # must be caught at that width.
+        fact = self._fact("lair-regional-dropped")
+        text = (
+            "Mythic Actions, much like Lair Actions before them, "
+            "remain a Required section of the stat block.\n"
+        )
+        self.assertEqual(scan_text(text, fact), [1])
+
     def test_dropped_bypass_now_flagged(self):
         fact = self._fact("lair-regional-dropped")
         text = (
@@ -289,6 +303,19 @@ class ScanTextTests(unittest.TestCase):
     def test_habitat_treasure_required_claim_is_flagged(self):
         fact = self._fact("habitat-treasure-not-fields")
         text = "Treasure is a required field in the 2024 stat block.\n"
+        self.assertEqual(scan_text(text, fact), [1])
+
+    def test_habitat_treasure_add_as_fields_instruction_is_flagged(self):
+        # Regression: the habitat-treasure-not-fields regex was shaped
+        # to miss this exact phrasing (found verbatim in
+        # 5e-2014-to-2024-deltas.md before it was corrected). It must
+        # now catch an instruction to add Habitat/Treasure as fields,
+        # "+"-joined and all.
+        fact = self._fact("habitat-treasure-not-fields")
+        text = (
+            "Add Habitat + Treasure fields, restructure action blocks "
+            "to 2024 layout.\n"
+        )
         self.assertEqual(scan_text(text, fact), [1])
 
     def test_habitat_treasure_narrative_prose_allowed(self):
