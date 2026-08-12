@@ -261,8 +261,9 @@ PF2e has more conditions, many graded:
 
 - **Easy / Medium / Hard / Deadly** thresholds based on party
   level + size.
-- XP budget per encounter; multiplied by encounter multiplier for
-  multi-monster fights.
+- XP budget per encounter, summed directly across creatures: 2024
+  budgets are additive. (2014 rules scaled the total by a group-size
+  multiplier — drop it when the source is a 2014 module.)
 
 ### PF2e Encounter Calibration
 

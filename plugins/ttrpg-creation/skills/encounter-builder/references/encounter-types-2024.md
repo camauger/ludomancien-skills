@@ -76,8 +76,10 @@ challenge resolved primarily through dialogue and ability checks.
 ### Defining features
 
 - Initiative is typically not used; conversation flows
-- Attitude ladder governs success (Hostile → Indifferent → Friendly
-  → Helpful)
+- Attitude governs success — the three 2024 attitudes (Hostile,
+  Indifferent, Friendly), shifted with the Influence action. The
+  finer-grained ladder in `references/social-and-exploration-protocols.md`
+  is a house extension, not canon
 - Ability checks (Persuasion, Deception, Intimidation, Insight) drive
   outcomes
 - Information exchange is the primary "damage type"

@@ -129,7 +129,7 @@ minutes of table time.
 
 ```
 **NPC:** [Name, role]
-**Starting Attitude:** [Hostile / Indifferent / Friendly / Helpful / Allied]
+**Starting Attitude:** [Hostile / Indifferent / Friendly / Helpful / Allied — house extension ladder; 2024 RAW stops at Friendly]
 **Goal:** [What the NPC wants from the PCs, or wants for themselves]
 **Walk-Away Threshold:** [Specific trigger]
 **Persuasion DC (base):** [Number]

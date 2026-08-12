@@ -425,7 +425,7 @@ of those:
 [Nom de l'arme]. Attaque d'arme au corps à corps : +X au toucher,
 allonge 1,5 m, une cible. Touché : Y (Zd6+W) dégâts tranchants.
 ```
-`Attaque d'arme au corps à corps :` (and its ranged counterpart
-`Attaque d'arme à distance :`) is the French equivalent of the
-`Melee Weapon Attack:` 2014 tell — flag as legacy on sight, same as
-the English form.
+Flag as legacy on sight: `Attaque d'arme au corps à corps :` — and
+flag as legacy its ranged counterpart `Attaque d'arme à distance :`.
+Both are the French equivalent of the `Melee Weapon Attack:` 2014
+tell, same as the English form.
