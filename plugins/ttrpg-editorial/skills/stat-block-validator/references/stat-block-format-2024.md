@@ -5,72 +5,42 @@ syntax conventions. Plus French Manuel des Monstres mapping.
 
 ---
 
-## Field Order (Required)
+## Field Order — see the shared baseline
 
-A 2024 stat block reads top-to-bottom in this order:
+The canonical field order and the presence rules for a 2024 stat block
+live in
+`../../../../ttrpg-creation/references/5e-2024-baseline.md`, section 5
+(« MM 2024 Stat Block Layout »). That file is the single authority: it
+is what `monster-creator` generates against, so validating against a
+second definition here is how the two drift apart.
 
-```
-[Name]
-[Size + Type + (Tag) + Alignment]
+This file covers only what the baseline does not: the internal syntax of
+each field, the trait and action templates, the French vocabulary, and
+the self-test. When the baseline and this file appear to disagree about
+field order or presence, **the baseline wins** — and that disagreement is
+a bug to report, not a judgement call.
 
-AC [value] ([armor type if applicable])  Initiative +[value] ([10+value])
-HP [value] ([HD formula])
-Speed [value], [other speeds if any]
+Two consequences worth stating, because the previous local definition
+got them wrong:
 
-[Ability score block — 4-column table (Ability/Score/Mod/Save), 6 rows]
-
-[Skills — if proficient skills exist] / [Vulnerabilities — if any] /
-[Resistances — if any] / [Immunities — damage types then conditions,
-one merged line, if any] / [Gear — equipment carried, if any] /
-[Senses — always includes Passive Perception] /
-[Languages — always; "—" if none] / CR [value] (XP [value]; PB +[value])
-
-[Habitat — biome list, comma-separated]
-[Treasure — tier label]
-
-**Traits** — [header, if any traits exist]
-[Traits — italicized name. period. body text.]
-
-**Actions**
-[Actions — italicized name. period. body text.]
-
-**Bonus Actions** — [header if any bonus actions exist]
-[Bonus action entries]
-
-**Reactions** — [header if any reactions exist]
-[Reaction entries]
-
-**Legendary Actions** — [if creature has legendary actions]
-[Legendary actions header text]
-[Sub-action 1]
-[Sub-action 2]
-[Sub-action 3]
-
-**Lair Actions** — [if creature has lair actions]
-[Lair actions header text]
-[Sub-actions]
-
-**Regional Effects** — [if creature has regional effects]
-[Regional effects header text]
-[Effect entries]
-
-**Mythic Actions** — [Tier 4 only, if applicable]
-[Header text + trigger condition]
-[Sub-actions]
-```
-
-**Section headers are bold, title case — never ALL CAPS.** This
-matches monster-creator's canonical convention (`**Traits**`,
-`**Actions**`, `**Bonus Actions**`, `**Reactions**`,
-`**Legendary Actions**`, and by extension `**Lair Actions**`,
-`**Regional Effects**`, `**Mythic Actions**`). A stat block using
-ALL-CAPS section headers (`ACTIONS`, `LEGENDARY ACTIONS`, etc.)
-instead of the bold title-case form is not 2024 MM format — flag
-it and recommend the bold form.
+- **Habitat and Treasure are not stat block fields.** `monster-creator`
+  emits them as narrative prose under Lore and Ecology. A stat block
+  without them is correct.
+- **Lair Actions, Regional Effects and Mythic Actions are Legacy
+  opt-in**, never required sub-headers (baseline section 6).
 
 ---
 
 ## Field Syntax
+
+**Section headers are bold, title case — never ALL CAPS.** This
+applies to every section header in the block: `**Traits**`,
+`**Actions**`, `**Bonus Actions**`, `**Reactions**`,
+`**Legendary Actions**`, `**Lair Actions**`, `**Regional Effects**`,
+`**Mythic Actions**` — matching monster-creator's canonical
+convention. A stat block using ALL-CAPS section headers (`ACTIONS`,
+`LEGENDARY ACTIONS`, etc.) instead of the bold title-case form is not
+2024 MM format — flag it and recommend the bold form.
 
 ### Name
 
@@ -224,9 +194,9 @@ Examples:
 
 `Resistances` and `Vulnerabilities` remain their own lines when
 applicable. **`Immunities` is a single merged line** carrying both
-damage-type immunities and condition immunities together — the
-2024 format drops the 2014 split between "Damage Immunities" and
-"Condition Immunities".
+damage-type and condition-based immunities together — 2014 rules
+split this into "Damage Immunities" and "Condition Immunities"; 2024
+folds both into this one line.
 
 - `Resistances [damage types]`
 - `Vulnerabilities [damage types]`
@@ -303,35 +273,12 @@ as its own field) is carrying a redundant 2014-era leftover — flag
 it and recommend removing the standalone line, keeping only the
 PB embedded in `CR [value] (XP [value]; PB +[value])`.
 
-### Habitat (2024 NEW)
-
-Format: `Habitat [biome list]`
-
-Standard biomes:
-- Arctic, Coastal, Desert, Forest, Grassland, Hill, Mountain,
-  Swamp, Tundra, Underdark, Underwater, Urban
-- Planar (with sub-plane): Plane of Air, Plane of Earth, Plane of
-  Fire, Plane of Water, Astral, Ethereal, Feywild, Shadowfell,
-  Plane of Faerie, Plane of Avernus, etc.
-
-Examples:
-- `Habitat Forest, Mountain, Grassland`
-- `Habitat Underdark`
-- `Habitat Astral, Plane of Fire`
-
-### Treasure (2024 NEW)
-
-Format: `Treasure [tier]`
-
-Standard tiers:
-- None
-- Individual (single creature treasure)
-- Hoard (lair treasure for boss creatures)
-
-Examples:
-- `Treasure None`
-- `Treasure Individual`
-- `Treasure Hoard`
+Habitat and Treasure are **not** stat block fields — see the pointer
+above. `monster-creator` emits them as narrative prose under Lore and
+Ecology, never as stat block lines. Do not flag a stat block for
+lacking them, and do not check a `Habitat [biome list]` or
+`Treasure [tier]` line against a format defined here: no such format
+exists in this file.
 
 ---
 
@@ -417,19 +364,15 @@ an attack roll (here, *fire bolt*), it gets its own action entry with
 weapon uses — rather than baking a "to hit" bonus into the
 Spellcasting trait text.
 
-**2014 pattern — flag as legacy.** Older stat blocks fold the attack
-bonus into the trait itself:
+**2014 pattern — flag as legacy.** Older stat blocks fold the attack bonus into the trait itself:
 ```
-***Spellcasting.*** The wizard casts one of the following spells,
-using Intelligence as the spellcasting ability (spell save DC 14,
-+6 to hit with spell attacks):
+***Spellcasting.*** The wizard casts one of the following spells, using Intelligence as the spellcasting ability (spell save DC 14, +6 to hit with spell attacks):
 
 At will: detect magic, light, mage hand
 3/day: misty step, scorching ray
 1/day: animate objects, lightning bolt
 ```
-The `, +X to hit with spell attacks` clause is a 2014 tell — flag it
-on sight, same as `Melee Weapon Attack:`.
+The `, +X to hit with spell attacks` clause is a 2014 tell — flag as legacy on sight, same as `Melee Weapon Attack:`.
 
 ---
 
@@ -490,7 +433,10 @@ Legendary actions:
 
 ---
 
-## Lair Actions
+## Lair Actions (Legacy, opt-in)
+
+The 2024 Monster Manual dropped this block. Validate its internal
+format when a submitted stat block contains one; never require it.
 
 ```
 **Lair Actions**
@@ -523,7 +469,10 @@ Lair actions:
 
 ---
 
-## Regional Effects
+## Regional Effects (Legacy, opt-in)
+
+The 2024 Monster Manual dropped this block. Validate its internal
+format when a submitted stat block contains one; never require it.
 
 ```
 **Regional Effects**
@@ -554,7 +503,10 @@ Regional effects:
 
 ---
 
-## Mythic Actions (Tier 4 only)
+## Mythic Actions (Legacy, opt-in — Theros 2020, absent from the 2024 corpus)
+
+The 2024 Monster Manual dropped this block. Validate its internal
+format when a submitted stat block contains one; never require it.
 
 ```
 **Mythic Actions**
@@ -588,16 +540,13 @@ Mythic actions trigger when the boss reaches a specific condition
 | STR DEX CON INT WIS CHA | FOR DEX CON INT SAG CHA |
 | Saving Throws | Jets de sauvegarde |
 | Skills | Compétences |
-| Damage Resistances | Résistances aux dégâts |
-| Damage Immunities | Immunités aux dégâts |
+| Resistances | Résistances |
 | Vulnerabilities | Vulnérabilités |
-| Condition Immunities | Immunités aux états |
+| Immunities | Immunités |
 | Senses | Sens |
 | Languages | Langues |
 | Challenge | Facteur de puissance |
 | Proficiency Bonus | Bonus de maîtrise |
-| Habitat | Habitat |
-| Treasure | Trésor |
 | Actions | Actions |
 | Bonus Actions | Actions bonus |
 | Reactions | Réactions |
@@ -662,9 +611,6 @@ conforming validator must declare this block format-compliant.**
 **Skills** Stealth +4 / **Gear** Shortbow, 10 arrows /
 **Senses** Darkvision 60 ft., Passive Perception 9 /
 **Languages** Common, Goblin / **CR** 1/4 (XP 50; PB +2)
-
-**Habitat** Forest, Hill
-**Treasure** None
 
 **Traits**
 **Skulking Ambush.** The skirmisher has Advantage on attack rolls

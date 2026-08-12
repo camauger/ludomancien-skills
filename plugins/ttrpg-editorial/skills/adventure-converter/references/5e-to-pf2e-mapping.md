@@ -321,8 +321,9 @@ flavor, different mechanics.
 
 ### Heightening (PF2e) vs Higher-Level Slot (5e)
 
-- **5e:** Cast a spell at a higher slot to gain "At Higher Levels"
-  benefit.
+- **5e:** Cast a spell using a higher-level slot to gain its "Using a
+  Higher-Level Spell Slot" effect (2014 rules called this "At Higher
+  Levels").
 - **PF2e:** Heighten a spell to a specific spell rank (1st through
   10th rank). Heightening rules per spell specify what changes
   per rank above base.
@@ -332,8 +333,9 @@ flavor, different mechanics.
 1. Match the spell by name + flavor.
 2. Use PF2e's published version if it exists.
 3. Adjust damage and effects to PF2e's scaling.
-4. Document if "At Higher Levels" → "Heightened" conversion
-   changes anything material.
+4. Document the "Using a Higher-Level Spell Slot" → "Heightened"
+   conversion (2014 rules called this "At Higher Levels") and note
+   anything material it changes.
 
 ---
 

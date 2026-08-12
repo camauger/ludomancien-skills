@@ -381,8 +381,8 @@ deliberately, not by gut.
 If the user's brief is in French, use this vocabulary for stat block
 labels. Rows follow the 2024 merged-line format (see the SKILL.md
 Step 2 layout): saves live in the ability table's **Save** column,
-not on a separate line; damage and condition immunities merge into
-one **Immunities** line.
+not on a separate line; damage immunities and immunities to
+conditions merge into one **Immunities** line — there is no separate "Condition Immunities" line.
 
 | English | Français |
 |---|---|

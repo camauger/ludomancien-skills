@@ -485,9 +485,8 @@ Load these as needed — not all at once.
   attitudes). Load first for any of these — the skill's own
   references below build on it, they don't redefine it. Both
   `xp-budget-and-difficulty-2024.md` (additive budgets, no
-  group-size multiplier) and the 5-state social ladder in
-  `social-and-exploration-protocols.md` (labeled a house extension of
-  the baseline's three official attitudes) now agree with this
+  group-size multiplier) and the 5-state social ladder (not 2024 canon)
+  in `social-and-exploration-protocols.md` now agree with this
   baseline.
 - `references/encounter-types-2024.md` — The five encounter types
   detailed: combat, social, exploration, chase, downtime. For each:
@@ -501,15 +500,15 @@ Load these as needed — not all at once.
   Adjustment for party composition (all-martial, all-caster mixes,
   strong magic items) and party size. House pacing guidance for
   between-long-rest attrition (2024 dropped the daily XP budget).
-  Surprise (2024: Disadvantage on initiative, no surprise round)
-  applied to ambush design.
+  Surprise (2024: Disadvantage on initiative; there is no surprise
+  round) applied to ambush design.
 - `references/terrain-and-objectives-library.md` — Combat-encounter
   terrain patterns (cover, elevation, hazards, points of interest)
   and alternative-objective patterns (capture, rescue, escape,
   protection, time pressure, negotiation, exfiltration).
 - `references/social-and-exploration-protocols.md` — Social
-  encounters: 5-state NPC attitude ladder (a house extension of the
-  baseline's three official attitudes, labeled as such), persuasion
+  encounters: 5-state NPC attitude ladder (a house extension, not 2024 canon,
+  of the baseline's three official attitudes), persuasion
   DCs, leverage system, walk-away thresholds. Exploration encounters:
   navigation challenges, perception/investigation gates, environmental
   hazards, multi-path design.

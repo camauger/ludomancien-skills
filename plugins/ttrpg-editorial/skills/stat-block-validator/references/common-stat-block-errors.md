@@ -460,16 +460,25 @@ A required stat block field is missing.
 
 **Correction:** Add the missing field with appropriate value.
 
-### Error F2: Habitat / Treasure Missing (2024)
+### Error F2: Habitat / Treasure Present as Stat Block Fields
 
-Habitat or Treasure field missing.
+A `Habitat [biome list]` or `Treasure [tier]` line appears in the
+stat block proper (alongside AC, HP, Senses, etc.).
 
-**Detection:** Verify Habitat and Treasure are present.
+**Detection:** Scan the stat block fields for a `Habitat` or
+`Treasure` line.
 
-**Why it matters:** New 2024 standard fields; their absence is
-incomplete-to-2024 format.
+**Why it matters:** Habitat and Treasure are not stat block fields
+in the 2024 format — the baseline (`5e-2024-baseline.md` section 6)
+defines no such fields, and `monster-creator` emits this content as
+narrative prose under the Lore and Ecology sections instead. A
+`Habitat`/`Treasure` line inside the stat block is a 2014-conversion
+artifact or a fabricated field, not a completeness signal.
 
-**Correction:** Add Habitat and Treasure.
+**Correction:** Remove the field from the stat block. If the
+information is worth keeping, fold it into narrative prose under
+Lore and Ecology (habitat, signs of presence) or a Treasure
+paragraph — not as a stat block line.
 
 ### Error F3: Field Order Wrong
 
@@ -521,7 +530,7 @@ When reporting multiple errors, rank by impact:
 
 | Priority | Error Types |
 |---|---|
-| **Critical** | C1 (PB mismatch), C2/C3/C4 (CR math significantly off by 2+), F1 (missing required field), F2 (missing 2024 Habitat/Treasure) |
+| **Critical** | C1 (PB mismatch), C2/C3/C4 (CR math significantly off by 2+), F1 (missing required field) |
 | **High** | A4-A6 (wrong attack/AC/HP), E1 (multiattack inflation), E3 (legendary actions wrong tier), V4-V5 (damage type errors) |
 | **Medium** | A1-A3 (mod/save/skill arithmetic), E2/E5/E6 (recharge/reaction/bonus action format), V1-V3 (vocabulary drift) |
-| **Low** | F3-F5 (format consistency), V6-V8 (style polish) |
+| **Low** | F2 (Habitat/Treasure present as stat block fields), F3-F5 (format consistency), V6-V8 (style polish) |
