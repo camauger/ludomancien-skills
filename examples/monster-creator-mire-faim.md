@@ -52,7 +52,7 @@ Compétences          Arcanes +8, Discrétion +8, Perception +7
 Résistances          nécrotique, psychique ;
                      contondant, perforant, tranchant des attaques non magiques
 Vulnérabilités       radiant
-Immunités aux états  agrippé, à terre, charmé, contraint, empoisonné, paralysé, pétrifié
+Immunités            agrippé, à terre, charmé, contraint, empoisonné, paralysé, pétrifié
 Sens                 vision dans le noir 36 m, vision véritable 9 m, Perception passive 17
 Langues              commun, profond, parler des profondeurs ; télépathie 18 m
 FP                   11 (PX 7 200) ; BM +4

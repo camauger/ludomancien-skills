@@ -269,10 +269,20 @@ def scan_text(text: str, fact: Fact) -> list[int]:
     return hits
 
 
+# examples/ is the versioned regression gallery — shipped output, held
+# to the same standard as the skills that produce it. Scanning it found
+# a French stat block carrying a separate "Immunités aux états" line.
+# docs/ is deliberately excluded: the plans and reviews there quote the
+# contradictions they exist to fix, so scanning them is pure noise.
+SCANNED_DIRS = ("plugins", "examples")
+
+
 def scan_repo(root: Path) -> list[str]:
-    """Scan every .md under plugins/ for unguarded contradictions."""
+    """Scan every .md under the scanned directories for unguarded
+    contradictions."""
     failures = []
-    for path in sorted((root / "plugins").rglob("*.md")):
+    paths = [p for d in SCANNED_DIRS for p in sorted((root / d).rglob("*.md"))]
+    for path in paths:
         rel = path.relative_to(root).as_posix()
         text = path.read_text(encoding="utf-8", errors="replace")
         for fact in CANONICAL_FACTS:
@@ -665,6 +675,15 @@ class RealRepoTests(unittest.TestCase):
         root = Path(__file__).resolve().parents[1]
         failures = scan_repo(root)
         self.assertEqual(failures, [], "\n" + "\n".join(failures))
+
+    def test_the_shipped_examples_are_scanned(self):
+        """A guard that reads the skills but not the output they ship is
+        half a guard — examples/ held a real defect while plugins/ was
+        green. Asserting the directory is non-empty keeps this honest:
+        pointing SCANNED_DIRS at nothing would otherwise stay green."""
+        root = Path(__file__).resolve().parents[1]
+        self.assertIn("examples", SCANNED_DIRS)
+        self.assertTrue(list((root / "examples").rglob("*.md")))
 
 
 if __name__ == "__main__":
