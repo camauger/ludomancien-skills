@@ -116,7 +116,7 @@ Load `references/stat-block-format-2024.md` for the canonical MM
 | Bonus Actions (if any) | Same structure |
 | Reactions (if any) | Same structure |
 | Legendary Actions (if any) | Header then sub-actions |
-| Lair Actions / Regional Effects / Mythic Actions (if any) | Legacy, opt-in only — the 2024 Monster Manual dropped all three. Validate them when present; never flag their absence. See `../../../ttrpg-creation/references/5e-2024-baseline.md` section 6. |
+| Lair Actions / Regional Effects / Mythic Actions (if any) | Legacy, opt-in only — the 2024 Monster Manual dropped all three. Validate them when present; never flag their absence. See the `ttrpg-creation` baseline (`5e-2024-baseline.md`), section 6. |
 
 **Format errors to flag:**
 
@@ -124,7 +124,7 @@ Load `references/stat-block-format-2024.md` for the canonical MM
   scores with Save column, CR with integrated PB, Senses, Languages
   — Habitat and Treasure are not stat block fields at all; they
   belong in narrative prose under Lore and Ecology. See
-  `../../../ttrpg-creation/references/5e-2024-baseline.md` and
+  the `ttrpg-creation` baseline (`5e-2024-baseline.md`) and
   `references/stat-block-format-2024.md`).
 - **2014 layout regressions — flag as legacy on every occurrence:** a
   separate `Saving Throws` / `Saves` line instead of the ability

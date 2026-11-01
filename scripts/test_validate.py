@@ -100,6 +100,42 @@ class CheckReferencedFilesTests(unittest.TestCase):
             validate.check_referenced_files(skill_dir, skill_md_text, errors)
             self.assertEqual(errors, [])
 
+    def test_reference_into_another_plugin_is_an_error(self) -> None:
+        # `../../../other-plugin/references/x.md` resolves in the repo, but
+        # the install cache puts a version directory under each plugin
+        # (cache/<marketplace>/<plugin>/<version>/), so the same path points
+        # at nothing once installed. Only paths staying inside the plugin
+        # survive installation.
+        with tempfile.TemporaryDirectory() as tmp:
+            plugins = Path(tmp) / "plugins"
+            plugin_dir = plugins / "editorial"
+            (plugin_dir / ".claude-plugin").mkdir(parents=True)
+            skill_dir = plugin_dir / "skills" / "fake-skill"
+            skill_dir.mkdir(parents=True)
+            other_refs = plugins / "creation" / "references"
+            other_refs.mkdir(parents=True)
+            (other_refs / "base.md").write_text("hi", encoding="utf-8")
+            skill_md_text = "See `../../../creation/references/base.md`.\n"
+            errors: list[str] = []
+            validate.check_referenced_files(skill_dir, skill_md_text, errors)
+            self.assertEqual(len(errors), 1)
+            self.assertIn("outside its plugin", errors[0])
+
+    def test_plugin_level_reference_inside_marked_plugin_resolves(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            plugin_dir = Path(tmp) / "plugin"
+            (plugin_dir / ".claude-plugin").mkdir(parents=True)
+            skill_dir = plugin_dir / "skills" / "fake-skill"
+            skill_dir.mkdir(parents=True)
+            (plugin_dir / "references").mkdir()
+            (plugin_dir / "references" / "shared.md").write_text(
+                "hi", encoding="utf-8"
+            )
+            skill_md_text = "See `../../references/shared.md`.\n"
+            errors: list[str] = []
+            validate.check_referenced_files(skill_dir, skill_md_text, errors)
+            self.assertEqual(errors, [])
+
 
 class ValidateAgentReferencedFilesTests(unittest.TestCase):
     """validate_agent must run check_referenced_files, not just
