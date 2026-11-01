@@ -104,7 +104,8 @@ required and slots are tracked.
 **Power cost:** Use the highest-impact prepared spell as the
 offensive anchor.
 **2024 note:** same as Innate Spellcasting above — no "+[Y] to hit
-with spell attacks" in the trait text. Attack-roll cantrips/spells
+with spell attacks" in the trait text (2014 phrasing). Attack-roll
+cantrips/spells
 (Fire Bolt, Toll the Dead as an attack, etc.) get their own
 `Melee/Ranged Attack Roll: +[Y]` action entry.
 

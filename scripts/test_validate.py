@@ -137,6 +137,119 @@ class CheckReferencedFilesTests(unittest.TestCase):
             self.assertEqual(errors, [])
 
 
+class CheckReferenceDocsTests(unittest.TestCase):
+    """The SKILL.md-only scan left every references/*.md unread, and a
+    dead path inside one of them slipped through on exactly that hole.
+    check_reference_docs closes it: the citations *inside* reference docs
+    are held to the same standard as the ones in the SKILL.md."""
+
+    def _skill(self, tmp: str) -> tuple[Path, Path]:
+        plugin_dir = Path(tmp) / "plugin"
+        skill_dir = plugin_dir / "skills" / "fake-skill"
+        (skill_dir / "references").mkdir(parents=True)
+        return plugin_dir, skill_dir
+
+    def test_missing_reference_inside_a_reference_doc_is_an_error(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            plugin_dir, skill_dir = self._skill(tmp)
+            (skill_dir / "references" / "guide.md").write_text(
+                "Then load `references/absent.md` for the tables.\n",
+                encoding="utf-8",
+            )
+            errors: list[str] = []
+            validate.check_reference_docs(skill_dir, errors, plugin_dir)
+            self.assertEqual(len(errors), 1)
+            self.assertIn("references/absent.md", errors[0])
+            self.assertIn("guide.md", errors[0])
+
+    def test_sibling_reference_doc_resolves_from_skill_root(self) -> None:
+        # `references/other.md` written inside references/guide.md means
+        # the sibling doc — skill-root-relative, the way the SKILL.md
+        # would have written it, not doubled into references/references/.
+        with tempfile.TemporaryDirectory() as tmp:
+            plugin_dir, skill_dir = self._skill(tmp)
+            (skill_dir / "references" / "other.md").write_text(
+                "hi", encoding="utf-8"
+            )
+            (skill_dir / "references" / "guide.md").write_text(
+                "See `references/other.md`.\n", encoding="utf-8"
+            )
+            errors: list[str] = []
+            validate.check_reference_docs(skill_dir, errors, plugin_dir)
+            self.assertEqual(errors, [])
+
+    def test_plugin_shared_reference_needs_four_levels_up(self) -> None:
+        # From plugin/skills/<skill>/references/, the plugin's shared
+        # references/ is FOUR levels up, not three. Getting that depth
+        # wrong is the precise mistake this check has to catch, so the
+        # correct depth must pass...
+        with tempfile.TemporaryDirectory() as tmp:
+            plugin_dir, skill_dir = self._skill(tmp)
+            (plugin_dir / "references").mkdir()
+            (plugin_dir / "references" / "shared.md").write_text(
+                "hi", encoding="utf-8"
+            )
+            (skill_dir / "references" / "guide.md").write_text(
+                "See `../../../references/shared.md`.\n", encoding="utf-8"
+            )
+            errors: list[str] = []
+            validate.check_reference_docs(skill_dir, errors, plugin_dir)
+            self.assertEqual(errors, [])
+
+    def test_reference_doc_citing_nothing_real_still_fails_at_wrong_depth(
+        self,
+    ) -> None:
+        # ...and a depth that lands outside the plugin must still fail,
+        # even though every ancestor up to the plugin root is tried.
+        with tempfile.TemporaryDirectory() as tmp:
+            plugin_dir, skill_dir = self._skill(tmp)
+            (skill_dir / "references" / "guide.md").write_text(
+                "See `../../../../../references/nowhere.md`.\n",
+                encoding="utf-8",
+            )
+            errors: list[str] = []
+            validate.check_reference_docs(skill_dir, errors, plugin_dir)
+            self.assertEqual(len(errors), 1)
+
+    def test_plugin_level_reference_docs_are_scanned(self) -> None:
+        # plugins/<plugin>/references/ holds the shared docs (the 2024
+        # baseline among them) and belongs to no skill, so a skill-only
+        # walk would never reach it.
+        with tempfile.TemporaryDirectory() as tmp:
+            plugin_dir = Path(tmp) / "plugin"
+            (plugin_dir / "references").mkdir(parents=True)
+            (plugin_dir / "references" / "baseline.md").write_text(
+                "Cross-check `references/ghost.md` before editing.\n",
+                encoding="utf-8",
+            )
+            errors: list[str] = []
+            validate.check_reference_docs(plugin_dir, errors, plugin_dir)
+            self.assertEqual(len(errors), 1)
+            self.assertIn("references/ghost.md", errors[0])
+
+    def test_reference_doc_citing_another_plugin_is_an_error(self) -> None:
+        # Same rule as for a SKILL.md: the path resolves in the repo but
+        # not in the versioned install cache.
+        with tempfile.TemporaryDirectory() as tmp:
+            plugins = Path(tmp) / "plugins"
+            plugin_dir = plugins / "editorial"
+            (plugin_dir / ".claude-plugin").mkdir(parents=True)
+            refs = plugin_dir / "skills" / "fake-skill" / "references"
+            refs.mkdir(parents=True)
+            (refs / "format.md").write_text(
+                "See `../../../../creation/references/base.md`.\n",
+                encoding="utf-8",
+            )
+            (plugins / "creation" / "references").mkdir(parents=True)
+            (plugins / "creation" / "references" / "base.md").write_text(
+                "hi", encoding="utf-8"
+            )
+            errors: list[str] = []
+            validate.check_reference_docs(refs.parent, errors, plugin_dir)
+            self.assertEqual(len(errors), 1)
+            self.assertIn("outside its plugin", errors[0])
+
+
 class ValidateAgentReferencedFilesTests(unittest.TestCase):
     """validate_agent must run check_referenced_files, not just
     check_cross_skill_refs — an agent citing a references/*.md that
@@ -161,6 +274,11 @@ class ValidateAgentReferencedFilesTests(unittest.TestCase):
                 validate.validate_agent(agent_file, report, {"fake-agent"})
             self.assertEqual(len(report.errors), 1)
             self.assertIn("references/absent.md", report.errors[0])
+            # The message must name the file that actually carries the
+            # dead citation. It used to say "<plugin>/agents/SKILL.md",
+            # a path that exists nowhere, sending the reader hunting.
+            self.assertIn("fake-agent.md", report.errors[0])
+            self.assertNotIn("SKILL.md", report.errors[0])
 
     def test_agent_citing_existing_reference_is_not_an_error(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

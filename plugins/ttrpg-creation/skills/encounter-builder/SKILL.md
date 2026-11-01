@@ -246,8 +246,9 @@ exist beyond binary win/lose.
   can offer terms after demonstrating power)
 
 **For Social encounters:**
-- **Persuasion ladder** (Hostile → Indifferent → Friendly → Helpful
-  → Allied) with what changes attitude per step
+- **Persuasion ladder** — the house extension (Hostile → Indifferent →
+  Friendly → Helpful → Allied), not 2024 canon, with what changes
+  attitude per step; 2024 RAW stops at Friendly
 - **NPC walk-away threshold** (what causes the NPC to abandon the
   conversation entirely)
 - **Compromise outcomes** (the PCs don't get full success but get

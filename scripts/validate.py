@@ -146,8 +146,39 @@ def parse_yaml_frontmatter(text: str) -> dict[str, str] | None:
     return result
 
 
+def _check_citations(
+    text: str, bases: tuple[Path, ...], location: str, errors: list[str]
+) -> None:
+    """Report every references/<name>.md or scripts/<name>.py cited in
+    `text` that resolves to nothing under any of `bases`, or only outside
+    the plugin holding `bases[0]`: the install cache inserts a version
+    directory under each plugin, so a path into a sibling plugin that
+    works in the repo breaks once installed. Name the other plugin in
+    prose instead."""
+    plugin_root = _plugin_root(bases[0])
+    for match in FILE_REF_PATTERN.finditer(text):
+        ref = match.group(0)
+        found = [
+            path
+            for path in (Path(os.path.normpath(str(base / ref))) for base in bases)
+            if path.exists()
+        ]
+        if not found:
+            errors.append(f"{location}: cites missing file '{ref}'")
+        elif plugin_root and not any(
+            path.is_relative_to(plugin_root) for path in found
+        ):
+            errors.append(
+                f"{location}: cites '{ref}', outside its plugin "
+                f"(breaks once installed)"
+            )
+
+
 def check_referenced_files(
-    skill_dir: Path, skill_md_text: str, errors: list[str]
+    skill_dir: Path,
+    skill_md_text: str,
+    errors: list[str],
+    location: str | None = None,
 ) -> None:
     """Every references/<name>.md or scripts/<name>.py cited in the
     SKILL.md text must actually exist, resolved either against skill_dir
@@ -158,30 +189,61 @@ def check_referenced_files(
     the skill that superseded them. A phantom citation matching neither
     is exactly the failure mode this check exists to make impossible.
 
-    A citation that resolves outside its plugin is an error too: the
-    install cache inserts a version directory under each plugin, so a
-    path into a sibling plugin that works in the repo breaks once
-    installed. Name the other plugin in prose instead."""
-    plugin_root = _plugin_root(skill_dir)
-    for match in FILE_REF_PATTERN.finditer(skill_md_text):
-        ref = match.group(0)
-        candidates = (
-            Path(os.path.normpath(str(skill_dir / ref))),
-            Path(os.path.normpath(str(skill_dir.parent / ref))),
+    `location` overrides the file named in the message: callers that pass
+    a directory holding something other than a SKILL.md (an agent file)
+    must say so, or the error points at a path that doesn't exist."""
+    _check_citations(
+        skill_md_text,
+        (skill_dir, skill_dir.parent),
+        location or f"{_display_path(skill_dir)}/SKILL.md",
+        errors,
+    )
+
+
+def _resolution_bases(doc_path: Path, stop_dir: Path) -> tuple[Path, ...]:
+    """Directories a relative citation written inside `doc_path` may
+    legitimately be resolved against: its own directory first, then each
+    ancestor up to and including `stop_dir` (the plugin root).
+
+    Reference docs are written from mixed vantage points — some cite a
+    sibling as `references/x.md` (skill-root-relative, copied from how
+    the SKILL.md says it), some walk up with `../../../references/x.md`
+    (file-relative). Accepting any ancestor up to the plugin root covers
+    both without demanding one house style. The cost is that a citation
+    landing on a real file by the wrong route still passes; the benefit
+    is that one landing on no file anywhere always fails, which is the
+    defect this check exists for."""
+    bases: list[Path] = [doc_path.parent]
+    if stop_dir in doc_path.parents:
+        for candidate in doc_path.parents:
+            if candidate not in bases:
+                bases.append(candidate)
+            if candidate == stop_dir:
+                break
+    return tuple(bases)
+
+
+def check_reference_docs(
+    container_dir: Path, errors: list[str], stop_dir: Path
+) -> None:
+    """Apply the citation check to the CONTENT of every .md under
+    `container_dir/references/`.
+
+    check_referenced_files reads SKILL.md and agent files only. Reference
+    docs are loaded at runtime exactly like the SKILL.md is, cite each
+    other and the plugin's shared docs constantly, and were never read —
+    a dead path inside one went unnoticed until a human found it. This
+    closes that hole, for both a skill's references/ and a plugin's."""
+    refs_dir = container_dir / "references"
+    if not refs_dir.is_dir():
+        return
+    for doc in sorted(refs_dir.rglob("*.md")):
+        _check_citations(
+            doc.read_text(encoding="utf-8", errors="replace"),
+            _resolution_bases(doc, stop_dir),
+            _display_path(doc),
+            errors,
         )
-        found = [c for c in candidates if c.exists()]
-        if not found:
-            errors.append(
-                f"{_display_path(skill_dir)}/SKILL.md: cites missing file "
-                f"'{ref}'"
-            )
-        elif plugin_root and not any(
-            c.is_relative_to(plugin_root) for c in found
-        ):
-            errors.append(
-                f"{_display_path(skill_dir)}/SKILL.md: cites '{ref}', "
-                f"outside its plugin (breaks once installed)"
-            )
 
 
 def _plugin_root(start: Path) -> Path | None:
@@ -402,7 +464,7 @@ def validate_agent(
         return
     text = agent_file.read_text(encoding="utf-8")
 
-    check_referenced_files(agent_file.parent, text, report.errors)
+    check_referenced_files(agent_file.parent, text, report.errors, str(rel))
 
     before = len(report.warnings)
     check_cross_skill_refs(all_skill_names, text, report.warnings)
@@ -469,6 +531,7 @@ def main() -> int:
             continue
         validate_plugin(plugin_dir, report)
         check_scripts_compile(plugin_dir, report.errors)
+        check_reference_docs(plugin_dir, report.errors, plugin_dir)
         skills_root = plugin_dir / "skills"
         if not skills_root.exists():
             report.warn(f"{plugin_dir.relative_to(ROOT)}: no skills/ folder")
@@ -476,6 +539,7 @@ def main() -> int:
             for skill_dir in sorted(skills_root.iterdir()):
                 if skill_dir.is_dir():
                     validate_skill(skill_dir, report, all_skill_names)
+                    check_reference_docs(skill_dir, report.errors, plugin_dir)
         agents_root = plugin_dir / "agents"
         if agents_root.exists():
             for agent_file in sorted(agents_root.iterdir()):
