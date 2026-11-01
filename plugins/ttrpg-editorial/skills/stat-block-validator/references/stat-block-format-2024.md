@@ -9,7 +9,9 @@ syntax conventions. Plus French Manuel des Monstres mapping.
 
 The canonical field order and the presence rules for a 2024 stat block
 live in
-`../../../../ttrpg-creation/references/5e-2024-baseline.md`, section 5
+`5e-2024-baseline.md` of the `ttrpg-creation` plugin (its `references/`
+folder; once installed, find it with a glob on
+`**/ttrpg-creation/**/5e-2024-baseline.md`), section 5
 (« MM 2024 Stat Block Layout »). That file is the single authority: it
 is what `monster-creator` generates against, so validating against a
 second definition here is how the two drift apart.

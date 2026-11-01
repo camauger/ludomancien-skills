@@ -156,18 +156,41 @@ def check_referenced_files(
     skills/ directory) for a bare sibling-skill reference like
     `other-skill/references/x.md` — used by deprecated skills pointing at
     the skill that superseded them. A phantom citation matching neither
-    is exactly the failure mode this check exists to make impossible."""
+    is exactly the failure mode this check exists to make impossible.
+
+    A citation that resolves outside its plugin is an error too: the
+    install cache inserts a version directory under each plugin, so a
+    path into a sibling plugin that works in the repo breaks once
+    installed. Name the other plugin in prose instead."""
+    plugin_root = _plugin_root(skill_dir)
     for match in FILE_REF_PATTERN.finditer(skill_md_text):
         ref = match.group(0)
         candidates = (
             Path(os.path.normpath(str(skill_dir / ref))),
             Path(os.path.normpath(str(skill_dir.parent / ref))),
         )
-        if not any(c.exists() for c in candidates):
+        found = [c for c in candidates if c.exists()]
+        if not found:
             errors.append(
                 f"{_display_path(skill_dir)}/SKILL.md: cites missing file "
                 f"'{ref}'"
             )
+        elif plugin_root and not any(
+            c.is_relative_to(plugin_root) for c in found
+        ):
+            errors.append(
+                f"{_display_path(skill_dir)}/SKILL.md: cites '{ref}', "
+                f"outside its plugin (breaks once installed)"
+            )
+
+
+def _plugin_root(start: Path) -> Path | None:
+    """Nearest ancestor holding a .claude-plugin/ directory, or None."""
+    start = Path(os.path.normpath(str(start)))
+    for candidate in (start, *start.parents):
+        if (candidate / ".claude-plugin").is_dir():
+            return candidate
+    return None
 
 
 def check_scripts_compile(plugin_dir: Path, errors: list[str]) -> None:

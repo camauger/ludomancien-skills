@@ -2,6 +2,20 @@
 
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le projet adhère au [versioning sémantique](https://semver.org/lang/fr/) par plugin.
 
+## [1.8.1] — 2026-11-01
+
+Correctif : une citation qui fonctionnait dans le dépôt mais pas une fois le plugin installé.
+
+### Modifications
+
+- Plugin `ttrpg-editorial` (1.4.0 → **1.4.1**, PATCH) :
+  - `stat-block-validator` — les trois renvois à la baseline partagée (`SKILL.md`, deux occurrences ; `references/stat-block-format-2024.md`) passaient par un chemin relatif vers `ttrpg-creation`. Le cache d'installation insère un dossier de version sous chaque plugin (`cache/<marketplace>/<plugin>/<version>/`) : installé, le chemin ne menait nulle part, alors que `stat-block-format-2024.md` désigne cette baseline comme seule autorité sur l'ordre des champs. Les renvois nomment désormais le plugin, et le fichier de référence indique comment retrouver la baseline une fois installée.
+
+- Infrastructure du dépôt :
+  - `scripts/validate.py` refuse toute citation d'un `SKILL.md` qui se résout hors de son plugin (ancêtre le plus proche portant `.claude-plugin/`). Deux tests dans `scripts/test_validate.py`.
+
+- `marketplace.json` : version bumpée à **1.8.1**.
+
 ## [1.8.0] — 2026-08-11
 
 Le validateur de stat blocks cesse de définir sa propre version du layout MM 2024 et devient le second lecteur — jamais le second auteur — de la baseline partagée déjà utilisée par `monster-creator` ; lair actions, effets régionaux et actions mythiques deviennent Legacy opt-in dans tout `ttrpg-editorial`, cohérent avec `ttrpg-creation` depuis la 1.5.0 ; et un nouveau garde, `scripts/test_canonical_facts.py`, transforme en tests permanents les greps de vérification que la remédiation précédente lançait à la main puis jetait. Deux plugins touchés, marketplace bumpé en 1.8.0.
