@@ -482,10 +482,13 @@ invents a fifth label or renames one of the four:
 
 ## Output Format
 
-Deliver a single unified report. Save it as `report.md` in the audit
-directory, then return it as your final message, preceded by the audit
-directory path (when you run as a subagent, your final message is the
-only thing the main session receives):
+Deliver a single unified report as your final message, preceded by the
+audit directory path and the list of stage files written. When you run
+as a subagent, your final message is the only thing the main session
+receives, and Claude Code may refuse a report file written by a
+subagent: return the full report text and let the main session save it
+as `report.md` in the audit directory. When you run in the main
+conversation, save `report.md` yourself.
 
 ```markdown
 # Publication Director Report
