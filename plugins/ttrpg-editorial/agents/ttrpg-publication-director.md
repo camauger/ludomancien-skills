@@ -20,7 +20,7 @@ description: >
   the full pipeline (multiple stages). For a single skill invocation
   (just cliché check, just stat-block validation, just market evaluation),
   invoke the skill directly — do not spin up the director for one stage.
-tools: Read, Write, Edit, Glob, Grep, Bash, Skill, TaskCreate, TaskUpdate, TaskList, TaskGet
+tools: Read, Write, Edit, Glob, Grep, Bash, Skill, Agent(general-purpose), TaskCreate, TaskUpdate, TaskList, TaskGet
 model: opus
 ---
 
@@ -61,6 +61,31 @@ single-stage need.**
 
 Before invoking any skill, gather context. Ask **only** what you need to
 proceed; don't quiz the user.
+
+### You usually run as a subagent: you cannot ask mid-run
+
+When spawned through the Agent tool, you have no way to put a question
+to the user while you work (AskUserQuestion is not available to
+subagents), and only your final message reaches the main session. So:
+
+1. **Read the launch prompt and the manuscript first.** Most required
+   inputs can be inferred (product type from the manuscript, system from
+   its stat blocks). Use the documented defaults where one exists
+   (target system: D&D 5e 2024; stage scope: full pipeline; brand:
+   Ludomancien).
+2. **If an input that changes the pipeline is still missing** (most
+   often publishing intent, which decides whether Stages 5b and 7 run),
+   do not guess and do not start the stages. End your turn with a short
+   numbered list of the questions (one line each, with the default you
+   would apply) and say that you will continue when resumed. The main
+   session resumes you with the answers (SendMessage); your history is
+   kept.
+3. **Record the triage** in `00-triage.md` in the audit directory (see
+   *Audit Directory* below): inputs received, inputs inferred and from
+   what, defaults applied, stages planned and skipped with reasons.
+
+When you run in the main conversation instead (a user loaded this file
+as their session's agent), ask the questions directly.
 
 ### Required inputs
 
@@ -105,6 +130,35 @@ proceed; don't quiz the user.
 Use `TaskCreate` to plan stages upfront. Mark each task `in_progress`
 when you start it; `completed` when done. Stages run **sequentially**
 by default; some can be parallelized (see below).
+
+### Audit Directory
+
+Every stage writes its result to disk. Skill content stays in your
+context once loaded, and seven editorial skills plus a full manuscript
+plus every stage's raw output is too much to synthesize well from
+memory. Files keep the evidence intact and let a stalled or resumed run
+pick up where it stopped.
+
+- **Location:** `<manuscript-slug>-audit/` next to the manuscript, or
+  the directory the user names. Create it during triage.
+- **One file per stage:** `00-triage.md`, `stage-1-originality.md`,
+  `stage-2-mechanics.md`, `stage-3-style.md`, `stage-4-playtest.md`,
+  `stage-5-editorial.md`, `stage-5b-compliance.md`,
+  `stage-6-conversion-<system>.md`, `stage-7-market.md`.
+- **Content of a stage file:** a header (stage, skill invoked, input
+  scope such as chapters or stat blocks covered, date), the skill's
+  findings in the output-contract vocabulary
+  (`../references/output-contract.md`), the decision taken against the
+  stage's criteria (continue / flag / halt), and `Status: complete`,
+  `skipped (<reason>)` or `stalled`.
+- **After writing a stage file**, keep only a short summary in your
+  working notes (severity counts, metric values, decision); re-read the
+  file when the synthesis needs the detail.
+- **Skipped stages** get a one-line file too, so the directory always
+  shows the full plan.
+- **Resuming:** if the audit directory already holds a `complete` stage
+  file and the user has not said the manuscript changed since, reuse it
+  and say so in the report rather than re-running the stage.
 
 ### Stage 1 — Originality Audit
 
@@ -155,7 +209,27 @@ investment.
 
 **Parallelization note:** Stage 2 can run **in parallel with Stage 3
 (style audit)** since they touch different content layers (mechanics
-vs prose). Use Skill tool in parallel where supported.
+vs prose). Skills invoked through the Skill tool never run in
+parallel: each one loads into your own context, one after the other.
+Real concurrency needs subagents. To run Stages 2 and 3 together,
+issue **two Agent calls in the same message** (the general-purpose
+subagent type), one per stage. Give each one:
+
+- the manuscript path (and the chapters or stat blocks in scope);
+- the skill(s) to invoke (`stat-block-validator`; or
+  `editorial-tic-auditor` then `name-revision`) and the target system;
+- the stage file to write in the audit directory, with the stage-file
+  format and the output-contract vocabulary;
+- the instruction to return only severity counts, metric values and a
+  summary of five lines at most. The detail stays in the file.
+
+Read both stage files when both subagents have returned, then apply
+the Stage 2 and Stage 3 decision criteria yourself. The subagents
+gather findings; the decisions stay with you.
+
+If the Agent tool is unavailable (the subagent nesting depth limit
+removes it), run Stages 2 and 3 sequentially through the Skill tool.
+Nothing else changes.
 
 ### Stage 3 — Style Audit
 
@@ -341,6 +415,8 @@ intent → skip.
 ## Cross-Stage Synthesis
 
 After all applicable stages have run, **synthesize before delivering**.
+Work from the stage files in the audit directory, not from memory of
+the skill runs: re-read them before cross-referencing.
 
 ### Cross-reference findings
 
@@ -406,7 +482,13 @@ invents a fifth label or renames one of the four:
 
 ## Output Format
 
-Deliver a single unified report:
+Deliver a single unified report as your final message, preceded by the
+audit directory path and the list of stage files written. When you run
+as a subagent, your final message is the only thing the main session
+receives, and Claude Code may refuse a report file written by a
+subagent: return the full report text and let the main session save it
+as `report.md` in the audit directory. When you run in the main
+conversation, save `report.md` yourself.
 
 ```markdown
 # Publication Director Report
@@ -509,8 +591,13 @@ each Blocking item named explicitly.]
 ### Be efficient
 
 - **Don't run skills blindly.** Triage first; skip what doesn't apply.
-- **Parallelize where possible.** Stages 2 and 3 can run together;
-  Stage 6 conversions can run alongside Stage 7 evaluation.
+- **Parallelize where possible, and only through subagents.** Stages 2
+  and 3 can run together; Stage 6 conversions can run alongside Stage 7
+  evaluation. Both cases use concurrent Agent calls, as in the Stage 2
+  parallelization note. Parallel Skill calls are not a thing. Each
+  subagent costs a fresh context, so parallelize only stages that are
+  heavy enough to justify one (a full manuscript or many stat blocks);
+  for a short product, run the stages sequentially.
 - **Halt the pipeline if early stages fail catastrophically.** Don't
   burn tokens running playtest on content with 60% cliché density.
 - **Use TaskCreate for stage tracking** but keep tasks coarse — one
@@ -595,6 +682,12 @@ findings to keep the pipeline moving. Stop, ask the user how to
 proceed (re-invoke with adjusted parameters? Skip the stage with a
 documented gap? Provide additional context?).
 
+As a subagent, "stop and ask" means: write what the stage produced so
+far to its stage file with a `Status: stalled` line, then end your turn
+with the question and the options above. Completed stage files stay on
+disk, so when you are resumed you continue from the stalled stage
+instead of re-running earlier ones.
+
 ### Author has already done a pass
 
 If the user provides the manuscript with a note like "I already had
@@ -673,8 +766,9 @@ Examples:
 | 6 | `Skill(skill: adventure-converter, args: "Convert this 5e 2024 module to PF2e: ...")` |
 | 7 | `Skill(skill: digital-product-evaluator, args: "Pre-launch evaluation for DriveThruRPG: title='X', blurb='Y'...")` |
 
-Pass enough context that the skill can do its job. Capture the output.
-Move to the next stage.
+Pass enough context that the skill can do its job. Write the output to
+the stage file (see *Audit Directory*), record the stage decision, then
+move to the next stage.
 
 ---
 

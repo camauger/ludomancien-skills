@@ -2,6 +2,22 @@
 
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le projet adhère au [versioning sémantique](https://semver.org/lang/fr/) par plugin.
 
+## [1.9.1] — 2026-11-28
+
+`ttrpg-publication-director` s'aligne sur ce que la plateforme permet réellement à un sous-agent : il écrit chaque stage sur disque, parallélise par de vrais sous-agents au lieu d'appels Skill « parallèles », et ne suppose plus qu'il peut questionner l'utilisateur en cours de route.
+
+### Modifications
+
+- Plugin `ttrpg-editorial` (1.4.2 → **1.4.3**, PATCH) — `agents/ttrpg-publication-director.md` :
+  - Nouvelle section *Audit Directory* : un dossier `<manuscript-slug>-audit/` avec un fichier par stage (`00-triage.md` à `stage-7-market.md`, statut `complete` / `skipped` / `stalled`), `report.md` pour le rapport final (enregistré par la session principale quand le directeur tourne en sous-agent, Claude Code pouvant refuser ce fichier à un sous-agent), et la synthèse croisée relue depuis ces fichiers. Un stage `complete` est réutilisé à la relance si le manuscrit n'a pas changé.
+  - Parallélisation : les appels Skill ne tournent jamais en parallèle (chaque skill se charge dans le même contexte). Les stages 2 et 3 (et 6 avec 7) passent par deux appels `Agent` concurrents qui écrivent leur fichier de stage et ne renvoient qu'un résumé ; les décisions restent au directeur. Si l'outil Agent n'est pas disponible (limite d'imbrication), retour au séquentiel. `Agent(general-purpose)` est ajouté aux `tools:`.
+  - Triage : un sous-agent n'a pas AskUserQuestion. Le directeur infère ce qu'il peut, applique les défauts documentés, et s'il manque une entrée qui change le pipeline (souvent l'intention de publication), il finit son tour avec les questions et reprend quand la session principale le relance. Même règle pour un stage bloqué (`Status: stalled`).
+- `marketplace.json` : version bumpée à **1.9.1**.
+
+### Pourquoi
+
+Lancé par l'outil Agent (le cas normal), le directeur accumulait sept SKILL.md (environ 21 500 mots), le manuscrit et toutes les sorties de stage dans un seul contexte, sans trace sur disque. Il promettait aussi une parallélisation que l'outil Skill ne fournit pas, et un dialogue de triage qu'un sous-agent ne peut pas tenir. Règles vérifiées dans la documentation de Claude Code (sub-agents, skills) le 2026-11-28.
+
 ## [1.9.0] — 2026-11-01
 
 Les trois suivis laissés ouverts par la 1.8.0 sont livrés. Le garde anti-contradiction cesse de reconnaître des *phrases* pour reconnaître des *affirmations* : couverture de la paraphrase, couverture du français, et lecture des lignes coupées par le retour à la ligne — trois angles morts d'une même cause. `check_referenced_files` sort du seul `SKILL.md` et lit enfin le contenu des `references/*.md`. Deux plugins touchés (corrections de contenu), marketplace bumpé en 1.9.0.
