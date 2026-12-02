@@ -2,6 +2,24 @@
 
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le projet adhère au [versioning sémantique](https://semver.org/lang/fr/) par plugin.
 
+## [1.10.0] — 2026-12-02
+
+`scenario-writer` demande d'emblée les outils de MJ et les vérifications que les révisions de quatre scénarios ont dû ajouter après coup.
+
+### Modifications
+
+- Plugin `ttrpg-creation` (1.6.3 → **1.7.0**, MINOR) — `skills/scenario-writer/SKILL.md` :
+  - Architecture : nouvelle section *GM Quick Reference* (une page : horloges, qui est où et quand, chiffres clés), écrite depuis le texte fini.
+  - Étape 10 : encadré « If the PCs break the schedule » pour chaque événement à heure fixe, et encadré magie calibré sur le niveau du groupe (sorts qui court-circuitent l'enquête ou le casse, avec leur arbitrage).
+  - Flowchart facultatif : Mermaid ne s'affiche ni en DOCX ni en IDML, où il sort en code brut ; pour l'impression, une liste de scènes ou rien.
+  - Annexe technique : les monstres standard se citent par le nom exact du bloc 2024 (nom SRD 5.2.1 sous CC-BY), jamais par numéro de page d'un livre imprimé.
+  - Quality Checklist : huit points de plus. Quick Reference ; réconciliation des comptes (une valeur par grandeur, toutes les mentions d'accord) ; groupe chiffré nommé en entier ; encadré d'horaire ; encadré magie ; chaque règle, sort ou état cité vérifié contre le texte 2024 ; budget de longueur de 3 750 mots par heure de jeu, 15 000 au plus pour un one-shot de 4 h, annexes comprises ; flowchart adapté au format.
+- `marketplace.json` : version bumpée à **1.10.0**.
+
+### Pourquoi
+
+Audit du pipeline d'aventures du 2026-12-02 (projet `adventures`, quatre scénarios révisés à l'automne). Les quatre ont reçu leurs outils de MJ en révision (fiche de référence, procédures, listes de PNJ de groupe) ; trois sur quatre dépassaient la durée annoncée (15 400 et 27 200 mots pour 4 h) ; des règles 2024 étaient citées de travers hors des blocs de stats (*Bless* sur un test de caractéristique, désarmement) ; et comptes et horaires se contredisaient dans les quatre. Mermaid devait être retiré de chaque export imprimé.
+
 ## [1.9.1] — 2026-11-28
 
 `ttrpg-publication-director` s'aligne sur ce que la plateforme permet réellement à un sous-agent : il écrit chaque stage sur disque, parallélise par de vrais sous-agents au lieu d'appels Skill « parallèles », et ne suppose plus qu'il peut questionner l'utilisateur en cours de route.

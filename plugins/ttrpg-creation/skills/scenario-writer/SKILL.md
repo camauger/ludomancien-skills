@@ -26,7 +26,8 @@ A complete scenario contains:
 ## Key NPCs (flash profiles)
 ## Key Locations (reference table)
 ## Major Encounters (encounter table)
-## Flowchart (Mermaid diagram)
+## GM Quick Reference (one page: clocks, who is where when, key numbers)
+## Flowchart (optional: Mermaid for screen, scene list for print)
 ## GM Prep Checklist
 ## Running Notes (atmosphere, themes, pacing)
 ## Handouts (player-facing documents)
@@ -458,7 +459,29 @@ Each ending should plant seeds for future adventures:
 
 ### 10. Create Supporting Materials
 
-**Flowchart** (Mermaid format for node visualization):
+**GM Quick Reference** (one page, printed or kept open at the table):
+the clocks and what each tick does, where each named NPC is at each
+stage of the timeline, and every number the plot depends on (counts,
+hours, thresholds, prices). Write it from the finished text, not from
+the brief: it doubles as the count reconciliation of the Quality
+Checklist.
+
+**"If the PCs break the schedule"** — for every scheduled event the
+plot relies on (a meeting, a delivery, a ritual at a set hour), one
+short box: what happens if the PCs arrive early, arrive late, or
+prevent it.
+
+**Magic box** — the spells and features a party of the stated level
+can reasonably have that short-circuit the investigation, heist or
+chase (*Speak with Dead*, *Zone of Truth*, *Locate Object*, flight,
+teleportation…), and what the scenario does when they are used: give
+each one a ruling that keeps the scenario playable.
+
+**Flowchart** (optional). Mermaid renders on screen but not in print
+or layout pipelines (DOCX, IDML), where it surfaces as raw code. For
+a print product, give the node map as a short scene list ("Scene 3 →
+Scenes 4, 5 or 6; all lead to Scene 7") or omit it. Mermaid format
+for screen products:
 ```markdown
 ```mermaid
 flowchart TD
@@ -511,7 +534,9 @@ flowchart TD
 
 **Monster/NPC Stats:**
 - Full stat blocks for custom creatures
-- References for standard monsters (MM page numbers)
+- References for standard monsters: the exact 2024 stat-block name
+  (the SRD 5.2.1 name when the product is released under CC-BY), never
+  page numbers of a printed book
 - Organized by encounter/scene
 
 **Treasure:**
@@ -569,6 +594,24 @@ Before delivering, verify:
 - [ ] Victory and failure conditions defined
 - [ ] Sequel hook provided
 - [ ] Stats referenced or provided in appendix
+- [ ] GM Quick Reference written, one page, from the finished text
+- [ ] Every number the plot depends on reconciled: each count, hour and
+      threshold has one value, and every mention agrees with it (if the
+      text says twelve witnesses, the timeline, the clues and the
+      endings all count twelve)
+- [ ] Every numbered group is named in full (twelve promised speakers
+      means twelve names, not "twelve, including…")
+- [ ] Every scheduled event has its "if the PCs break the schedule" box
+- [ ] Magic box written for the stated party level
+- [ ] Every rule, spell and condition the text cites checked against the
+      2024 rules text: what it affects (*Bless* adds to attack rolls and
+      saving throws, not ability checks), action type, duration; 2014
+      wording labelled as Legacy
+- [ ] Length within budget: about 3,750 words per hour of play, so at
+      most 15,000 words for a 4-hour one-shot, handouts and appendix
+      included. Over budget, cut, or state two sessions on the Adventure
+      Card
+- [ ] Flowchart, if any, suits the target format (no raw Mermaid in print)
 
 ## References
 
